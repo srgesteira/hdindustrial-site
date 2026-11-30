@@ -607,42 +607,69 @@ Precisa de um projeto HVAC bem dimensionado? Fale com nossa engenharia.`,
   },
   {
     slug: "quando-trocar-filtro-hepa",
-    title: "Quando trocar filtro HEPA industrial: sinais e prazos",
+    title: "Vida útil do filtro HEPA: quanto dura e quando trocar",
     description:
-      "Descubra quando trocar filtros HEPA industriais e quais sinais indicam perda de eficiência e risco para a operação.",
-    publishedAt: "2026-03-18",
+      "Quanto dura um filtro HEPA em sala limpa e HVAC, e quando trocar: perda de carga final (cerca de 2× a inicial), teste de integridade e o papel do pré-filtro.",
+    publishedAt: "2026-11-30",
     content: `
-Filtros HEPA não são componentes “instalar e esquecer”. Mesmo com alta eficiência, eles têm vida útil finita e precisam ser substituídos em intervalos planejados.
+**Resposta curta:** não existe um prazo fixo. Em sala limpa e HVAC industrial, com pré-filtragem bem mantida, um filtro HEPA costuma durar **vários anos**. Ele deve ser trocado quando a **perda de carga chega ao valor final indicado pelo fabricante** (na falta dele, cerca do **dobro da perda de carga inicial** na mesma vazão) ou quando **reprova no teste de integridade** e o vazamento não pode ser corrigido.
 
-## Vida útil do filtro HEPA
+## Quanto dura um filtro HEPA
 
-A vida útil depende de:
+A vida útil depende muito mais da carga de pó que chega ao filtro do que do calendário:
 
-- concentração de partículas no ar de entrada.
-- horas de operação do sistema.
-- presença de pré-filtros adequados.
+- **pré-filtragem:** com G4 e filtro fino (M5/F7 ou F9) antes do HEPA, quase toda a poeira fica nos estágios anteriores, que são baratos de trocar;
+- **concentração de partículas** no ar de entrada (ar externo, processo, obra próxima);
+- **horas de operação** e **velocidade de face** — velocidades bem acima de 0,45 m/s aumentam a perda de carga, o ruído e reduzem a vida útil;
+- **umidade:** filtro molhado perde resistência mecânica.
 
-## Queda de pressão
+Como referência de limite de idade, o Departamento de Energia dos EUA (DOE) adota **10 anos a partir da fabricação** para filtros HEPA operando a seco, e estudos do laboratório PNNL recomendam decidir a troca pela pressão diferencial e pela eficiência medida, não só pela idade. Fabricantes relatam vida útil máxima na faixa de **8 anos** em salas limpas. Em purificadores domésticos e aspiradores os prazos de 6 a 12 meses que aparecem na internet não se aplicam a HVAC industrial.
 
-Um dos principais indicadores de saturação é o aumento da perda de carga (queda de pressão) no filtro. Monitorar essa variável ajuda a identificar o momento certo de troca.
+## Quando trocar: perda de carga
 
-## Teste de integridade
+O principal sinal de saturação é o aumento da **perda de carga** (pressão diferencial) no filtro:
 
-Além da perda de carga, testes de integridade periódicos verificam vazamentos no meio filtrante e falhas de vedação.
+1. anote a **perda de carga inicial** do catálogo, na vazão nominal;
+2. corrija para a sua vazão — no meio HEPA a perda de carga é aproximadamente proporcional à vazão (um filtro com 120 Pa a 650 m³/h terá cerca de 110 Pa a 600 m³/h);
+3. troque ao atingir a **perda de carga final do fabricante**; sem esse dado, use **cerca do dobro da inicial**.
 
-## Impacto na operação
+Exemplo: filtro novo com 111 Pa na vazão de operação → ponto de troca em torno de **222 Pa**.
 
-Manter filtros HEPA além do tempo adequado pode aumentar risco de contaminação, comprometer classificações de salas limpas e gerar não conformidades em auditorias.
+A [calculadora de perda de carga e troca de filtro HEPA](/ferramentas/perda-de-carga-filtro-hepa) faz essa conta com os dados do seu filtro.
 
-## Cronograma recomendado
+**Atenção:** perda de carga **menor** que a de filtro novo não é boa notícia. Normalmente indica vazão abaixo do projeto ou ar passando pela vedação (bypass).
 
-Cada planta deve definir seu cronograma com base em histórico de operação, monitoramento de perda de carga e resultados de testes de integridade.
+## Quando trocar: teste de integridade
+
+O teste de integridade (PAO/DOP) verifica vazamentos no meio filtrante e na vedação. Se o filtro reprova e o vazamento não pode ser corrigido no local, a troca é obrigatória, mesmo com perda de carga baixa. Veja como funciona em [teste de integridade de filtro HEPA](/blog/teste-integridade-filtro-hepa).
+
+## Papel do pré-filtro
+
+Trocar G4 e filtro fino no prazo é o que mais prolonga a vida do HEPA. Um G4 saturado deixa passar mais pó para os estágios seguintes e encarece a manutenção. Veja [quando trocar o filtro G4](/blog/filtro-g4-o-que-e-iso-coarse-quando-trocar).
+
+## Perguntas frequentes
+
+### Quanto tempo dura um filtro HEPA?
+
+Em sala limpa e HVAC industrial, com boa pré-filtragem, vários anos. A troca é decidida pela perda de carga final e pelo teste de integridade; como limite de idade, o DOE dos EUA adota 10 anos a partir da fabricação para operação a seco.
+
+### Quando trocar o filtro HEPA?
+
+Quando a perda de carga chega ao valor final do fabricante (ou cerca de 2× a inicial na mesma vazão), ou quando o filtro reprova no teste de integridade.
+
+### Pode lavar o filtro HEPA?
+
+Não. A lavagem danifica o meio filtrante de microfibra de vidro e a vedação. O filtro HEPA de sala limpa é substituído, não limpo.
+
+### Quanto custa um filtro HEPA?
+
+Depende da classe (H13, H14), da medida, da vedação (borracha ou gel) e da quantidade. A HD fabrica as [caixas terminais HEPA](/equipamentos/caixas-terminais) e indica o filtro certo — preço sob consulta.
 
 ## Conclusão
 
-Trocar filtros HEPA no momento certo é essencial para manter a eficiência do sistema HVAC industrial e a segurança do processo.
+Trocar o HEPA pela perda de carga e pelo teste de integridade, e não pelo calendário, evita tanto troca antecipada (custo) quanto filtro saturado (risco de contaminação e não conformidade em auditoria).
 
-Quer montar um plano de manutenção eficiente? Fale com nossa equipe.`,
+Quer montar um plano de troca de filtros para sua sala limpa? Fale com a engenharia da HD.`,
   },
   {
     slug: "caixas-terminais-hvac-o-que-sao-como-funcionam-e-onde-aplicar-na-industria",

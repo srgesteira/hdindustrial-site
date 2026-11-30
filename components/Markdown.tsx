@@ -68,17 +68,23 @@ function parseBlocks(md: string): Block[] {
   return blocks;
 }
 
-/** **negrito**, *itálico*, _itálico_ */
+/** **negrito**, *itálico*, _itálico_, [texto](/link-interno) */
 function inline(text: string): ReactNode[] {
   const out: ReactNode[] = [];
-  const re = /\*\*([^*]+)\*\*|__([^_]+)__|\*([^*\s][^*]*?)\*|(?<![\w])_([^_\s][^_]*?)_(?![\w])/g;
+  const re = /\[([^\]]+)\]\((\/[^)\s]*)\)|\*\*([^*]+)\*\*|__([^_]+)__|\*([^*\s][^*]*?)\*|(?<![\w])_([^_\s][^_]*?)_(?![\w])/g;
   let last = 0;
   let m: RegExpExecArray | null;
   let i = 0;
   while ((m = re.exec(text))) {
     if (m.index > last) out.push(text.slice(last, m.index));
-    if (m[1] || m[2]) out.push(<strong key={i++}>{m[1] ?? m[2]}</strong>);
-    else out.push(<em key={i++}>{m[3] ?? m[4]}</em>);
+    if (m[1] && m[2])
+      out.push(
+        <a key={i++} href={m[2]} className="text-cyan-300 underline underline-offset-2 hover:text-cyan-200">
+          {m[1]}
+        </a>
+      );
+    else if (m[3] || m[4]) out.push(<strong key={i++}>{m[3] ?? m[4]}</strong>);
+    else out.push(<em key={i++}>{m[5] ?? m[6]}</em>);
     last = m.index + m[0].length;
   }
   if (last < text.length) out.push(text.slice(last));
