@@ -22,8 +22,19 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
     return { title: "Equipamentos HVAC | HD Industrial", alternates: { canonical: url } };
   }
   const title = `${m.nome} | ${f.nome} — HD Industrial`;
-  const full = `${m.nome} (${m.codigo}). ${f.description}`;
-  const description = full.length <= 158 ? full : `${full.slice(0, 157).replace(/\s+\S*$/, "")}…`;
+  // Não repete o código quando ele já está no nome (ex.: "… (CFVE) (CFVE)").
+  const nomeCod = m.nome.includes(m.codigo) ? m.nome : `${m.nome} (${m.codigo})`;
+  const full = `${nomeCod}. ${f.description}`;
+  // Se passar de 158, corta no fim de uma frase; só corta no meio se não houver frase inteira.
+  const corte = full.slice(0, 158);
+  const fimFrase = corte.lastIndexOf(". ");
+  const description = m.description
+    ? m.description
+    : full.length <= 158
+      ? full
+      : fimFrase >= 60
+        ? corte.slice(0, fimFrase + 1)
+        : `${full.slice(0, 157).replace(/\s+\S*$/, "")}…`;
   return {
     title: title.length <= 70 ? title : `${m.nome} | HD Industrial`,
     description,

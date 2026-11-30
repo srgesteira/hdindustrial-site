@@ -8,7 +8,7 @@
  * Ao criar família/modelo novo em app/equipamentos/[familia]/page.tsx,
  * acrescente aqui também (senão a página usa um título genérico de reserva).
  */
-export type ModeloSeo = { slug: string; codigo: string; nome: string };
+export type ModeloSeo = { slug: string; codigo: string; nome: string; description?: string };
 export type FamiliaSeo = {
   slug: string;
   nome: string;
@@ -85,7 +85,15 @@ export const FAMILIAS_SEO: FamiliaSeo[] = [
     title: "Caixa de Filtragem com Ventilador (CFVE) | Fabricante HD",
     description:
       "Ventilador e filtragem integrados em um único equipamento para ventilação e exaustão industrial, sem componentes separados na rede de dutos.",
-    modelos: [{ slug: "cfve", codigo: "CFVE", nome: "Caixa de Filtragem com Ventilador (CFVE)" }],
+    modelos: [
+      {
+        slug: "cfve",
+        codigo: "CFVE",
+        nome: "Caixa de Filtragem com Ventilador (CFVE)",
+        description:
+          "Caixa de filtragem com ventilador (CFVE) sob medida: ventilador e filtragem em um só equipamento para ventilação e exaustão industrial. Fabricação HD em SP.",
+      },
+    ],
   },
   {
     slug: "ventilacao-exaustao-compacta",
