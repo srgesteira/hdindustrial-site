@@ -79,6 +79,14 @@ const faq = [
     a: "A EN 779 foi substituída pela ISO 16890 (no Brasil, ABNT NBR ISO 16890-1). Na ISO 16890 os filtros grossos entram no grupo ISO Coarse, classificado pela arrestância. O mercado continua chamando esse filtro de G4, por isso usamos os dois nomes.",
   },
   {
+    q: "Qual a diferença entre filtro G3 e G4?",
+    a: "Os dois são filtros grossos da EN 779, mas o G4 retém mais poeira grossa: arrestância média de 90% ou mais, contra 80% a 90% do G3. Para proteger a serpentina e servir de pré-filtro para um M5 ou F7, o padrão é o G4.",
+  },
+  {
+    q: "Qual a diferença entre filtro G4 e M5?",
+    a: "O G4 é pré-filtro grosso (grupo ISO Coarse). O M5 é um filtro médio, medido pela eficiência em partículas finas (grupo ISO ePM10 na ISO 16890). Em UTA é comum usar G4 + M5 ou F7 em série.",
+  },
+  {
     q: "Quais tamanhos vocês fabricam?",
     a: "Fabricamos em qualquer medida de largura e altura, nas espessuras padrão de 25 mm e 50 mm. Basta informar as medidas (ou as do filtro que você usa hoje) e a quantidade.",
   },
