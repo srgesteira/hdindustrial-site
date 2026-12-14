@@ -1,7 +1,7 @@
 /**
  * Página do Filtro Grosso Plano G4 (pré-filtro) — produto de venda direta.
  * Página fixa (server component): título, descrição e dados estruturados
- * (Produto, FAQ e Breadcrumb) para o Google achar "filtro G4", "filtro grosso",
+ * (FAQ e Breadcrumb; sem "Product": o Google exige preço, e aqui é sob consulta) para o Google achar "filtro G4", "filtro grosso",
  * "pré-filtro plano" etc.
  */
 import type { Metadata } from "next";
@@ -114,24 +114,6 @@ export default function FiltroG4Page() {
   );
 
   const jsonLd = [
-    {
-      "@context": "https://schema.org",
-      "@type": "Product",
-      name: "Filtro G4 Plano — Filtro Grosso (pré-filtro)",
-      description: DESCRIPTION,
-      image: absoluteUrl(IMG),
-      sku: "HD-FG4-PLANO",
-      category: "Filtros de ar para HVAC",
-      brand: { "@type": "Brand", name: "HD Industrial" },
-      manufacturer: { "@type": "Organization", name: "HD Industrial", url: SITE_URL },
-      material: "Manta de poliéster; moldura de papel craft; cola — sem partes metálicas",
-      additionalProperty: [
-        { "@type": "PropertyValue", name: "Classe EN 779", value: "G4" },
-        { "@type": "PropertyValue", name: "Grupo ISO 16890", value: "ISO Coarse" },
-        { "@type": "PropertyValue", name: "Espessura", value: "25 mm ou 50 mm" },
-        { "@type": "PropertyValue", name: "Medidas", value: "Sob medida" },
-      ],
-    },
     {
       "@context": "https://schema.org",
       "@type": "FAQPage",

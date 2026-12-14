@@ -96,18 +96,6 @@ export default function CaixaGavetaPage() {
   const jsonLd = [
     {
       "@context": "https://schema.org",
-      "@type": "Product",
-      name: "Caixa Gaveta porta-filtro CFG",
-      description: DESCRIPTION,
-      image: [absoluteUrl(IMG), absoluteUrl(IMG2)],
-      sku: "HD-CFG",
-      category: "Caixas de filtragem para dutos",
-      brand: { "@type": "Brand", name: "HD Industrial" },
-      manufacturer: { "@type": "Organization", name: "HD Industrial", url: SITE_URL },
-      material: "Aço galvanizado, galvanizado pintado ou aço inox",
-    },
-    {
-      "@context": "https://schema.org",
       "@type": "FAQPage",
       mainEntity: faq.map((f) => ({
         "@type": "Question",
