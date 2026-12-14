@@ -13,13 +13,17 @@ const URL_PATH = "/equipamentos/flv-4p";
 const DIR = "/equipamentos/flv-4p";
 const IMG = `${DIR}/flv-4p-bancada-fluxo-laminar.webp`;
 
-const TITLE = "Bancada de Fluxo Laminar Vertical HD — FLV 4P | HD Industrial";
+const TITLE = "Capela de Fluxo Laminar Vertical ISO 5 — Bancada FLV 4P | HD Industrial";
+/** Frase aprovada (texto visível da página — não alterar sem OK). */
 const DESCRIPTION =
   "Área de trabalho ISO Classe 5 para manipulação estéril, cultura de células, preparo de meios, PCR e montagem de precisão.";
+/** Meta description para o Google (OK do Helder 13/12): cita capela/cabine de fluxo laminar e ISO 5. */
+const META_DESCRIPTION =
+  "Capela (cabine) de fluxo laminar vertical HD FLV 4P: área de trabalho ISO Classe 5 para manipulação estéril, cultura de células, preparo de meios, PCR e montagem de precisão.";
 
 export const metadata: Metadata = {
   title: TITLE,
-  description: DESCRIPTION,
+  description: META_DESCRIPTION,
   keywords: [
     "bancada de fluxo laminar vertical",
     "fluxo laminar vertical",
@@ -27,13 +31,15 @@ export const metadata: Metadata = {
     "fluxo laminar ISO 5",
     "bancada fluxo laminar HEPA H14",
     "fluxo laminar 4 pés",
+    "cabine de fluxo laminar",
+    "capela de fluxo laminar vertical",
   ],
   alternates: { canonical: URL_PATH },
   openGraph: {
     type: "website",
     url: URL_PATH,
     title: TITLE,
-    description: DESCRIPTION,
+    description: META_DESCRIPTION,
     locale: "pt_BR",
     images: [{ url: IMG, width: 1280, height: 1600, alt: "Bancada de fluxo laminar vertical HD FLV 4P" }],
   },

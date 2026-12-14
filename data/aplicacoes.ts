@@ -43,6 +43,7 @@ export const APLICACOES: Aplicacao[] = [
       "ABNT NBR ISO 14644 (classificação e ensaios de salas limpas)",
     ],
     equipamentos: [
+      { nome: "Bancada de Fluxo Laminar Vertical HD — FLV 4P", href: "/equipamentos/flv-4p", porque: "Área de trabalho ISO Classe 5 para manipulação estéril, cultura de células, preparo de meios e PCR." },
       { nome: "Fluxo Laminar Unidirecional (UFL)", href: "/equipamentos/fluxo-laminar", porque: "Grau A sobre envase e manipulação, com velocidade controlada e automação." },
       { nome: "Fan Filter Unit (FFU)", href: "/equipamentos/fan-filter-unit", porque: "Insuflamento HEPA modular para Graus B e C, com controle via Modbus." },
       { nome: "Caixas Terminais HEPA", href: "/equipamentos/caixas-terminais", porque: "Distribuição final do ar com porta para teste de integridade." },
@@ -85,6 +86,7 @@ export const APLICACOES: Aplicacao[] = [
       "ABNT NBR ISO 14644 (classificação e ensaios de salas limpas)",
     ],
     equipamentos: [
+      { nome: "Bancada de Fluxo Laminar Vertical HD — FLV 4P", href: "/equipamentos/flv-4p", porque: "Área de trabalho ISO Classe 5 para manipulação estéril, cultura de células, preparo de meios e PCR." },
       { nome: "Fluxo Laminar Unidirecional (UFL)", href: "/equipamentos/fluxo-laminar", porque: "Proteção do ponto de manipulação, dimensionado para o seu espaço." },
       { nome: "Fan Filter Unit (FFU)", href: "/equipamentos/fan-filter-unit", porque: "Insuflamento HEPA modular que dispensa grandes redes de dutos." },
       { nome: "Caixas Terminais HEPA", href: "/equipamentos/caixas-terminais", porque: "Insuflamento filtrado na sala e na antessala, com acesso para teste." },
@@ -167,6 +169,7 @@ export const APLICACOES: Aplicacao[] = [
       "Requisitos de biossegurança e de qualidade aplicáveis a cada laboratório",
     ],
     equipamentos: [
+      { nome: "Bancada de Fluxo Laminar Vertical HD — FLV 4P", href: "/equipamentos/flv-4p", porque: "Área de trabalho ISO Classe 5 para manipulação estéril, cultura de células, preparo de meios e PCR." },
       { nome: "Bag In Bag Out (BIBO)", href: "/equipamentos/bibo", porque: "Exaustão com contenção e troca segura de filtros." },
       { nome: "Fan Filter Unit (FFU)", href: "/equipamentos/fan-filter-unit", porque: "Áreas limpas modulares para preparo de amostras." },
       { nome: "Caixa de Filtragem com Ventilador (CFVE)", href: "/equipamentos/ventilacao-exaustao", porque: "Ventilação e filtragem integradas em um só equipamento." },
@@ -249,6 +252,7 @@ export const APLICACOES: Aplicacao[] = [
       "ABNT NBR ISO 14644 (quando há área classificada)",
     ],
     equipamentos: [
+      { nome: "Bancada de Fluxo Laminar Vertical HD — FLV 4P", href: "/equipamentos/flv-4p", porque: "Área de trabalho ISO Classe 5 para manipulação estéril, cultura de células, preparo de meios e PCR." },
       { nome: "Fan Filter Unit (FFU)", href: "/equipamentos/fan-filter-unit", porque: "Insuflamento HEPA modular para manipulação e envase." },
       { nome: "Caixas Terminais HEPA", href: "/equipamentos/caixas-terminais", porque: "Distribuição final do ar filtrado." },
       { nome: "Unidade de Tratamento de Ar (UTA)", href: "/equipamentos/uta", porque: "Temperatura e umidade controladas." },
@@ -333,6 +337,7 @@ export const APLICACOES: Aplicacao[] = [
       "ABNT NBR ISO 14644 (classificação e ensaios de salas limpas)",
     ],
     equipamentos: [
+      { nome: "Bancada de Fluxo Laminar Vertical HD — FLV 4P", href: "/equipamentos/flv-4p", porque: "Área de trabalho ISO Classe 5 para manipulação estéril, cultura de células, preparo de meios e PCR." },
       { nome: "Bag In Bag Out (BIBO)", href: "/equipamentos/bibo", porque: "Troca segura de filtros contaminados na exaustão e em áreas de contenção." },
       { nome: "Fluxo Laminar Unidirecional (UFL)", href: "/equipamentos/fluxo-laminar", porque: "Proteção do produto em envase e manipulação asséptica." },
       { nome: "Fan Filter Unit (FFU)", href: "/equipamentos/fan-filter-unit", porque: "Insuflamento HEPA modular com controle de vazão." },
