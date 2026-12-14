@@ -365,6 +365,15 @@ const familias: Familia[] = [
       { codigo: "CFG-R", nome: "CFG colarinho retangular", descricao: "", caracteristicas: [], aplicacoes: [], beneficios: [] },
     ],
   },
+  {
+    nome: "Bancada de Fluxo Laminar Vertical HD — FLV 4P",
+    slug: "flv-4p",
+    descricao:
+      "Área de trabalho ISO Classe 5 para manipulação estéril, cultura de células, preparo de meios, PCR e montagem de precisão.",
+    modelos: [
+      { codigo: "FLV 4P", nome: "Bancada de Fluxo Laminar Vertical HD — FLV 4P", descricao: "", caracteristicas: [], aplicacoes: [], beneficios: [] },
+    ],
+  },
 ];
 
 const familiaImagens: Record<string, string> = {
@@ -379,6 +388,7 @@ const familiaImagens: Record<string, string> = {
   bibo: "/equipamentos/bibo/familia.webp",
   "cabine-pintura": "/equipamentos/cabine-pintura/familia.webp",
   "caixa-gaveta": "/equipamentos/caixa-gaveta/familia.webp",
+  "flv-4p": "/equipamentos/flv-4p/flv-4p-bancada-fluxo-laminar.webp",
 };
 
 export function EquipamentosPageClient() {
