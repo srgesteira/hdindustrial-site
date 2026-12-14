@@ -63,9 +63,9 @@ export const FAMILIAS_SEO: FamiliaSeo[] = [
   {
     slug: "fan-filter-unit",
     nome: "Fan Filter Unit (FFU)",
-    title: "Fan Filter Unit (FFU) para sala limpa | Fabricante HD",
+    title: "Fan Filter Unit (FFU) HEPA sob medida — fabricante em SP | HD Industrial",
     description:
-      "Fan Filter Units HD: ventilação e filtragem HEPA em um só módulo para salas limpas e áreas classificadas. Controle preciso de insuflação e fabricação sob medida.",
+      "Fan Filter Unit (FFU) HD: ventilador e filtro HEPA em um só módulo para forro de sala limpa. Vedação em gel ou borracha, pressão diferencial e teste de integridade. Fabricação sob medida em SP.",
     modelos: [{ slug: "uvf", codigo: "UVF", nome: "UVF — Fan Filter Unit" }],
   },
   {

@@ -9,6 +9,7 @@ import { CaixasTerminaisExtra } from "@/components/CaixasTerminaisExtra";
 import { UtaFiltrosExtra } from "@/components/UtaFiltrosExtra";
 import { BiboExtra } from "@/components/BiboExtra";
 import { FluxoLaminarFlvExtra } from "@/components/FluxoLaminarFlvExtra";
+import { FanFilterUnitExtra } from "@/components/FanFilterUnitExtra";
 
 type Modelo = {
   codigo: string;
@@ -560,6 +561,7 @@ export default function EquipamentosFamiliaPage() {
         {familia.slug === "uta" && <UtaFiltrosExtra />}
         {familia.slug === "bibo" && <BiboExtra />}
         {familia.slug === "fluxo-laminar" && <FluxoLaminarFlvExtra />}
+        {familia.slug === "fan-filter-unit" && <FanFilterUnitExtra />}
 
         {familia.cta && (
           <section className="flex flex-col items-start justify-between gap-4 rounded-3xl border border-slate-800/80 bg-slate-950/90 p-5 text-[13px] text-slate-200 sm:flex-row sm:items-center sm:p-6">

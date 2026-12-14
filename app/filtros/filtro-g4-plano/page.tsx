@@ -12,7 +12,7 @@ import { SITE_URL, absoluteUrl, whatsappLink } from "@/lib/site";
 const URL_PATH = "/filtros/filtro-g4-plano";
 const IMG = "/filtros/filtro-g4-plano-v2.webp";
 
-const TITLE = "Filtro G4 Plano (Filtro Grosso) — 25 e 50 mm sob medida | HD";
+const TITLE = "Filtro de Ar G4 Plano 25 e 50 mm — sob medida, sem metal | HD Industrial";
 const DESCRIPTION =
   "Filtro de ar G4 plano (pré-filtro grosso) 100% sem metal: manta de poliéster, moldura de papel craft e cola, espessuras de 25 e 50 mm, em qualquer medida. Classe G4 pela EN 779 / grupo ISO Coarse pela ISO 16890. Orçamento sob consulta.";
 
