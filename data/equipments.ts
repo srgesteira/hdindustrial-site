@@ -36,6 +36,13 @@ export const equipments: Equipment[] = [
     href: "/equipamentos/fluxo-laminar",
   },
   {
+    id: "flv-4p",
+    name: "FLV 4P",
+    description: "Bancada de Fluxo Laminar Vertical HD — lançamento HD Industrial.",
+    image: "/equipamentos/flv-4p/flv-4p-bancada-fluxo-laminar.webp",
+    href: "/equipamentos/flv-4p",
+  },
+  {
     id: "bibo",
     name: "BIBO",
     description: "Bag-In/Bag-Out para troca segura em áreas contaminadas.",
