@@ -14,7 +14,7 @@ const IMG = "/filtros/filtro-g4-plano-v2.webp";
 
 const TITLE = "Filtro de Ar G4 Plano 25 e 50 mm — sob medida, sem metal | HD Industrial";
 const DESCRIPTION =
-  "Filtro de ar G4 plano (pré-filtro grosso) 100% sem metal: manta de poliéster, moldura de papel craft e cola, espessuras de 25 e 50 mm, em qualquer medida. Classe G4 pela EN 779 / grupo ISO Coarse pela ISO 16890. Orçamento sob consulta.";
+  "Filtro de ar G4 plano (pré-filtro grosso) com manta filtrante G4 de poliéster em moldura de papel craft, 100% sem metal. 25 e 50 mm, em qualquer medida, para ar condicionado, fancoil e UTA. G4 (EN 779) / ISO Coarse.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -30,6 +30,9 @@ export const metadata: Metadata = {
     "filtro ISO Coarse",
     "filtro de ar para fancoil",
     "filtro de ar condicionado G4",
+    "filtro G4 ar condicionado",
+    "manta filtrante G4",
+    "filtro manta G4",
   ],
   alternates: { canonical: URL_PATH },
   openGraph: {
@@ -85,6 +88,14 @@ const faq = [
   {
     q: "Qual a diferença entre filtro G4 e M5?",
     a: "O G4 é pré-filtro grosso (grupo ISO Coarse). O M5 é um filtro médio, medido pela eficiência em partículas finas (grupo ISO ePM10 na ISO 16890). Em UTA é comum usar G4 + M5 ou F7 em série.",
+  },
+  {
+    q: "Manta filtrante G4 ou filtro G4 plano: qual a diferença?",
+    a: "A manta filtrante G4 é o meio filtrante (poliéster) vendido solto, em rolo ou cortado, que precisa ser encaixado numa moldura ou tela no equipamento. O filtro G4 plano já vem pronto: a mesma manta de poliéster presa numa moldura de papel craft com grade de reforço, na medida do equipamento. A troca fica mais rápida e a manta não deforma nem deixa fresta por onde o ar passa sem filtrar.",
+  },
+  {
+    q: "Serve como filtro G4 para ar condicionado?",
+    a: "Sim. É o pré-filtro usado no retorno de splits, cassetes, evaporadoras VRF, fancoils, self-contained e UTAs. Basta informar a medida do filtro que está no equipamento e a espessura (25 ou 50 mm).",
   },
   {
     q: "Quais tamanhos vocês fabricam?",
@@ -211,6 +222,13 @@ export default function FiltroG4Page() {
                 </Link>
               </div>
               <p className="text-[12px] text-slate-400">Preço sob consulta — depende da medida, espessura e quantidade.</p>
+              <p className="text-[12px] text-slate-400">
+                Dúvidas sobre classe e troca? Leia{" "}
+                <Link href="/blog/filtro-g4-o-que-e-iso-coarse-quando-trocar" className="text-cyan-300 hover:underline">
+                  Filtro G4: o que é, como fica na ISO 16890 e quando trocar
+                </Link>
+                .
+              </p>
             </div>
           </div>
         </section>
