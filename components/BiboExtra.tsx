@@ -81,6 +81,10 @@ export function BiboExtra() {
           <Link href="/equipamentos/caixas-filtragem" className="text-cyan-300 underline hover:text-cyan-200">
             caixas de filtragem para duto
           </Link>
+          . Passo a passo da troca, aplicações e como especificar:{" "}
+          <Link href="/blog/bag-in-bag-out-bibo-o-que-e-como-funciona" className="text-cyan-300 underline hover:text-cyan-200">
+            Bag In Bag Out: o que é e como funciona a troca
+          </Link>
           .
         </p>
       </section>
