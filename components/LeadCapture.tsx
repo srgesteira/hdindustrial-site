@@ -200,7 +200,10 @@ export function LeadCapture({
         )}
 
         <p className="text-xs text-slate-500">
-          Seus dados são usados apenas para contato técnico-comercial da HD Industrial.
+          Seus dados são usados apenas para contato técnico-comercial da HD Industrial.{" "}
+          <a href="/privacidade" className="underline">
+            Privacidade
+          </a>
         </p>
       </div>
     </section>

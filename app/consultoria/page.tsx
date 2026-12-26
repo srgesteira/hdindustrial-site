@@ -13,7 +13,7 @@ export default function ConsultoriaPage() {
     <div className="min-h-screen bg-slate-950">
       <div className="mx-auto flex w-full max-w-6xl flex-col gap-8 pb-24 pt-20 sm:gap-12 sm:pt-24 md:gap-16">
         {/* Hero */}
-        <section className="grid grid-cols-1 gap-6 md:grid-cols-[1.2fr,0.9fr] md:items-center md:gap-10">
+        <section>
           <div className="space-y-5">
             <p className="text-xs font-semibold  text-cyan-300">
               Consultoria Industrial
@@ -57,34 +57,6 @@ export default function ConsultoriaPage() {
             </div>
           </div>
 
-          <div className="grid gap-2 rounded-2xl border border-slate-800/80 bg-slate-900/70 p-4 text-center text-slate-100 sm:gap-3 sm:rounded-3xl sm:p-6">
-            <div className="grid grid-cols-2 gap-3 text-sm">
-              <div className="rounded-2xl bg-slate-950/70 px-3 py-3">
-                <div className="text-xl font-bold text-amber-400">23+</div>
-                <div className="mt-1 text-xs  text-slate-400">
-                  Anos de experiência
-                </div>
-              </div>
-              <div className="rounded-2xl bg-slate-950/70 px-3 py-3">
-                <div className="text-xl font-bold text-amber-400">200+</div>
-                <div className="mt-1 text-xs  text-slate-400">
-                  Projetos entregues
-                </div>
-              </div>
-              <div className="rounded-2xl bg-slate-950/70 px-3 py-3">
-                <div className="text-xl font-bold text-amber-400">30%</div>
-                <div className="mt-1 text-xs  text-slate-400">
-                  Redução média de custos
-                </div>
-              </div>
-              <div className="rounded-2xl bg-slate-950/70 px-3 py-3">
-                <div className="text-xl font-bold text-amber-400">98%</div>
-                <div className="mt-1 text-xs  text-slate-400">
-                  Satisfação dos clientes
-                </div>
-              </div>
-            </div>
-          </div>
         </section>
 
         {/* Quem somos */}
@@ -370,8 +342,8 @@ export default function ConsultoriaPage() {
           </div>
         </section>
 
-        {/* Diferenciais e resultados */}
-        <section className="grid grid-cols-1 gap-6 md:grid-cols-[1.1fr,1fr] md:gap-8">
+        {/* Diferenciais */}
+        <section>
             <div className="space-y-4 rounded-2xl border border-slate-800/80 bg-slate-950/80 p-4 sm:space-y-5 sm:rounded-3xl sm:p-6 md:p-8">
             <p className="text-xs font-semibold  text-cyan-300">
               Diferenciais
@@ -394,38 +366,6 @@ export default function ConsultoriaPage() {
                 </div>
               ))}
             </div>
-          </div>
-            <div className="space-y-3 rounded-2xl border border-slate-800/80 bg-slate-950/80 p-4 sm:space-y-4 sm:rounded-3xl sm:p-6 md:p-8">
-            <p className="text-xs font-semibold  text-cyan-300">
-              Resultados típicos (referência)
-            </p>
-            <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 sm:gap-3">
-              {[
-                {
-                  label: "Redução de custos operacionais",
-                  valor: "10–30%",
-                },
-                { label: "Melhora de produtividade", valor: "15–25%" },
-                { label: "Queda em retrabalho/refugo", valor: "30–50%" },
-                { label: "Aumento de visibilidade dos KPIs", valor: "100%" },
-              ].map((kpi) => (
-                <div
-                  key={kpi.label}
-                  className="rounded-2xl border border-slate-800/80 bg-slate-900/80 px-4 py-3"
-                >
-                  <p className="text-xs font-semibold  text-slate-400">
-                    {kpi.label}
-                  </p>
-                  <p className="mt-1 text-lg font-bold text-amber-400">
-                    {kpi.valor}
-                  </p>
-                </div>
-              ))}
-            </div>
-            <p className="text-xs text-slate-500">
-              Valores ilustrativos, baseados em experiências anteriores. Resultados
-              reais dependem do contexto específico de cada projeto.
-            </p>
           </div>
         </section>
 

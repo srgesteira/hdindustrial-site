@@ -36,7 +36,7 @@ const faq = [
   },
   {
     q: "E para vazões maiores?",
-    a: "Fabricamos a caixa para filtro cunha (V-bank) 610 x 610 x 292 mm, que chega a 4.000 m³/h. Ela é mais alta que a caixa padrão de 300 mm, então confira o espaço no entreforro. Acima disso, ou para tetos inteiros, a solução é combinar caixas ou usar FFU.",
+    a: "Fabricamos a caixa para filtro cunha (V-bank) 610 x 610 x 292 mm, que chega a 4.000 m³/h. Ela tem cerca de 520 mm de altura, contra 300 mm da caixa padrão, então confira o espaço no entreforro. Acima disso, ou para tetos inteiros, a solução é combinar caixas ou usar FFU.",
   },
 ];
 
@@ -81,7 +81,7 @@ export function CaixasTerminaisExtra() {
         </div>
         <p className="text-sm text-slate-400">
           Vazão de referência a 0,8 m/s de velocidade de face nos filtros planos. A caixa para filtro plano de
-          75 mm tem 300 mm de altura. A caixa para filtro cunha (V-bank) de 292 mm é mais alta, na proporção do filtro, e
+          75 mm tem 300 mm de altura. A caixa para filtro cunha (V-bank) de 292 mm tem cerca de 520 mm de altura e
           chega a 4.000 m³/h. Vedação em borracha (75 mm) ou em gel (80 mm). Outras medidas sob encomenda.
         </p>
       </section>

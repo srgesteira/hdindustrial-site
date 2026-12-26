@@ -36,6 +36,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/especificacoes", priority: 0.8 },
     { path: "/materiais/checklist-qualificacao-sala-limpa", priority: 0.8 },
     { path: "/manual/paineis-daikin", priority: 0.5 },
+    { path: "/privacidade", priority: 0.2 },
   ].map(({ path, priority }) => ({
     url: `${SITE_URL}${path}`,
     lastModified: path === "/blog" ? latestPost : undefined,

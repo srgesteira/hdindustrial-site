@@ -15,6 +15,7 @@ const colunas = [
       { href: "/materiais/checklist-qualificacao-sala-limpa", label: "Checklist de qualificação" },
       { href: "/blog", label: "Artigos" },
       { href: "/empresa", label: "Quem somos" },
+      { href: "/privacidade", label: "Privacidade" },
     ],
   },
 ];
