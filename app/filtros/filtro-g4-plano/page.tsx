@@ -1,3 +1,4 @@
+import { AmpliarImagem } from "@/components/AmpliarImagem";
 /**
  * Página do Filtro Grosso Plano G4 (pré-filtro) — produto de venda direta.
  * Página fixa (server component): título, descrição e dados estruturados
@@ -180,6 +181,7 @@ export default function FiltroG4Page() {
                 sizes="(max-width: 768px) 100vw, 50vw"
                 className="object-contain"
               />
+              <AmpliarImagem src={IMG} alt="Filtro G4 plano" />
             </div>
 
             <div className="flex-1 space-y-4">

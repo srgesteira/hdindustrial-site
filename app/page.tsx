@@ -121,9 +121,12 @@ export default function Home() {
 
       {/* Quem faz */}
       <section className="grid items-center gap-10 py-16 sm:py-24 lg:grid-cols-2 lg:gap-16">
-        <div className="relative aspect-[5/4] overflow-hidden rounded-2xl">
-          <Image src="/equipamentos/caixas-filtragem/entre-dutos-hd-montada.webp" alt="Caixa de filtragem para duto em aço galvanizado, com o puxador laranja da HD" fill sizes="(max-width: 1024px) 100vw, 600px" className="object-cover" />
-        </div>
+        <Link href="/equipamentos/caixas-filtragem/cfd" className="group block">
+          <span className="relative block aspect-[5/4] overflow-hidden rounded-2xl">
+            <Image src="/equipamentos/caixas-filtragem/entre-dutos-hd-montada.webp" alt="Caixa de filtragem para duto em aço galvanizado, com o puxador laranja da HD" fill sizes="(max-width: 1024px) 100vw, 600px" className="object-cover" />
+          </span>
+          <span className="mt-3 block font-semibold text-slate-50 underline underline-offset-4 group-hover:text-cyan-300">Ver a caixa de filtragem para duto</span>
+        </Link>
         <div>
           <h2 className="text-3xl font-semibold text-slate-50 sm:text-4xl">Quem projeta é quem já consertou</h2>
           <p className="mt-4 max-w-lg text-base text-slate-300">

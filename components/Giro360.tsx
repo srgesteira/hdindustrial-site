@@ -1,5 +1,6 @@
 "use client";
 
+import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 
 type Props = {
@@ -10,18 +11,21 @@ type Props = {
   className?: string;
   /** carrega e dá uma volta curta sozinho, para mostrar que gira */
   apresentar?: boolean;
+  /** toque sem arrastar abre esta página; sem href, o toque gira um quarto de volta */
+  href?: string;
 };
 
 const src = (pasta: string, i: number) => `/giro/${pasta}/${String(i).padStart(2, "0")}.webp`;
 
 /** Equipamento em 360°: arrastar com o dedo ou o mouse, ou usar as setas do teclado. */
-export function Giro360({ pasta, quadros = 36, alt, className = "", apresentar = false }: Props) {
+export function Giro360({ pasta, quadros = 36, alt, className = "", apresentar = false, href }: Props) {
+  const router = useRouter();
   const caixa = useRef<HTMLDivElement>(null);
   const imagens = useRef<HTMLImageElement[]>([]);
   const [quadro, setQuadro] = useState(0);
   const [pronto, setPronto] = useState(false);
   const [usou, setUsou] = useState(false);
-  const arraste = useRef<{ x: number; q: number } | null>(null);
+  const arraste = useRef<{ x: number; q: number; moveu: boolean } | null>(null);
   const pedido = useRef(false);
 
   const carregar = useCallback(() => {
@@ -72,6 +76,16 @@ export function Giro360({ pasta, quadros = 36, alt, className = "", apresentar =
 
   const mover = (q: number) => setQuadro(((Math.round(q) % quadros) + quadros) % quadros);
 
+  const girarUmQuarto = () => {
+    if (!pronto) return;
+    let i = 0;
+    const t = setInterval(() => {
+      i += 1;
+      setQuadro((q) => (q + 1) % quadros);
+      if (i >= quadros / 4) clearInterval(t);
+    }, 60);
+  };
+
   return (
     <div
       ref={caixa}
@@ -85,17 +99,26 @@ export function Giro360({ pasta, quadros = 36, alt, className = "", apresentar =
       onPointerDown={(e) => {
         carregar();
         setUsou(true);
-        arraste.current = { x: e.clientX, q: quadro };
+        arraste.current = { x: e.clientX, q: quadro, moveu: false };
         e.currentTarget.setPointerCapture(e.pointerId);
       }}
       onPointerMove={(e) => {
-        if (!arraste.current || !pronto) return;
+        if (!arraste.current) return;
+        if (Math.abs(e.clientX - arraste.current.x) > 6) arraste.current.moveu = true;
+        if (!pronto) return;
         const largura = e.currentTarget.clientWidth || 400;
         mover(arraste.current.q - ((e.clientX - arraste.current.x) / largura) * quadros);
       }}
-      onPointerUp={() => (arraste.current = null)}
+      onPointerUp={() => {
+        const toque = arraste.current && !arraste.current.moveu;
+        arraste.current = null;
+        if (!toque) return;
+        if (href) router.push(href);
+        else girarUmQuarto();
+      }}
       onPointerCancel={() => (arraste.current = null)}
       onKeyDown={(e) => {
+        if (e.key === "Enter" && href) return router.push(href);
         if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
         e.preventDefault();
         setUsou(true);

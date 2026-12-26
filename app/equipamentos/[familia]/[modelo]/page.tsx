@@ -5,6 +5,7 @@ import { useMemo } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { GIROS_PRONTOS } from "@/lib/giros";
+import { AmpliarImagem } from "@/components/AmpliarImagem";
 import { Giro360 } from "@/components/Giro360";
 import { whatsappLink } from "@/lib/site";
 import { LeadCapture } from "@/components/LeadCapture";
@@ -1157,6 +1158,7 @@ export default function EquipamentoModeloPage() {
                   loading="lazy"
                   className={preencheMoldura(mainImg) ? "object-cover" : "object-contain"}
                 />
+                <AmpliarImagem src={mainImg} alt={modelo.nome} />
               </div>
               )}
               {giro && (
@@ -1184,6 +1186,7 @@ export default function EquipamentoModeloPage() {
                           );
                         }}
                       />
+                      <AmpliarImagem src={src} alt={modelo.nome} />
                     </div>
                   ))}
                 </div>

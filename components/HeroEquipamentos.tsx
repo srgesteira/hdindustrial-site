@@ -18,7 +18,7 @@ export function HeroEquipamentos() {
   const it = itens[i];
   return (
     <div className="min-w-0">
-      <Giro360 key={it.pasta} pasta={it.pasta} alt={it.alt} apresentar className="mascara-estudio mx-auto aspect-square w-full max-w-[640px]" />
+      <Giro360 key={it.pasta} pasta={it.pasta} alt={it.alt} href={it.href} apresentar className="mascara-estudio mx-auto aspect-square w-full max-w-[640px]" />
       <div className="mt-1 flex gap-x-5 gap-y-1 overflow-x-auto whitespace-nowrap pb-1 lg:justify-center" role="group" aria-label="Escolha o equipamento">
         {itens.map((x, n) => (
           <button
@@ -33,8 +33,8 @@ export function HeroEquipamentos() {
         ))}
       </div>
       <p className="mt-2 text-sm lg:text-center">
-        <Link href={it.href} className="text-white underline underline-offset-4 hover:text-white">
-          Ver a página do equipamento
+        <Link href={it.href} className="inline-flex min-h-[44px] items-center font-semibold text-white underline underline-offset-4 hover:text-white">
+          Ver {it.nome}
         </Link>
       </p>
     </div>

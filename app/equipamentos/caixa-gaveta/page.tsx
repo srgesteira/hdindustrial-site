@@ -1,3 +1,4 @@
+import { AmpliarImagem } from "@/components/AmpliarImagem";
 /**
  * Família "Caixa Gaveta porta-filtro — CFG" (página fixa, server component).
  * Fica em /equipamentos/caixa-gaveta (a pasta fixa tem prioridade sobre [familia]).
@@ -153,9 +154,11 @@ export default function CaixaGavetaPage() {
             <div className="flex w-full flex-col gap-3 sm:w-1/2">
               <div className="relative aspect-[5/4] w-full overflow-hidden rounded-xl bg-slate-100 sm:rounded-2xl">
                 <Image src={IMG} alt="Caixa gaveta CFG com colarinho circular e dois filtros" fill priority sizes="(max-width: 768px) 100vw, 50vw" className="object-contain" />
+                <AmpliarImagem src={IMG} alt="Caixa gaveta CFG aberta, com os dois filtros" />
               </div>
               <div className="relative aspect-[5/4] w-full overflow-hidden rounded-xl bg-slate-100 ring-1 ring-slate-700/70">
                 <Image src={IMG2} alt="Caixa gaveta CFG fechada" fill sizes="(max-width: 768px) 100vw, 50vw" className="object-cover" />
+                <AmpliarImagem src={IMG2} alt="Caixa gaveta CFG fechada" />
               </div>
             </div>
 
