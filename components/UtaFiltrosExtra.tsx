@@ -6,7 +6,7 @@ import Link from "next/link";
 
 export function UtaFiltrosExtra() {
   return (
-    <section className="space-y-3 rounded-3xl border border-slate-800/80 bg-slate-950/80 p-5 text-[13px] text-slate-200 sm:p-6">
+    <section className="space-y-3 rounded-3xl border border-slate-800/80 bg-slate-950/80 p-5 text-sm text-slate-200 sm:p-6">
       <h2 className="text-sm font-semibold text-slate-50 sm:text-base">Filtros para UTA</h2>
       <p className="leading-relaxed">
         A filtragem da UTA HD é feita em estágios, definidos pelo projeto: um pré-filtro grosso na

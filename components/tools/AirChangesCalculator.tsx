@@ -29,7 +29,7 @@ function num(v: string): number {
 
 const inputCls =
   "w-full rounded-lg border border-slate-700/80 bg-slate-950/60 px-3 py-2 text-sm text-slate-100 focus:border-cyan-400 focus:outline-none";
-const labelCls = "text-[12px] font-medium text-slate-300";
+const labelCls = "text-sm font-medium text-slate-300";
 
 export function AirChangesCalculator() {
   const [modo, setModo] = useState<"dimensionar" | "verificar">("dimensionar");
@@ -117,20 +117,20 @@ export function AirChangesCalculator() {
                 <span className={labelCls}>Cobertura de filtros no teto (%)</span>
                 <input inputMode="decimal" value={cobertura} onChange={(e) => setCobertura(e.target.value)} className={inputCls} />
               </label>
-              <p className="col-span-2 text-[11px] text-slate-500">
+              <p className="col-span-2 text-xs text-slate-500">
                 Zonas ISO 5 / Grau A usam fluxo unidirecional; a referência usual de velocidade é 0,36–0,54 m/s na
                 posição de trabalho (guia EU GMP Anexo 1). Aqui a vazão sai da velocidade × área filtrante.
               </p>
             </div>
           ) : (
             <>
-              <div className="flex gap-2 text-[12px]">
+              <div className="flex gap-2 text-sm">
                 {(["dimensionar", "verificar"] as const).map((m) => (
                   <button
                     key={m}
                     type="button"
                     onClick={() => setModo(m)}
-                    className={`rounded-full px-3 py-1.5 font-semibold ${modo === m ? "bg-cyan-400 text-slate-950" : "border border-slate-700 text-slate-300"}`}
+                    className={`rounded-xl px-3 py-1.5 font-semibold ${modo === m ? "bg-cyan-400 text-slate-950" : "border border-slate-700 text-slate-300"}`}
                   >
                     {m === "dimensionar" ? "Calcular a vazão necessária" : "Verificar uma vazão existente"}
                   </button>
@@ -154,7 +154,7 @@ export function AirChangesCalculator() {
         </div>
 
         <div className="flex flex-col justify-center gap-3 rounded-xl border border-cyan-500/20 bg-slate-950/70 p-5">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-cyan-300/80">Resultado</p>
+          <p className="text-xs font-semibold  text-cyan-300/80">Resultado</p>
           <p className="text-sm text-slate-400">Volume da sala: <span className="text-slate-100">{fmt(r.V, 1)} m³</span></p>
           <p className="text-sm text-slate-400">
             Vazão de insuflamento: <span className="text-2xl font-semibold text-slate-50">{fmt(r.Q)} m³/h</span>
@@ -169,7 +169,7 @@ export function AirChangesCalculator() {
             </p>
           )}
           {status && <p className={`text-sm ${status.cls}`}>{status.txt}</p>}
-          <p className="text-[11px] leading-relaxed text-slate-500">
+          <p className="text-xs leading-relaxed text-slate-500">
             Faixas orientativas de projeto, não substituem cálculo de carga de partículas, tempo de recuperação e
             qualificação. Cada sala precisa ser validada.
           </p>

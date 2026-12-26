@@ -54,16 +54,16 @@ export default async function AplicacaoPage({ params }: Props) {
   return (
     <div className="min-h-screen bg-slate-950">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <div className="mx-auto flex w-full max-w-5xl flex-col gap-8 px-5 pb-20 pt-20 sm:px-6 sm:pt-24 lg:px-8">
+      <div className="mx-auto flex w-full max-w-5xl flex-col gap-8 pb-20 pt-20 sm:pt-24">
         <header className="space-y-3">
-          <nav className="flex flex-wrap items-center gap-1 text-[11px] font-medium uppercase tracking-[0.22em] text-slate-400">
+          <nav className="flex flex-wrap items-center gap-1 text-xs font-medium  text-slate-400">
             <Link href="/aplicacoes" className="hover:text-cyan-200">
               Aplicações
             </Link>
             <span>/</span>
             <span className="text-cyan-300/80">{a.setor}</span>
           </nav>
-          <h1 className="text-[1.4rem] font-semibold leading-tight tracking-tight text-slate-50 sm:text-3xl">{a.h1}</h1>
+          <h1 className="text-[2rem] font-semibold leading-tight tracking-tight text-slate-50 sm:text-3xl">{a.h1}</h1>
           <p className="max-w-3xl text-sm leading-relaxed text-slate-300">{a.intro}</p>
           <div className="flex flex-wrap gap-3 pt-1">
             <a href="#orcamento" className="btn-primary inline-flex min-h-[44px] items-center px-5 py-2.5 text-sm">
@@ -72,7 +72,7 @@ export default async function AplicacaoPage({ params }: Props) {
             <WhatsAppLink
               message={`Olá! Vim pela página "${a.setor}" do site da HD e quero falar sobre um projeto.`}
               origem={`${origem} (botão topo)`}
-              className="inline-flex min-h-[44px] items-center rounded-full bg-[#25D366] px-5 py-2.5 text-sm font-semibold text-white hover:brightness-110"
+              className="inline-flex min-h-[44px] items-center rounded-xl bg-[#25D366] px-5 py-2.5 text-sm font-semibold text-white hover:brightness-110"
             >
               Falar no WhatsApp
             </WhatsAppLink>
@@ -95,7 +95,7 @@ export default async function AplicacaoPage({ params }: Props) {
                 <li key={n}>{n}</li>
               ))}
             </ul>
-            <p className="mt-3 text-[12px] text-slate-500">
+            <p className="mt-3 text-sm text-slate-500">
               O atendimento às normas é demonstrado no projeto e na qualificação de cada instalação. Os equipamentos HD são
               fabricados conforme a especificação do seu projeto.
             </p>
@@ -112,8 +112,8 @@ export default async function AplicacaoPage({ params }: Props) {
                 className="group rounded-xl border border-slate-800/80 bg-slate-950/70 p-4 transition hover:border-cyan-400/60"
               >
                 <p className="text-sm font-semibold text-slate-100 group-hover:text-cyan-200">{e.nome}</p>
-                <p className="mt-1 text-[13px] text-slate-400">{e.porque}</p>
-                <p className="mt-2 text-[12px] font-semibold text-cyan-300">Ver equipamento →</p>
+                <p className="mt-1 text-sm text-slate-400">{e.porque}</p>
+                <p className="mt-2 text-sm font-semibold text-cyan-300">Ver equipamento</p>
               </Link>
             ))}
           </div>

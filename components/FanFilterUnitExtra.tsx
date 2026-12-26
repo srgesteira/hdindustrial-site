@@ -51,14 +51,14 @@ export function FanFilterUnitExtra() {
   return (
     <div className="space-y-6">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <section className="space-y-3 rounded-3xl border border-slate-800/80 bg-slate-950/80 p-5 text-[13px] text-slate-200 sm:p-6">
+      <section className="space-y-3 rounded-3xl border border-slate-800/80 bg-slate-950/80 p-5 text-sm text-slate-200 sm:p-6">
         <h2 className="text-sm font-semibold text-slate-50 sm:text-base">Como funciona a Fan Filter Unit</h2>
         <p className="leading-relaxed">
           A FFU fica no forro técnico da sala limpa. O ventilador força o ar através do filtro HEPA, e a
           descarga sai direto pelo conjunto filtrante, com distribuição uniforme do fluxo no ambiente.
           Cada unidade faz a própria insuflação, com controle preciso da vazão.
         </p>
-        <h3 className="pt-2 text-[13px] font-semibold text-slate-50 sm:text-sm">O que a FFU HD tem</h3>
+        <h3 className="pt-2 text-sm font-semibold text-slate-50 sm:text-sm">O que a FFU HD tem</h3>
         <ul className="list-disc space-y-1 pl-5 leading-relaxed">
           {itens.map((i) => (
             <li key={i}>{i}</li>
@@ -80,12 +80,12 @@ export function FanFilterUnitExtra() {
           .
         </p>
       </section>
-      <section className="space-y-3 rounded-3xl border border-slate-800/80 bg-slate-950/80 p-5 text-[13px] text-slate-200 sm:p-6">
+      <section className="space-y-3 rounded-3xl border border-slate-800/80 bg-slate-950/80 p-5 text-sm text-slate-200 sm:p-6">
         <h2 className="text-sm font-semibold text-slate-50 sm:text-base">Perguntas frequentes sobre Fan Filter Unit</h2>
         <div className="space-y-3">
           {faq.map((f) => (
             <div key={f.q}>
-              <h3 className="text-[13px] font-semibold text-slate-50 sm:text-sm">{f.q}</h3>
+              <h3 className="text-sm font-semibold text-slate-50 sm:text-sm">{f.q}</h3>
               <p className="leading-relaxed">{f.a}</p>
             </div>
           ))}

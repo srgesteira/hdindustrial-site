@@ -29,7 +29,7 @@ const fmt = (n: number, d = 0) =>
 
 const inputCls =
   "w-full rounded-lg border border-slate-700/80 bg-slate-950/60 px-3 py-2 text-sm text-slate-100 focus:border-cyan-400 focus:outline-none";
-const labelCls = "text-[12px] font-medium text-slate-300";
+const labelCls = "text-sm font-medium text-slate-300";
 
 export function TerminalCountCalculator() {
   const [area, setArea] = useState("40");
@@ -124,7 +124,7 @@ export function TerminalCountCalculator() {
               <input inputMode="decimal" value={vel} onChange={(e) => setVel(e.target.value)} className={inputCls} />
             </label>
           </div>
-          <p className="text-[11px] text-slate-500">
+          <p className="text-xs text-slate-500">
             Para salas ISO 5 / Grau A com fluxo unidirecional, use a{" "}
             <a href="/ferramentas/trocas-de-ar" className="text-cyan-300 hover:text-cyan-200">
               calculadora de trocas de ar
@@ -134,7 +134,7 @@ export function TerminalCountCalculator() {
         </div>
 
         <div className="flex flex-col justify-center gap-3 rounded-xl border border-cyan-500/20 bg-slate-950/70 p-5">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-cyan-300/80">Resultado</p>
+          <p className="text-xs font-semibold  text-cyan-300/80">Resultado</p>
           <p className="text-sm text-slate-400">
             Quantidade: <span className="text-2xl font-semibold text-slate-50">{Number.isFinite(r.n) ? r.n : "—"} unidades</span>
           </p>
@@ -149,7 +149,7 @@ export function TerminalCountCalculator() {
             Uma unidade a cada <span className="font-semibold text-slate-50">{fmt(r.areaPorUnidade, 1)} m²</span> de forro ·
             cobertura de filtros <span className="font-semibold text-slate-50">{fmt(r.cobertura, 1)}%</span>
           </p>
-          <p className="text-[11px] leading-relaxed text-slate-500">
+          <p className="text-xs leading-relaxed text-slate-500">
             Estimativa orientativa. Distribua as unidades de forma uniforme, priorizando a área de processo, e confirme
             com carga térmica, cascata de pressão e qualificação. Velocidade de face usual em terminais HEPA: em torno de
             0,45 m/s.

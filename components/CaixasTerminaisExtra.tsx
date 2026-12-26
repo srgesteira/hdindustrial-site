@@ -53,14 +53,14 @@ export function CaixasTerminaisExtra() {
   return (
     <div className="space-y-6">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <section className="space-y-3 rounded-3xl border border-slate-800/80 bg-slate-950/80 p-5 text-[13px] text-slate-200 sm:p-6">
+      <section className="space-y-3 rounded-3xl border border-slate-800/80 bg-slate-950/80 p-5 text-sm text-slate-200 sm:p-6">
         <h2 className="text-sm font-semibold text-slate-50 sm:text-base">
           Medidas padrão de caixa terminal HEPA
         </h2>
         <div className="overflow-x-auto">
-          <table className="w-full min-w-[520px] border-collapse text-left text-[13px]">
+          <table className="w-full min-w-[520px] border-collapse text-left text-sm">
             <thead>
-              <tr className="border-b border-slate-700 text-[11px] uppercase tracking-[0.12em] text-slate-400">
+              <tr className="border-b border-slate-700 text-xs  text-slate-400">
                 <th className="py-2 pr-3 font-semibold">Filtro H14 (mm)</th>
                 <th className="py-2 pr-3 font-semibold">Espessura (mm)</th>
                 <th className="py-2 pr-3 font-semibold">Vazão (m³/h)</th>
@@ -79,14 +79,14 @@ export function CaixasTerminaisExtra() {
             </tbody>
           </table>
         </div>
-        <p className="text-[12px] text-slate-400">
+        <p className="text-sm text-slate-400">
           Vazão de referência para velocidade de face de 0,45 m/s nos filtros planos; filtro cunha
           (V-bank) de 292 mm para até 4.000 m³/h. Filtros de 75 mm com vedação em borracha ou 80 mm
           com vedação em gel. Outras medidas sob encomenda.
         </p>
       </section>
 
-      <section className="space-y-4 rounded-3xl border border-slate-800/80 bg-slate-950/80 p-5 text-[13px] text-slate-200 sm:p-6">
+      <section className="space-y-4 rounded-3xl border border-slate-800/80 bg-slate-950/80 p-5 text-sm text-slate-200 sm:p-6">
         <h2 className="text-sm font-semibold text-slate-50 sm:text-base">Perguntas frequentes sobre caixa terminal</h2>
         {faq.map((f) => (
           <div key={f.q} className="space-y-1">

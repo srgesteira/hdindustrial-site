@@ -109,7 +109,7 @@ export function Markdown({ source }: { source: string }) {
         switch (b.type) {
           case "h2":
             return (
-              <h2 key={idx} id={slugifyHeading(b.text)} className="mt-8 text-lg font-semibold text-slate-50 sm:text-xl">
+              <h2 key={idx} id={slugifyHeading(b.text)} className="mt-8 text-2xl font-semibold text-slate-50 sm:text-3xl">
                 {inline(b.text)}
               </h2>
             );

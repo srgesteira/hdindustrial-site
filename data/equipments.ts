@@ -6,76 +6,20 @@ export type Equipment = {
   href: string;
 };
 
-export const equipments: Equipment[] = [
-  {
-    id: "uta",
-    name: "UTA",
-    description: "Unidades de Tratamento de Ar sob medida, com ventilação eletrônica.",
-    image: "/hero/uta.webp",
-    href: "/equipamentos/uta",
-  },
-  {
-    id: "cve1e",
-    name: "CVE1E",
-    description: "Ventilação e filtragem compacta, em diferentes vazões e sob medida.",
-    image: "/hero/cve1e.webp",
-    href: "/equipamentos/ventilacao-exaustao-compacta",
-  },
-  {
-    id: "fxsq",
-    name: "Flanges de Sucção DAIKIN",
-    description: "Interface de sucção padronizada para FXSQ/FXMQ.",
-    image: "/hero/fxsq.jpeg",
-    href: "/equipamentos/fxsq",
-  },
-  {
-    id: "fluxo-laminar",
-    name: "Fluxo Laminar Unidirecional",
-    description: "Fluxo unidirecional com HEPA/ULPA para áreas críticas.",
-    image: "/hero/Fluxo%20laminar%20.jpeg",
-    href: "/equipamentos/fluxo-laminar",
-  },
-  {
-    id: "flv-4p",
-    name: "FLV 4P",
-    description: "Bancada de Fluxo Laminar Vertical HD — lançamento HD Industrial.",
-    image: "/equipamentos/flv-4p/flv-4p-hd-real.webp",
-    href: "/equipamentos/flv-4p",
-  },
-  {
-    id: "bibo",
-    name: "BIBO",
-    description: "Bag-In/Bag-Out para troca segura em áreas contaminadas.",
-    image: "/hero/Bibo%20convencional.jpeg",
-    href: "/equipamentos/bibo",
-  },
-  {
-    id: "ffu",
-    name: "FFU",
-    description: "Fan Filter Unit para salas limpas e áreas classificadas.",
-    image: "/equipamentos/fan-filter-unit/ffu-hd-montado.webp",
-    href: "/equipamentos/fan-filter-unit",
-  },
-  {
-    id: "caixas-terminais",
-    name: "Caixas Terminais",
-    description: "Caixas terminais HEPA para ambientes críticos.",
-    image: "/equipamentos/caixas-terminais/ctsc-hd-montada.webp",
-    href: "/equipamentos/caixas-terminais",
-  },
-  {
-    id: "cabine-pintura",
-    name: "Cabine de Pintura",
-    description: "Captação e filtragem de overspray em processos industriais.",
-    image: "/hero/Cabine%20de%20pintura.jpeg",
-    href: "/equipamentos/cabine-pintura",
-  },
-  {
-    id: "caixas-filtragem",
-    name: "Caixas entre dutos",
-    description: "Filtragem intermediária integrada em redes de dutos HVAC.",
-    image: "/equipamentos/caixas-filtragem/entre-dutos-hd-aberta.webp",
-    href: "/equipamentos/caixas-filtragem",
-  },
-];
+const E = "/equipamentos";
 
+/** Vitrine da página inicial e da página de equipamentos: nome, para que serve e imagem. */
+export const equipments: Equipment[] = [
+  { id: "caixas-terminais", name: "Caixas terminais HEPA", description: "O último filtro antes da sala. Entrada superior ou lateral, com difusor.", image: `${E}/caixas-terminais/ctsc-hd-aberta.webp`, href: `${E}/caixas-terminais` },
+  { id: "ffu", name: "Fan filter", description: "Ventilador e filtro HEPA no mesmo módulo, para forro de sala limpa.", image: `${E}/fan-filter-unit/ffu-hd-montado.webp`, href: `${E}/fan-filter-unit` },
+  { id: "flv-4p", name: "Bancada de fluxo laminar FLV 4P", description: "Área de trabalho ISO 5 para manipulação estéril.", image: `${E}/flv-4p/flv-4p-hd-real-frente.webp`, href: `${E}/flv-4p` },
+  { id: "bibo", name: "BIBO", description: "Troca de filtro contaminado dentro de saco, sem contato com o operador.", image: `${E}/bibo/bibo-c-hd-aberto.webp`, href: `${E}/bibo` },
+  { id: "caixas-filtragem", name: "Caixas de filtragem para duto", description: "Um ou dois estágios de filtro no meio da rede de dutos.", image: `${E}/caixas-filtragem/entre-dutos-hd-aberta.webp`, href: `${E}/caixas-filtragem` },
+  { id: "caixa-gaveta", name: "Caixa gaveta", description: "Filtro que sai pela lateral, sem desmontar o duto.", image: `${E}/caixa-gaveta/cfg-hd-aberta.webp`, href: `${E}/caixa-gaveta` },
+  { id: "cve1e", name: "Ventilação compacta CVE1E", description: "Ventilador, filtro e isolamento acústico numa caixa só.", image: `${E}/ventilacao-exaustao-compacta/cve1e-hd-montada.webp`, href: `${E}/ventilacao-exaustao-compacta` },
+  { id: "cfve", name: "Ventilação e exaustão com filtragem", description: "Pré-filtro, carvão e ventilador em módulos.", image: `${E}/ventilacao-exaustao/cfve-hd-aberta.webp`, href: `${E}/ventilacao-exaustao` },
+  { id: "uta", name: "Unidade de tratamento de ar", description: "Filtra, resfria e controla a umidade do ambiente inteiro.", image: `${E}/uta/uta-hd-real.webp`, href: `${E}/uta` },
+  { id: "fluxo-laminar", name: "Fluxo laminar de teto", description: "Área limpa montada em volta da sua máquina ou bancada.", image: `${E}/fluxo-laminar/ufl-hd-montado.webp`, href: `${E}/fluxo-laminar` },
+  { id: "cabine-pintura", name: "Cabine de pintura", description: "Retém a névoa de tinta antes de o ar sair.", image: `${E}/cabine-pintura/pem-hd-montada.webp`, href: `${E}/cabine-pintura` },
+  { id: "fxsq", name: "Flanges de sucção para Daikin", description: "Porta-filtro sob medida para FXSQ e FXMQ.", image: `${E}/fxsq/fxsq.jpeg`, href: `${E}/fxsq` },
+];

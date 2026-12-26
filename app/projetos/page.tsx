@@ -12,13 +12,13 @@ export const metadata = {
 export default function ProjetosPage() {
   return (
     <div className="min-h-screen bg-slate-950">
-      <div className="mx-auto flex max-w-6xl flex-col gap-6 px-5 pb-20 pt-20 sm:gap-8 sm:px-6 sm:pt-24 md:gap-10 lg:px-8">
+      <div className="mx-auto flex max-w-6xl flex-col gap-6 pb-20 pt-20 sm:gap-8 sm:pt-24 md:gap-10">
       {/* Hero interno */}
-      <section className="space-y-3 rounded-2xl border border-slate-800/80 bg-gradient-to-r from-slate-950 via-slate-900 to-slate-950 px-5 py-6 shadow-[0_22px_80px_rgba(15,23,42,0.9)] sm:space-y-4 sm:rounded-3xl sm:px-6 sm:py-8 md:px-8 lg:px-10">
-        <p className="text-xs font-semibold uppercase tracking-[0.22em] text-cyan-300/80">
+      <section className="space-y-3 rounded-2xl border border-slate-800/80 bg-slate-900 px-5 py-6 sm:space-y-4 sm:rounded-3xl sm:px-6 sm:py-8 md:px-8 lg:px-10">
+        <p className="text-xs font-semibold  text-cyan-300/80">
           Engenharia aplicada
         </p>
-        <h1 className="text-[1.2rem] font-semibold leading-tight tracking-tight text-slate-50 sm:text-2xl md:text-3xl">
+        <h1 className="text-[2rem] font-semibold leading-tight tracking-tight text-slate-50 sm:text-4xl lg:text-5xl">
           Projetos HVAC e infraestrutura industrial
         </h1>
         <p className="max-w-2xl text-sm text-slate-400">
@@ -35,17 +35,16 @@ export default function ProjetosPage() {
         </div>
         <Link
           href="/projetos-hvac"
-          className="inline-flex items-center gap-2 text-[12px] font-semibold text-cyan-300 transition hover:text-cyan-200"
+          className="inline-flex items-center gap-2 text-sm font-semibold text-cyan-300 transition hover:text-cyan-200"
         >
           Ver portfólio técnico de projetos HVAC
-          <span aria-hidden>→</span>
         </Link>
       </section>
 
       {/* Introdução / atuação */}
       <section className="space-y-4">
         <div className="space-y-2">
-          <h2 className="text-lg font-semibold text-slate-50 sm:text-xl">
+          <h2 className="text-2xl font-semibold text-slate-50 sm:text-3xl">
             Atuação em ambientes críticos
           </h2>
           <p className="max-w-3xl text-sm text-slate-400">
@@ -87,7 +86,7 @@ export default function ProjetosPage() {
 
       {/* Fluxo de processo */}
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold text-slate-50 sm:text-xl">
+        <h2 className="text-2xl font-semibold text-slate-50 sm:text-3xl">
           Fluxo do processo de projeto
         </h2>
         <div className="relative rounded-2xl border border-slate-800/80 bg-slate-950/80 px-3 py-4 sm:rounded-3xl sm:px-6 sm:py-6">
@@ -102,14 +101,14 @@ export default function ProjetosPage() {
                   className="flex flex-col items-start gap-2 sm:items-center"
                 >
                   <div className="flex items-center gap-2">
-                    <span className="flex h-7 w-7 items-center justify-center rounded-full bg-cyan-500/15 text-[11px] font-semibold text-cyan-300 ring-1 ring-cyan-400/60">
+                    <span className="flex h-7 w-7 items-center justify-center rounded-full bg-cyan-500/15 text-xs font-semibold text-cyan-300 ring-1 ring-cyan-400/60">
                       {index + 1}
                     </span>
-                    <span className="text-xs font-semibold text-slate-100 sm:text-[11px]">
+                    <span className="text-xs font-semibold text-slate-100 sm:text-xs">
                       {etapa}
                     </span>
                   </div>
-                  <p className="mt-1 text-[11px] leading-relaxed text-slate-400 sm:text-center">
+                  <p className="mt-1 text-xs leading-relaxed text-slate-400 sm:text-center">
                     {index === 0 &&
                       "Entendimento do processo, riscos e requisitos de qualidade do ar."}
                     {index === 1 &&
@@ -128,7 +127,7 @@ export default function ProjetosPage() {
 
       {/* Tipos de projetos */}
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold text-slate-50 sm:text-xl">
+        <h2 className="text-2xl font-semibold text-slate-50 sm:text-3xl">
           Tipos de projetos
         </h2>
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 md:gap-4">
@@ -177,7 +176,7 @@ export default function ProjetosPage() {
 
       {/* O que entregamos */}
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold text-slate-50 sm:text-xl">
+        <h2 className="text-2xl font-semibold text-slate-50 sm:text-3xl">
           O que o projeto entrega
         </h2>
         <div className="grid grid-cols-1 gap-3 text-xs leading-relaxed text-slate-400 sm:grid-cols-2 md:grid-cols-3 md:gap-4">
@@ -219,13 +218,13 @@ export default function ProjetosPage() {
 
       {/* CTA final */}
       <section className="space-y-4">
-        <div className="rounded-2xl border border-cyan-500/40 bg-gradient-to-r from-cyan-500/15 via-slate-900 to-slate-950 px-4 py-5 text-sm text-slate-200 shadow-[0_20px_70px_rgba(8,47,73,0.9)] sm:rounded-3xl sm:px-6 sm:py-7 md:px-8 lg:px-10">
+        <div className="rounded-2xl border border-cyan-500/40 bg-gradient-to-r from-slate-900 to-slate-900 px-4 py-5 text-sm text-slate-200 sm:rounded-3xl sm:px-6 sm:py-7 md:px-8 lg:px-10">
           <div className="flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-6">
             <div className="max-w-xl space-y-2">
-              <p className="text-xs font-semibold uppercase tracking-[0.22em] text-cyan-300">
+              <p className="text-xs font-semibold  text-cyan-300">
                 Precisa de um projeto?
               </p>
-              <h2 className="text-lg font-semibold text-slate-50 sm:text-xl">
+              <h2 className="text-2xl font-semibold text-slate-50 sm:text-3xl">
                 Conecte seu desafio industrial à engenharia da HD
               </h2>
               <p className="text-xs text-slate-300 sm:text-sm">

@@ -30,16 +30,16 @@ export default function ChecklistPage() {
   return (
     <div className="print-page min-h-screen bg-slate-950">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <div className="mx-auto flex w-full max-w-5xl flex-col gap-8 px-5 pb-20 pt-20 sm:px-6 sm:pt-24 lg:px-8">
+      <div className="mx-auto flex w-full max-w-5xl flex-col gap-8 pb-20 pt-20 sm:pt-24">
         <div className="no-print space-y-3">
-          <nav className="flex flex-wrap items-center gap-1 text-[11px] font-medium uppercase tracking-[0.22em] text-slate-400">
+          <nav className="flex flex-wrap items-center gap-1 text-xs font-medium  text-slate-400">
             <Link href="/ferramentas" className="hover:text-cyan-200">
               Ferramentas
             </Link>
             <span>/</span>
             <span className="text-cyan-300/80">Material gratuito</span>
           </nav>
-          <h1 className="text-[1.4rem] font-semibold leading-tight tracking-tight text-slate-50 sm:text-3xl">
+          <h1 className="text-[2rem] font-semibold leading-tight tracking-tight text-slate-50 sm:text-3xl">
             Checklist de qualificação de sala limpa
           </h1>
           <p className="max-w-3xl text-sm leading-relaxed text-slate-300">
@@ -53,7 +53,7 @@ export default function ChecklistPage() {
           {CHECKLIST.map((s) => (
             <div key={s.titulo} className="rounded-xl border border-slate-800 bg-slate-900/50 p-4">
               <p className="text-sm font-semibold text-slate-100">{s.titulo}</p>
-              <p className="mt-1 text-[13px] text-slate-400">{s.itens.length} itens para conferir</p>
+              <p className="mt-1 text-sm text-slate-400">{s.itens.length} itens para conferir</p>
             </div>
           ))}
         </section>

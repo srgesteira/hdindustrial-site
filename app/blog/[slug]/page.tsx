@@ -119,19 +119,19 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <div className="mx-auto flex w-full max-w-3xl flex-col gap-6 px-5 pb-20 pt-20 sm:gap-8 sm:px-6 sm:pt-24 lg:px-0">
+      <div className="mx-auto flex w-full max-w-3xl flex-col gap-6 pb-20 pt-20 sm:gap-8 sm:pt-24 lg:px-0">
         <header className="space-y-3">
-          <nav className="flex flex-wrap items-center gap-1 text-[11px] font-medium uppercase tracking-[0.22em] text-slate-400">
+          <nav className="flex flex-wrap items-center gap-1 text-xs font-medium  text-slate-400">
             <Link href="/blog" className="hover:text-cyan-200">
               Blog
             </Link>
             <span>/</span>
             <span className="text-cyan-300/80">Artigo técnico</span>
           </nav>
-          <h1 className="text-[1.4rem] font-semibold leading-tight tracking-tight text-slate-50 sm:text-3xl">
+          <h1 className="text-[2rem] font-semibold leading-tight tracking-tight text-slate-50 sm:text-3xl">
             {title}
           </h1>
-          <p className="text-[12px] text-slate-400">
+          <p className="text-sm text-slate-400">
             Por <span className="text-slate-300">{AUTHOR.name}</span> · {AUTHOR.jobTitle} · Publicado em{" "}
             {formattedDate} · {readingMinutes(post)} min de leitura
           </p>
@@ -143,7 +143,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
 
         {equipment.length > 0 && (
           <section className="rounded-2xl border border-cyan-500/20 bg-slate-900/60 p-5 sm:p-6">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-cyan-300/80">
+            <p className="text-xs font-semibold  text-cyan-300/80">
               Fabricação própria HD
             </p>
             <h2 className="mt-1 text-base font-semibold text-slate-50 sm:text-lg">
@@ -166,8 +166,8 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                   )}
                   <div className="min-w-0">
                     <p className="text-sm font-semibold text-slate-100 group-hover:text-cyan-200">{eq.name}</p>
-                    <p className="text-[12px] leading-snug text-slate-400">{eq.description}</p>
-                    <p className="mt-1 text-[12px] font-semibold text-cyan-300">Ver equipamento →</p>
+                    <p className="text-sm leading-snug text-slate-400">{eq.description}</p>
+                    <p className="mt-1 text-sm font-semibold text-cyan-300">Ver equipamento</p>
                   </div>
                 </Link>
               ))}
@@ -176,13 +176,13 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
               <WhatsAppLink
                 message={`Olá! Li o artigo "${title}" no site da HD e quero falar sobre um orçamento.`}
                 origem={`${origem} (botão orçamento)`}
-                className="inline-flex min-h-[44px] items-center rounded-full bg-[#25D366] px-5 py-2.5 text-sm font-semibold text-white hover:brightness-110"
+                className="inline-flex min-h-[44px] items-center rounded-xl bg-[#25D366] px-5 py-2.5 text-sm font-semibold text-white hover:brightness-110"
               >
                 Pedir orçamento no WhatsApp
               </WhatsAppLink>
               <a
                 href="#orcamento"
-                className="inline-flex min-h-[44px] items-center rounded-full border border-slate-700 px-5 py-2.5 text-sm font-semibold text-slate-200 hover:border-cyan-400 hover:text-cyan-200"
+                className="inline-flex min-h-[44px] items-center rounded-xl border border-slate-700 px-5 py-2.5 text-sm font-semibold text-slate-200 hover:border-cyan-400 hover:text-cyan-200"
               >
                 Pedir análise técnica gratuita
               </a>
@@ -211,7 +211,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
 
         <Link
           href="/blog"
-          className="text-[12px] font-semibold text-cyan-300 transition hover:text-cyan-200"
+          className="text-sm font-semibold text-cyan-300 transition hover:text-cyan-200"
         >
           ← Voltar para o blog
         </Link>

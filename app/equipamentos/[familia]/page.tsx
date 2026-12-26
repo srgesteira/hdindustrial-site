@@ -4,6 +4,8 @@ import { preencheMoldura } from "@/lib/imagem-real";
 import { useMemo } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { AbrirEquipamento } from "@/components/AbrirEquipamento";
+import { LeadCapture } from "@/components/LeadCapture";
 import { useParams, useRouter } from "next/navigation";
 import { motion } from "framer-motion";
 import { CaixasTerminaisExtra } from "@/components/CaixasTerminaisExtra";
@@ -58,7 +60,7 @@ const familias: Familia[] = [
         codigo: "UTA-AG",
         slug: "agua-gelada",
         nome: "UTA Água Gelada",
-        imagem: "/equipamentos/uta/uta-ag-1.webp",
+        imagem: "/equipamentos/uta/uta-hd-real.webp",
         descricao:
           "Condicionamento por serpentina de água gelada, integrada à central de água gelada do sistema, com ventilação eletrônica e configuração sob medida.",
         caracteristicas: [
@@ -73,7 +75,7 @@ const familias: Familia[] = [
         codigo: "UTA-DX",
         slug: "expansao-direta",
         nome: "UTA Expansão Direta",
-        imagem: "/equipamentos/uta/uta-dx-1.webp",
+        imagem: "/equipamentos/uta/uta-hd-real.webp",
         descricao:
           "Condicionamento por expansão direta de fluido refrigerante, compatível com o sistema de climatização previsto, com ventilação eletrônica e configuração sob medida.",
         caracteristicas: [
@@ -156,7 +158,7 @@ const familias: Familia[] = [
         codigo: "UFL",
         slug: "ufl",
         nome: "UFL · Fluxo Laminar Unidirecional",
-        imagem: "/equipamentos/fluxo%20laminar/fluxo%20laminar.jpeg",
+        imagem: "/equipamentos/fluxo-laminar/ufl-hd-montado.webp",
         descricao:
           "Sistema de fluxo laminar vertical com filtragem absoluta (HEPA/ULPA) para controle de contaminação em áreas críticas, com performance uniforme e validável.",
         caracteristicas: [
@@ -225,6 +227,7 @@ const familias: Familia[] = [
       },
       {
         codigo: "CTLC",
+        imagem: "/equipamentos/caixas-terminais/ctlc-hd-montada.webp",
         nome: "Caixa Terminal Entrada Lateral Circular",
         descricao: "Entrada lateral para conexão com dutos circulares.",
         caracteristicas: [
@@ -293,7 +296,7 @@ const familias: Familia[] = [
         codigo: "CFV",
         slug: "cfv",
         nome: "CFV · Caixa de Filtragem Vertical",
-        imagem: "/equipamentos/caixas-filtragem/cf2-2e-1.webp",
+        imagem: "/equipamentos/caixas-filtragem/cfv-hd-montada.webp",
         descricao:
           "Unidade de filtragem com acesso vertical projetada para facilitar manutenção e substituição de filtros.",
         caracteristicas: [],
@@ -310,6 +313,7 @@ const familias: Familia[] = [
     modelos: [
       {
         codigo: "CFVE",
+        imagem: "/equipamentos/ventilacao-exaustao/cfve-hd-montada.webp",
         nome: "Caixa de Filtragem com Ventilador (CFVE)",
         descricao:
           "Conjunto integrado de caixa de filtragem com ventilador para sistemas compactos.",
@@ -352,7 +356,7 @@ const familias: Familia[] = [
       {
         codigo: "CVE1E",
         slug: "cve1e",
-        imagem: "/equipamentos/ventilacao-exaustao-compacta/cve1e-1.webp",
+        imagem: "/equipamentos/ventilacao-exaustao-compacta/cve1e-hd-montada.webp",
         nome: "CVE1E · Caixa de Ventilação e Filtragem",
         descricao:
           "Caixa de ventilação e filtragem compacta para renovação de ar, disponível em diferentes vazões e customizável conforme o projeto.",
@@ -378,7 +382,7 @@ const familias: Familia[] = [
         codigo: "BIBO-C",
         slug: "bibo-c",
         nome: "BIBO-C · Bag In Bag Out – Caixa de Filtragem",
-        imagem: "/equipamentos/bibo/bibo-c-1.webp",
+        imagem: "/equipamentos/bibo/bibo-c-hd-montado.webp",
         descricao:
           "Sistema de filtragem com troca segura de filtros contaminados através de bolsas seladas.",
         caracteristicas: [],
@@ -389,7 +393,7 @@ const familias: Familia[] = [
         codigo: "BIBO-V",
         slug: "bibo-v",
         nome: "BIBO-V · Bag In Bag Out – Caixa de Ventilação e Filtragem",
-        imagem: "/equipamentos/bibo/bibo-v-1.webp",
+        imagem: "/equipamentos/bibo/bibo-v-hd-montado.webp",
         descricao:
           "Equipamento integrado com ventilação, filtragem e troca segura de filtros contaminados para ambientes críticos.",
         caracteristicas: [],
@@ -406,6 +410,7 @@ const familias: Familia[] = [
     modelos: [
       {
         codigo: "PEM",
+        imagem: "/equipamentos/cabine-pintura/pem-hd-montada.webp",
         nome: "Cabine de Pintura PEM",
         descricao:
           "Estrutura modular para pintura com controle de fluxo, exaustão e filtragem.",
@@ -453,10 +458,10 @@ export default function EquipamentosFamiliaPage() {
 
   return (
     <div className="min-h-screen">
-      <div className="mx-auto flex max-w-6xl flex-col gap-6 py-6 pt-20 sm:gap-8 sm:py-10 sm:pt-24">
+      <div className="mx-auto flex max-w-6xl flex-col gap-6 py-6 pt-24 sm:gap-8 sm:py-10 sm:pt-28">
         <header className="space-y-2 sm:space-y-3">
           {/* Breadcrumb: Equipamentos / Família */}
-          <nav className="flex flex-wrap items-center gap-1 text-[11px] font-medium uppercase tracking-[0.22em] text-slate-400">
+          <nav className="flex flex-wrap items-center gap-1 text-xs font-medium  text-slate-400">
             <button
               type="button"
               onClick={() => router.push("/equipamentos")}
@@ -467,7 +472,7 @@ export default function EquipamentosFamiliaPage() {
             <span>/</span>
             <span className="text-cyan-300">{familia.nome}</span>
           </nav>
-          <h1 className="text-[1.15rem] font-semibold leading-tight tracking-tight text-slate-50 sm:text-xl md:text-2xl lg:text-3xl">
+          <h1 className="text-[2rem] font-semibold leading-tight tracking-tight text-slate-50 sm:text-4xl lg:text-5xl">
             {familia.nome}
           </h1>
           {familia.subtitulo && (
@@ -475,7 +480,7 @@ export default function EquipamentosFamiliaPage() {
               {familia.subtitulo}
             </p>
           )}
-          <div className="max-w-3xl space-y-2 text-[13px] text-slate-300 sm:space-y-3 sm:text-sm">
+          <div className="max-w-3xl space-y-2 text-sm text-slate-300 sm:space-y-3 sm:text-sm">
             {familia.descricao.split("\n\n").map((paragraph) => (
               <p key={paragraph}>{paragraph}</p>
             ))}
@@ -483,7 +488,7 @@ export default function EquipamentosFamiliaPage() {
           {familia.slug === "fxsq" && (
             <a
               href="/manual/paineis-daikin"
-              className="inline-flex items-center rounded-full border border-cyan-500/50 bg-slate-900/60 px-5 py-2.5 text-[13px] font-semibold text-cyan-200 transition hover:border-cyan-300 hover:text-cyan-100"
+              className="inline-flex items-center rounded-xl border border-cyan-500/50 bg-slate-900/60 px-5 py-2.5 text-sm font-semibold text-cyan-200 transition hover:border-cyan-300 hover:text-cyan-100"
             >
               Manual de uso e descritivo técnico
             </a>
@@ -497,13 +502,13 @@ export default function EquipamentosFamiliaPage() {
                 key={d.titulo}
                 className="space-y-2 rounded-3xl border border-cyan-500/30 bg-slate-950/80 p-5 sm:p-6"
               >
-                <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-cyan-300/80">
+                <p className="text-xs font-semibold  text-cyan-300/80">
                   Diferencial HD
                 </p>
                 <h2 className="text-sm font-semibold text-slate-50 sm:text-base">
                   {d.titulo}
                 </h2>
-                <p className="text-[13px] leading-relaxed text-slate-300 sm:text-sm">
+                <p className="text-sm leading-relaxed text-slate-300 sm:text-sm">
                   {d.texto}
                 </p>
               </div>
@@ -527,7 +532,7 @@ export default function EquipamentosFamiliaPage() {
                 <article className="flex h-full flex-col gap-3 card-elevated transition-transform group-hover:-translate-y-1 group-hover:border-cyan-400/80 sm:gap-4">
                   <div className="flex flex-1 flex-col gap-3">
                     {/* Imagem do modelo */}
-                    <div className="relative flex h-52 w-full items-center justify-center overflow-hidden rounded-xl bg-gradient-to-br from-slate-800 via-slate-900 to-slate-950 ring-1 ring-slate-700/80 sm:h-48 lg:h-56">
+                    <div className="relative flex h-52 w-full items-center justify-center overflow-hidden rounded-xl bg-gradient-to-br from-slate-900 to-slate-950 ring-1 ring-slate-700/80 sm:h-48 lg:h-56">
                       <Image
                         src={imgSrc}
                         alt={modelo.nome}
@@ -538,20 +543,20 @@ export default function EquipamentosFamiliaPage() {
                       />
                     </div>
                     <div className="flex-1 space-y-1.5">
-                      <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-cyan-300/80">
+                      <p className="text-xs font-semibold  text-cyan-300/80">
                         Modelo {modelo.codigo}
                       </p>
-                      <h2 className="text-sm font-semibold text-slate-50 sm:text-[15px]">
+                      <h2 className="text-sm font-semibold text-slate-50 sm:text-base">
                         {modelo.nome}
                       </h2>
-                      <p className="text-[13.5px] leading-relaxed text-slate-200 sm:text-sm">
+                      <p className="text-sm leading-relaxed text-slate-200 sm:text-sm">
                         {modelo.descricao}
                       </p>
                     </div>
                   </div>
 
                   <div className="mt-2">
-                    <span className="inline-flex items-center rounded-full border border-slate-600 bg-slate-900/80 px-4 py-1 text-[11px] font-semibold uppercase tracking-[0.2em] text-slate-200 group-hover:border-cyan-400 group-hover:text-cyan-200">
+                    <span className="inline-flex items-center rounded-xl border border-slate-600 bg-slate-900/80 px-4 py-1 text-xs font-semibold  text-slate-200 group-hover:border-cyan-400 group-hover:text-cyan-200">
                       Ver detalhes
                     </span>
                   </div>
@@ -561,6 +566,11 @@ export default function EquipamentosFamiliaPage() {
           })}
         </section>
 
+        {familia.slug === "caixas-terminais" && (
+          <section className="rounded-2xl bg-white p-5 sm:p-8">
+            <AbrirEquipamento />
+          </section>
+        )}
         {familia.slug === "caixas-terminais" && <CaixasTerminaisExtra />}
         {familia.slug === "uta" && <UtaFiltrosExtra />}
         {familia.slug === "bibo" && <BiboExtra />}
@@ -568,15 +578,21 @@ export default function EquipamentosFamiliaPage() {
         {familia.slug === "fan-filter-unit" && <FanFilterUnitExtra />}
 
         {familia.cta && (
-          <section className="flex flex-col items-start justify-between gap-4 rounded-3xl border border-slate-800/80 bg-slate-950/90 p-5 text-[13px] text-slate-200 sm:flex-row sm:items-center sm:p-6">
+          <section className="flex flex-col items-start justify-between gap-4 rounded-3xl border border-slate-800/80 bg-slate-950/90 p-5 text-sm text-slate-200 sm:flex-row sm:items-center sm:p-6">
             <p className="max-w-xl text-sm font-medium text-slate-100">
               {familia.cta}
             </p>
-            <Link href="/contato" className="btn-primary px-6 py-2.5 text-[12px]">
+            <Link href="#orcamento" className="btn-primary px-6 py-2.5 text-sm">
               Falar com engenharia
             </Link>
           </section>
         )}
+        <LeadCapture
+          origem={`Família: ${familia.nome}`}
+          titulo="Peça seu orçamento"
+          subtitulo="Informe medida, vazão ou o problema que precisa resolver. A engenharia responde em até 1 dia útil."
+          botao="Enviar pedido"
+        />
       </div>
     </div>
   );

@@ -83,13 +83,13 @@ const etapasMetodologia = [
 export default function ProjetosHvacPage() {
   return (
     <div className="min-h-screen bg-slate-950">
-      <div className="mx-auto flex w-full max-w-6xl flex-col gap-8 px-5 pb-24 pt-20 sm:gap-12 sm:px-6 sm:pt-24 md:gap-16 lg:px-8">
+      <div className="mx-auto flex w-full max-w-6xl flex-col gap-8 pb-24 pt-20 sm:gap-12 sm:pt-24 md:gap-16">
         {/* Hero */}
         <section className="space-y-3 sm:space-y-5">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-cyan-300/80">
+          <p className="text-xs font-semibold  text-cyan-300/80">
             Portfólio técnico
           </p>
-          <h1 className="text-[1.2rem] font-semibold leading-tight tracking-tight text-slate-50 sm:text-2xl md:text-[2rem]">
+          <h1 className="text-[2rem] font-semibold leading-tight tracking-tight text-slate-50 sm:text-4xl lg:text-5xl">
             Projetos HVAC
           </h1>
           <p className="max-w-2xl text-sm leading-relaxed text-slate-300">
@@ -100,7 +100,7 @@ export default function ProjetosHvacPage() {
 
         {/* Tipos de Projetos */}
         <section className="space-y-6">
-          <h2 className="text-lg font-semibold text-slate-50 sm:text-xl">
+          <h2 className="text-2xl font-semibold text-slate-50 sm:text-3xl">
             Tipos de Projetos
           </h2>
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
@@ -122,7 +122,7 @@ export default function ProjetosHvacPage() {
 
         {/* Exemplos de Projetos */}
         <section className="space-y-6">
-          <h2 className="text-lg font-semibold text-slate-50 sm:text-xl">
+          <h2 className="text-2xl font-semibold text-slate-50 sm:text-3xl">
             Exemplos de Projetos
           </h2>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6">
@@ -131,7 +131,7 @@ export default function ProjetosHvacPage() {
                 key={projeto.titulo}
                 className="card-elevated overflow-hidden"
               >
-                <div className="flex h-40 items-center justify-center bg-gradient-to-br from-slate-800 via-slate-900 to-slate-950">
+                <div className="flex h-40 items-center justify-center bg-gradient-to-br from-slate-900 to-slate-950">
                   <div className="flex h-12 w-12 items-center justify-center rounded-full border border-slate-600/60 bg-slate-800/80">
                     <svg
                       className="h-6 w-6 text-cyan-400/70"
@@ -152,14 +152,14 @@ export default function ProjetosHvacPage() {
                   <h3 className="text-sm font-semibold text-slate-50">
                     {projeto.titulo}
                   </h3>
-                  <p className="text-[13px] leading-relaxed text-slate-400">
+                  <p className="text-sm leading-relaxed text-slate-400">
                     {projeto.descricao}
                   </p>
                   <div className="flex flex-wrap gap-2">
                     {projeto.tecnologias.map((tech) => (
                       <span
                         key={tech}
-                        className="rounded-full border border-slate-600/70 bg-slate-800/60 px-3 py-1 text-[11px] font-medium text-slate-300"
+                        className="rounded-xl border border-slate-600/70 bg-slate-800/60 px-3 py-1 text-xs font-medium text-slate-300"
                       >
                         {tech}
                       </span>
@@ -173,7 +173,7 @@ export default function ProjetosHvacPage() {
 
         {/* Metodologia */}
         <section className="space-y-6">
-          <h2 className="text-lg font-semibold text-slate-50 sm:text-xl">
+          <h2 className="text-2xl font-semibold text-slate-50 sm:text-3xl">
             Metodologia
           </h2>
           <div className="relative rounded-2xl border border-slate-800/80 bg-slate-950/80 px-3 py-4 sm:rounded-3xl sm:px-6 sm:py-6">
@@ -187,14 +187,14 @@ export default function ProjetosHvacPage() {
                   className="flex flex-col items-start gap-2 sm:items-center"
                 >
                   <div className="flex items-center gap-2">
-                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-cyan-500/15 text-[11px] font-semibold text-cyan-300 ring-1 ring-cyan-400/60">
+                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-cyan-500/15 text-xs font-semibold text-cyan-300 ring-1 ring-cyan-400/60">
                       {index + 1}
                     </span>
                     <span className="text-sm font-semibold text-slate-100">
                       {etapa.titulo}
                     </span>
                   </div>
-                  <p className="mt-1 text-[12px] leading-relaxed text-slate-400 sm:text-center">
+                  <p className="mt-1 text-sm leading-relaxed text-slate-400 sm:text-center">
                     {etapa.descricao}
                   </p>
                 </div>
@@ -205,13 +205,13 @@ export default function ProjetosHvacPage() {
 
         {/* CTA */}
         <section>
-          <div className="rounded-2xl border border-cyan-500/40 bg-gradient-to-r from-cyan-500/15 via-slate-900 to-slate-950 px-4 py-5 text-sm text-slate-200 shadow-[0_20px_70px_rgba(8,47,73,0.9)] sm:rounded-3xl sm:px-6 sm:py-7 md:px-8 lg:px-10">
+          <div className="rounded-2xl border border-cyan-500/40 bg-gradient-to-r from-slate-900 to-slate-900 px-4 py-5 text-sm text-slate-200 sm:rounded-3xl sm:px-6 sm:py-7 md:px-8 lg:px-10">
             <div className="flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-6">
               <div className="max-w-xl space-y-2">
-                <p className="text-xs font-semibold uppercase tracking-[0.22em] text-cyan-300">
+                <p className="text-xs font-semibold  text-cyan-300">
                   Projeto HVAC
                 </p>
-                <h2 className="text-lg font-semibold text-slate-50 sm:text-xl">
+                <h2 className="text-2xl font-semibold text-slate-50 sm:text-3xl">
                   Precisa desenvolver um projeto HVAC para sua indústria?
                 </h2>
               </div>

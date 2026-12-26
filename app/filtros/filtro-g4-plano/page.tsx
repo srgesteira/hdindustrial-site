@@ -7,6 +7,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { LeadCapture } from "@/components/LeadCapture";
 import { SITE_URL, absoluteUrl, whatsappLink } from "@/lib/site";
 
 const URL_PATH = "/filtros/filtro-g4-plano";
@@ -146,11 +147,11 @@ export default function FiltroG4Page() {
   ];
 
   return (
-    <div className="min-h-screen" style={{ WebkitOverflowScrolling: "touch", touchAction: "pan-y" }}>
+    <div className="min-h-screen">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <div className="mx-auto flex max-w-6xl flex-col gap-6 py-6 pt-20 sm:gap-8 sm:py-10 sm:pt-24">
+      <div className="mx-auto flex max-w-6xl flex-col gap-6 py-6 pt-24 sm:gap-8 sm:py-10 sm:pt-28">
         <header className="space-y-3 sm:space-y-4">
-          <nav className="inline-flex flex-wrap items-center gap-1 rounded-full border border-slate-700/70 bg-slate-900/80 px-3 py-1.5 text-[11px] font-medium uppercase tracking-[0.16em] text-slate-300 sm:px-4 sm:tracking-[0.22em]">
+          <nav className="inline-flex flex-wrap items-center gap-1 rounded-xl border border-slate-700/70 bg-slate-900/80 px-3 py-1.5 text-xs font-medium  text-slate-300 sm:px-4">
             <Link href="/" className="hover:text-cyan-200">Home</Link>
             <span>/</span>
             <Link href="/filtros" className="hover:text-cyan-200">Filtros de Ar</Link>
@@ -158,10 +159,10 @@ export default function FiltroG4Page() {
             <span className="text-cyan-300">G4 Plano</span>
           </nav>
           <div className="space-y-2">
-            <h1 className="text-[1.15rem] font-semibold leading-tight tracking-tight text-slate-50 sm:text-xl md:text-2xl lg:text-[1.9rem]">
+            <h1 className="text-[2rem] font-semibold leading-tight tracking-tight text-slate-50 sm:text-4xl">
               Filtro G4 Plano — Filtro Grosso para Ar Condicionado e Ventilação
             </h1>
-            <p className="max-w-3xl text-xs leading-relaxed text-slate-300 sm:text-[13px] md:text-sm">
+            <p className="max-w-3xl text-xs leading-relaxed text-slate-300 sm:text-sm md:text-sm">
               Pré-filtro descartável 100% sem metal — só manta de poliéster, papel craft e cola — em qualquer
               medida, nas espessuras de 25 mm e 50 mm.
             </p>
@@ -182,10 +183,10 @@ export default function FiltroG4Page() {
             </div>
 
             <div className="flex-1 space-y-4">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-cyan-300/80">
+              <p className="text-xs font-semibold  text-cyan-300/80">
                 Filtro grosso · Classe G4
               </p>
-              <div className="space-y-3 text-[13px] leading-relaxed text-slate-200 sm:text-sm">
+              <div className="space-y-3 text-sm leading-relaxed text-slate-200 sm:text-sm">
                 <p>
                   O Filtro G4 Plano HD é o primeiro estágio de filtragem do sistema de ar: segura
                   poeira grossa, fiapos, pelos, insetos e fuligem antes que cheguem à serpentina, ao
@@ -204,11 +205,11 @@ export default function FiltroG4Page() {
                 </p>
               </div>
 
-              <div className="grid grid-cols-2 gap-2 text-[11px] text-slate-200 sm:grid-cols-3">
+              <div className="grid grid-cols-2 gap-2 text-xs text-slate-200 sm:grid-cols-3">
                 {destaques.map((d) => (
                   <div key={d.label} className="rounded-xl border border-slate-700/80 bg-slate-900/80 px-2.5 py-1.5 sm:rounded-2xl sm:px-3 sm:py-2">
-                    <p className="text-[9px] font-semibold uppercase tracking-[0.15em] text-slate-400 sm:text-[10px]">{d.label}</p>
-                    <p className="mt-0.5 text-[11px] font-medium text-slate-50 sm:mt-1 sm:text-[12px]">{d.value}</p>
+                    <p className="text-xs font-semibold  text-slate-400 sm:text-xs">{d.label}</p>
+                    <p className="mt-0.5 text-xs font-medium text-slate-50 sm:mt-1 sm:text-sm">{d.value}</p>
                   </div>
                 ))}
               </div>
@@ -217,12 +218,12 @@ export default function FiltroG4Page() {
                 <a href={wa} target="_blank" rel="noopener noreferrer" className="btn-primary inline-flex min-h-[44px] items-center px-6 py-2.5 text-sm">
                   Pedir orçamento no WhatsApp
                 </a>
-                <Link href="/contato" className="inline-flex min-h-[44px] items-center rounded-full border border-slate-700/80 bg-slate-900/70 px-5 py-2 text-[13px] font-semibold text-slate-100 transition hover:border-cyan-400/70 hover:text-cyan-200">
+                <Link href="#orcamento" className="inline-flex min-h-[44px] items-center rounded-xl border border-slate-700/80 bg-slate-900/70 px-5 py-2 text-sm font-semibold text-slate-100 transition hover:border-cyan-400/70 hover:text-cyan-200">
                   Formulário de contato
                 </Link>
               </div>
-              <p className="text-[12px] text-slate-400">Preço sob consulta — depende da medida, espessura e quantidade.</p>
-              <p className="text-[12px] text-slate-400">
+              <p className="text-sm text-slate-400">Preço sob consulta — depende da medida, espessura e quantidade.</p>
+              <p className="text-sm text-slate-400">
                 Dúvidas sobre classe e troca? Leia{" "}
                 <Link href="/blog/filtro-g4-o-que-e-iso-coarse-quando-trocar" className="text-cyan-300 hover:underline">
                   Filtro G4: o que é, como fica na ISO 16890 e quando trocar
@@ -233,7 +234,7 @@ export default function FiltroG4Page() {
           </div>
         </section>
 
-        <section className="space-y-3 rounded-3xl border border-slate-800/80 bg-slate-950/80 p-5 text-[13px] text-slate-200 sm:p-6">
+        <section className="space-y-3 rounded-3xl border border-slate-800/80 bg-slate-950/80 p-5 text-sm text-slate-200 sm:p-6">
           <h2 className="text-sm font-semibold text-slate-50 sm:text-base">Norma: G4 (EN 779) e ISO Coarse (ISO 16890)</h2>
           <p>
             &quot;G4&quot; é a classe de filtro grosso da norma europeia <strong>EN 779</strong> (no Brasil,
@@ -247,12 +248,12 @@ export default function FiltroG4Page() {
           </p>
         </section>
 
-        <section className="space-y-3 rounded-3xl border border-slate-800/80 bg-slate-950/80 p-5 text-[13px] text-slate-200 sm:p-6">
+        <section className="space-y-3 rounded-3xl border border-slate-800/80 bg-slate-950/80 p-5 text-sm text-slate-200 sm:p-6">
           <h2 className="text-sm font-semibold text-slate-50 sm:text-base">Medidas padrão, vazão e perda de carga</h2>
           <div className="overflow-x-auto">
-            <table className="w-full min-w-[520px] border-collapse text-left text-[13px]">
+            <table className="w-full min-w-[520px] border-collapse text-left text-sm">
               <thead>
-                <tr className="border-b border-slate-700 text-[11px] uppercase tracking-[0.12em] text-slate-400">
+                <tr className="border-b border-slate-700 text-xs  text-slate-400">
                   <th className="py-2 pr-3 font-semibold">Medida nominal</th>
                   <th className="py-2 pr-3 font-semibold">Medida real L x A (mm)</th>
                   <th className="py-2 pr-3 font-semibold">Vazão (m³/h)</th>
@@ -273,7 +274,7 @@ export default function FiltroG4Page() {
               </tbody>
             </table>
           </div>
-          <p className="text-[12px] text-slate-400">
+          <p className="text-sm text-slate-400">
             Vazão calculada para velocidade de face de 2,5 m/s. Espessuras de 25 mm e 50 mm.
             Valores de referência para filtros planos em manta de poliéster. Fazemos também
             qualquer outra medida sob encomenda.
@@ -281,7 +282,7 @@ export default function FiltroG4Page() {
         </section>
 
         <section className="grid gap-4 md:grid-cols-2">
-          <div className="space-y-3 rounded-3xl border border-slate-800/80 bg-slate-950/80 p-5 text-[13px] text-slate-200 sm:p-6">
+          <div className="space-y-3 rounded-3xl border border-slate-800/80 bg-slate-950/80 p-5 text-sm text-slate-200 sm:p-6">
             <h2 className="text-sm font-semibold text-slate-50 sm:text-base">Características</h2>
             <ul className="space-y-2 text-slate-300">
               {[
@@ -300,7 +301,7 @@ export default function FiltroG4Page() {
               ))}
             </ul>
           </div>
-          <div className="space-y-3 rounded-3xl border border-slate-800/80 bg-slate-950/80 p-5 text-[13px] text-slate-200 sm:p-6">
+          <div className="space-y-3 rounded-3xl border border-slate-800/80 bg-slate-950/80 p-5 text-sm text-slate-200 sm:p-6">
             <h2 className="text-sm font-semibold text-slate-50 sm:text-base">Onde usar</h2>
             <ul className="space-y-2 text-slate-300">
               {aplicacoes.map((i) => (
@@ -313,7 +314,7 @@ export default function FiltroG4Page() {
           </div>
         </section>
 
-        <section className="space-y-4 rounded-3xl border border-slate-800/80 bg-slate-950/80 p-5 text-[13px] text-slate-200 sm:p-6">
+        <section className="space-y-4 rounded-3xl border border-slate-800/80 bg-slate-950/80 p-5 text-sm text-slate-200 sm:p-6">
           <h2 className="text-sm font-semibold text-slate-50 sm:text-base">Perguntas frequentes</h2>
           {faq.map((f) => (
             <div key={f.q} className="space-y-1">
@@ -327,10 +328,11 @@ export default function FiltroG4Page() {
           <p className="max-w-xl text-sm font-medium text-slate-100">
             Mande as medidas e a quantidade — respondemos com preço e prazo.
           </p>
-          <a href={wa} target="_blank" rel="noopener noreferrer" className="btn-primary px-6 py-2.5 text-[12px]">
+          <a href={wa} target="_blank" rel="noopener noreferrer" className="btn-primary px-6 py-2.5 text-sm">
             Orçamento de Filtro G4
           </a>
         </section>
+        <LeadCapture origem="Equipamento: Filtro G4 plano" titulo="Peça seu orçamento" subtitulo="Informe a medida e a quantidade. A engenharia responde em até 1 dia útil." botao="Enviar pedido" />
       </div>
     </div>
   );
