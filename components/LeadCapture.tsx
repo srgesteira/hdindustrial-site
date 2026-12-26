@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { LEAD_EMAIL, whatsappLink } from "@/lib/site";
+import { LEAD_EMAIL, LEAD_EMAIL_COPIA, whatsappLink } from "@/lib/site";
 import { trackWhatsappClick } from "@/lib/track";
 
 type LeadFormState = {
@@ -87,6 +87,7 @@ export function LeadCapture({
 
     const payload = {
       _subject: `Novo pedido pelo site${origem ? ` — ${origem}` : ""}`,
+      _cc: LEAD_EMAIL_COPIA,
       _template: "table",
       _captcha: "false",
       Nome: form.nome,
