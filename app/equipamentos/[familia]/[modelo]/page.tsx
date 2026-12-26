@@ -1,5 +1,6 @@
 "use client";
 
+import { preencheMoldura } from "@/lib/imagem-real";
 import { useMemo } from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -162,6 +163,7 @@ const familias: Familia[] = [
     modelos: [
       {
         codigo: "CTSC",
+        imagem: "/equipamentos/caixas-terminais/ctsc-hd-montada.webp",
         nome: "Caixa Terminal Entrada Superior Circular",
         descricao: "Entrada superior para conexão com dutos circulares.",
         caracteristicas: [
@@ -180,6 +182,7 @@ const familias: Familia[] = [
       },
       {
         codigo: "CTLR",
+        imagem: "/equipamentos/caixas-terminais/ctlr-hd-montada.webp",
         nome: "Caixa Terminal Entrada Lateral Retangular",
         descricao: "Entrada lateral com conexão para dutos retangulares.",
         caracteristicas: [
@@ -248,7 +251,7 @@ const familias: Familia[] = [
         codigo: "CFD",
         slug: "cfd",
         nome: "CFD · Caixa de Filtragem para Duto",
-        imagem: "/equipamentos/caixas-filtragem/cf1-2e-1.webp",
+        imagem: "/equipamentos/caixas-filtragem/entre-dutos-hd-montada.webp",
         descricao:
           "Unidade de filtragem instalada em linhas de dutos para aplicação de estágios intermediários de filtragem em sistemas HVAC.",
         caracteristicas: [],
@@ -1014,13 +1017,19 @@ export default function EquipamentoModeloPage() {
     modelo.imagem ??
     `/equipamentos/${familia.slug}/${modelo.codigo.toLowerCase()}-1.webp`;
 
-  // Imagens adicionais (somente para caixas terminais, onde já existem múltiplas fotos)
+  // Imagens adicionais por modelo (equipamento aberto)
   let extraImages: string[] = [];
   if (familia.slug === "caixas-terminais") {
-    extraImages = Array.from({ length: 5 }, (_, i) => {
-      const index = i + 2;
-      return `/equipamentos/${familia.slug}/${modelo.codigo.toLowerCase()}-${index}.webp`;
-    });
+    if (modelo.codigo === "CTSC") {
+      extraImages = ["/equipamentos/caixas-terminais/ctsc-hd-aberta.webp"];
+    } else if (modelo.codigo === "CTLR") {
+      extraImages = ["/equipamentos/caixas-terminais/ctlr-hd-aberta.webp"];
+    } else {
+      extraImages = ["/equipamentos/caixas-terminais/ctlc-2.webp"];
+    }
+  }
+  if (familia.slug === "caixas-filtragem" && modelo.codigo === "CFD") {
+    extraImages = ["/equipamentos/caixas-filtragem/entre-dutos-hd-aberta.webp"];
   }
   if (familia.slug === "fan-filter-unit") {
     extraImages = ["/equipamentos/fan-filter-unit/ffu-hd-aberto.webp"];
@@ -1042,7 +1051,7 @@ export default function EquipamentoModeloPage() {
     extraImages = ["/equipamentos/cabine-pintura/pem-2.webp"];
   }
 
-  const galeriaGrande = ["ventilacao-exaustao-compacta", "fan-filter-unit"].includes(familia.slug);
+  const galeriaGrande = ["ventilacao-exaustao-compacta", "fan-filter-unit", "caixas-terminais", "caixas-filtragem"].includes(familia.slug);
 
   const conteudoModelo =
     familia.slug === "caixas-terminais"
@@ -1121,25 +1130,30 @@ export default function EquipamentoModeloPage() {
           <div className="flex flex-col gap-3 p-3 sm:flex-row sm:items-start sm:gap-6 sm:p-6">
             {/* Coluna esquerda: imagem + mini-galeria */}
             <div className="flex flex-1 flex-col gap-3">
-              <div className="relative flex min-h-[160px] max-h-[240px] items-center justify-center overflow-hidden rounded-xl bg-slate-900 sm:max-h-[300px] sm:rounded-2xl md:max-h-[340px]">
+              <div
+                className={`relative flex items-center justify-center overflow-hidden rounded-xl bg-slate-900 sm:rounded-2xl ${
+                  preencheMoldura(mainImg)
+                    ? "aspect-[5/4] w-full"
+                    : "min-h-[160px] max-h-[240px] sm:max-h-[300px] md:max-h-[340px]"
+                }`}
+              >
                 <Image
                   src={mainImg}
                   alt={modelo.nome}
                   fill
                   sizes="(max-width: 768px) 100vw, 50vw"
                   loading="lazy"
-                  className="object-contain"
+                  className={preencheMoldura(mainImg) ? "object-cover" : "object-contain"}
                 />
               </div>
-              {familia.slug !== "caixas-filtragem" &&
-                familia.slug !== "bibo" &&
+              {familia.slug !== "bibo" &&
                 extraImages.length > 0 && (
                 <div className="flex gap-2">
                   {extraImages.map((src) => (
                     <div
                       key={src}
                       className={`relative flex flex-1 items-center justify-center overflow-hidden rounded-xl bg-slate-900/80 ring-1 ring-slate-700/70 ${
-                        galeriaGrande ? "h-44 sm:h-56" : "h-16"
+                        preencheMoldura(src) ? "aspect-[5/4]" : galeriaGrande ? "h-44 sm:h-56" : "h-16"
                       }`}
                     >
                       <Image
@@ -1148,7 +1162,7 @@ export default function EquipamentoModeloPage() {
                         fill
                         sizes={galeriaGrande ? "(max-width: 768px) 100vw, 50vw" : "80px"}
                         loading="lazy"
-                        className={galeriaGrande ? "object-contain p-2" : "object-cover"}
+                        className={galeriaGrande && !preencheMoldura(src) ? "object-contain p-2" : "object-cover"}
                         onError={(e) => {
                           e.currentTarget.parentElement?.parentElement?.classList.add(
                             "hidden",

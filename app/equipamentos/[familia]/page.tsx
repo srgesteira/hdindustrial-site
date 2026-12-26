@@ -1,5 +1,6 @@
 "use client";
 
+import { preencheMoldura } from "@/lib/imagem-real";
 import { useMemo } from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -189,6 +190,7 @@ const familias: Familia[] = [
     modelos: [
       {
         codigo: "CTSC",
+        imagem: "/equipamentos/caixas-terminais/ctsc-hd-montada.webp",
         nome: "Caixa Terminal Entrada Superior Circular",
         descricao: "Entrada superior para conexão com dutos circulares.",
         caracteristicas: [
@@ -207,6 +209,7 @@ const familias: Familia[] = [
       },
       {
         codigo: "CTLR",
+        imagem: "/equipamentos/caixas-terminais/ctlr-hd-montada.webp",
         nome: "Caixa Terminal Entrada Lateral Retangular",
         descricao: "Entrada lateral com conexão para dutos retangulares.",
         caracteristicas: [
@@ -279,7 +282,7 @@ const familias: Familia[] = [
         codigo: "CFD",
         slug: "cfd",
         nome: "CFD · Caixa de Filtragem para Duto",
-        imagem: "/equipamentos/caixas-filtragem/cf1-2e-1.webp",
+        imagem: "/equipamentos/caixas-filtragem/entre-dutos-hd-montada.webp",
         descricao:
           "Unidade de filtragem instalada em linhas de dutos para aplicação de estágios intermediários de filtragem em sistemas HVAC.",
         caracteristicas: [],
@@ -524,14 +527,14 @@ export default function EquipamentosFamiliaPage() {
                 <article className="flex h-full flex-col gap-3 card-elevated transition-transform group-hover:-translate-y-1 group-hover:border-cyan-400/80 sm:gap-4">
                   <div className="flex flex-1 flex-col gap-3">
                     {/* Imagem do modelo */}
-                    <div className="relative flex h-28 w-full items-center justify-center overflow-hidden rounded-xl bg-gradient-to-br from-slate-800 via-slate-900 to-slate-950 ring-1 ring-slate-700/80 sm:h-36 md:h-40 lg:h-44">
+                    <div className="relative flex h-52 w-full items-center justify-center overflow-hidden rounded-xl bg-gradient-to-br from-slate-800 via-slate-900 to-slate-950 ring-1 ring-slate-700/80 sm:h-48 lg:h-56">
                       <Image
                         src={imgSrc}
                         alt={modelo.nome}
                         fill
                         sizes="(max-width: 768px) 100vw, 384px"
                         loading="lazy"
-                        className="object-contain"
+                        className={preencheMoldura(imgSrc) ? "object-cover" : "object-contain"}
                       />
                     </div>
                     <div className="flex-1 space-y-1.5">

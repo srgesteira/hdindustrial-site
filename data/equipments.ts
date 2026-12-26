@@ -39,7 +39,7 @@ export const equipments: Equipment[] = [
     id: "flv-4p",
     name: "FLV 4P",
     description: "Bancada de Fluxo Laminar Vertical HD — lançamento HD Industrial.",
-    image: "/equipamentos/flv-4p/flv-4p-bancada-fluxo-laminar.webp",
+    image: "/equipamentos/flv-4p/flv-4p-hd-real.webp",
     href: "/equipamentos/flv-4p",
   },
   {
@@ -60,7 +60,7 @@ export const equipments: Equipment[] = [
     id: "caixas-terminais",
     name: "Caixas Terminais",
     description: "Caixas terminais HEPA para ambientes críticos.",
-    image: "/hero/caixa%20terminal.jpeg",
+    image: "/equipamentos/caixas-terminais/ctsc-hd-montada.webp",
     href: "/equipamentos/caixas-terminais",
   },
   {
@@ -74,7 +74,7 @@ export const equipments: Equipment[] = [
     id: "caixas-filtragem",
     name: "Caixas entre dutos",
     description: "Filtragem intermediária integrada em redes de dutos HVAC.",
-    image: "/hero/caixa%20entre%20dutos.jpeg",
+    image: "/equipamentos/caixas-filtragem/entre-dutos-hd-aberta.webp",
     href: "/equipamentos/caixas-filtragem",
   },
 ];

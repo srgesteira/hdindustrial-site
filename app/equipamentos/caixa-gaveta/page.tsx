@@ -8,7 +8,7 @@ import Link from "next/link";
 import { SITE_URL, absoluteUrl, whatsappLink } from "@/lib/site";
 
 const URL_PATH = "/equipamentos/caixa-gaveta";
-const IMG = "/equipamentos/caixa-gaveta/cfg-circular.webp";
+const IMG = "/equipamentos/caixa-gaveta/cfg-hd-aberta.webp";
 const IMG2 = "/equipamentos/caixa-gaveta/cfg-retangular.webp";
 
 const TITLE = "Caixa Gaveta porta-filtro CFG para duto | Fabricante HD";
@@ -151,7 +151,7 @@ export default function CaixaGavetaPage() {
         <section className="overflow-hidden rounded-2xl border border-slate-800/80 bg-slate-950/80 sm:rounded-3xl">
           <div className="flex flex-col gap-4 p-3 sm:flex-row sm:items-start sm:gap-6 sm:p-6">
             <div className="flex w-full flex-col gap-3 sm:w-1/2">
-              <div className="relative aspect-square w-full overflow-hidden rounded-xl bg-slate-100 sm:rounded-2xl">
+              <div className="relative aspect-[5/4] w-full overflow-hidden rounded-xl bg-slate-100 sm:rounded-2xl">
                 <Image src={IMG} alt="Caixa gaveta CFG com colarinho circular e dois filtros" fill priority sizes="(max-width: 768px) 100vw, 50vw" className="object-contain" />
               </div>
               <div className="relative aspect-square w-1/3 overflow-hidden rounded-xl bg-slate-100 ring-1 ring-slate-700/70">

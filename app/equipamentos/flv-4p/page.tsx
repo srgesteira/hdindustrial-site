@@ -11,7 +11,7 @@ import { SITE_URL, absoluteUrl, whatsappLink } from "@/lib/site";
 
 const URL_PATH = "/equipamentos/flv-4p";
 const DIR = "/equipamentos/flv-4p";
-const IMG = `${DIR}/flv-4p-bancada-fluxo-laminar.webp`;
+const IMG = `${DIR}/flv-4p-hd-real.webp`;
 
 const TITLE = "Capela de Fluxo Laminar Vertical ISO 5 — Bancada FLV 4P | HD Industrial";
 /** Frase aprovada (texto visível da página — não alterar sem OK). */
@@ -65,10 +65,10 @@ const dados = [
 ];
 
 const galeria = [
-  { src: `${DIR}/flv-4p-uv-c.webp`, w: 1280, h: 1600, alt: "FLV 4P de frente, com o vidro fechado e a lâmpada UV-C acesa na área de trabalho" },
-  { src: `${DIR}/flv-4p-ihm.webp`, w: 1600, h: 1280, alt: "Testeira da FLV 4P com o logo HD Industrial e a IHM de controle de vazão" },
-  { src: `${DIR}/flv-4p-troca-hepa.webp`, w: 1600, h: 1280, alt: "Troca do filtro HEPA H14 por baixo, pela área de trabalho: filtro meio abaixado" },
-  { src: `${DIR}/flv-4p-troca-g4.webp`, w: 1600, h: 1280, alt: "Pré-filtro G4 lateral saindo pela lateral da FLV 4P, sem ferramenta" },
+  { src: `${DIR}/flv-4p-hd-real-uv-c.webp`, w: 1280, h: 1600, alt: "FLV 4P de frente, com o vidro fechado e a lâmpada UV-C acesa na área de trabalho" },
+  { src: `${DIR}/flv-4p-hd-real-ihm.webp`, w: 1600, h: 1280, alt: "Testeira da FLV 4P com o logo HD Industrial e a IHM de controle de vazão" },
+  { src: `${DIR}/flv-4p-hd-real-troca-hepa.webp`, w: 1600, h: 1280, alt: "Troca do filtro HEPA H14 por baixo, pela área de trabalho: filtro meio abaixado" },
+  { src: `${DIR}/flv-4p-hd-real-troca-g4.webp`, w: 1600, h: 1280, alt: "Pré-filtro G4 lateral saindo pela lateral da FLV 4P, sem ferramenta" },
   { src: `${DIR}/flv-4p-caminho-do-ar.webp`, w: 1600, h: 1200, alt: "Corte da FLV 4P com o caminho do ar: entrada lateral pelos G4, descida pelo HEPA e retorno pelo fundo" },
   { src: `${DIR}/flv-4p-cfd.webp`, w: 1600, h: 1280, alt: "Simulação CFD: mapa da velocidade do ar 150 mm abaixo do HEPA, em m/s" },
 ];

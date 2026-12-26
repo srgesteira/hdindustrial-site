@@ -1,5 +1,6 @@
 "use client";
 
+import { preencheMoldura } from "@/lib/imagem-real";
 import Link from "next/link";
 import Image from "next/image";
 import { equipments } from "@/data/equipments";
@@ -32,7 +33,7 @@ export default function EquipmentMarquee() {
                     src={eq.image}
                     alt={eq.name}
                     fill
-                    className="z-0 object-contain p-5 transition-transform duration-500 group-hover:scale-105"
+                    className={`z-0 transition-transform duration-500 group-hover:scale-105 ${preencheMoldura(eq.image) ? "object-cover" : "object-contain p-5"}`}
                     sizes="(max-width: 640px) 260px, 320px"
                   />
                 </div>

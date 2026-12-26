@@ -1,5 +1,6 @@
 "use client";
 
+import { preencheMoldura } from "@/lib/imagem-real";
 import Image from "next/image";
 import { motion } from "framer-motion";
 
@@ -381,14 +382,14 @@ const familiaImagens: Record<string, string> = {
   "ventilacao-exaustao-compacta": "/equipamentos/ventilacao-exaustao-compacta/familia.webp",
   fxsq: "/equipamentos/fxsq/fxsq.jpeg",
   "fluxo-laminar": "/equipamentos/fluxo%20laminar/fluxo%20laminar.jpeg",
-  "caixas-terminais": "/equipamentos/caixas-terminais/familia.webp",
+  "caixas-terminais": "/equipamentos/caixas-terminais/ctsc-hd-montada.webp",
   "fan-filter-unit": "/equipamentos/fan-filter-unit/ffu-hd-montado.webp",
-  "caixas-filtragem": "/equipamentos/caixas-filtragem/familia.webp",
+  "caixas-filtragem": "/equipamentos/caixas-filtragem/entre-dutos-hd-aberta.webp",
   "ventilacao-exaustao": "/equipamentos/ventilacao-exaustao/familia.webp",
   bibo: "/equipamentos/bibo/familia.webp",
   "cabine-pintura": "/equipamentos/cabine-pintura/familia.webp",
-  "caixa-gaveta": "/equipamentos/caixa-gaveta/familia.webp",
-  "flv-4p": "/equipamentos/flv-4p/flv-4p-bancada-fluxo-laminar.webp",
+  "caixa-gaveta": "/equipamentos/caixa-gaveta/cfg-hd-aberta.webp",
+  "flv-4p": "/equipamentos/flv-4p/flv-4p-hd-real.webp",
 };
 
 export function EquipamentosPageClient() {
@@ -450,7 +451,7 @@ export function EquipamentosPageClient() {
                       fill
                       sizes="(max-width: 768px) 100vw, 33vw"
                       loading="lazy"
-                      className="object-contain p-4 sm:p-6"
+                      className={preencheMoldura(imgSrc) ? "object-cover" : "object-contain p-4 sm:p-6"}
                     />
                   ) : (
                     <span className="text-[11px] uppercase tracking-[0.18em] text-slate-400">

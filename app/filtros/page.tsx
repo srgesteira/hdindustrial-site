@@ -2,6 +2,7 @@
  * Família "Filtros de Ar" — produtos de venda direta (começa pelo G4 plano).
  * Para acrescentar outro filtro, adicione um item em `filtros` e crie a pasta dele.
  */
+import { preencheMoldura } from "@/lib/imagem-real";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -32,7 +33,7 @@ const filtros = [
     nome: "Caixa Gaveta porta-filtro (CFG)",
     descricao:
       "A caixa para o seu filtro: instala G4, M5 ou H14 no duto, com troca pela lateral. Sob medida.",
-    imagem: "/equipamentos/caixa-gaveta/cfg-circular.webp",
+    imagem: "/equipamentos/caixa-gaveta/cfg-hd-aberta.webp",
     href: "/equipamentos/caixa-gaveta",
   },
 ];
@@ -77,7 +78,7 @@ export default function FiltrosPage() {
             <Link key={f.codigo} href={f.href} className="group block focus:outline-none">
               <article className="flex h-full flex-col gap-3 card-elevated transition-transform group-hover:-translate-y-1 group-hover:border-cyan-400/80 sm:gap-4">
                 <div className="relative aspect-square w-full overflow-hidden rounded-xl bg-slate-100 ring-1 ring-slate-700/80">
-                  <Image src={f.imagem} alt={f.nome} fill sizes="(max-width: 768px) 100vw, 384px" loading="lazy" className="object-contain" />
+                  <Image src={f.imagem} alt={f.nome} fill sizes="(max-width: 768px) 100vw, 384px" loading="lazy" className={preencheMoldura(f.imagem) ? "object-cover" : "object-contain"} />
                 </div>
                 <div className="flex-1 space-y-1.5">
                   <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-cyan-300/80">{f.codigo === "CFG" ? "Caixa porta-filtro" : `Classe ${f.codigo}`}</p>
