@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 
 export default function EspecificacoesPage() {
   return (
-    <div className="h-screen overflow-x-hidden overflow-y-auto bg-slate-950">
+    <div className="min-h-screen bg-slate-950">
       <div className="mx-auto flex w-full max-w-5xl flex-col gap-6 px-5 pb-20 pt-20 sm:gap-8 sm:px-6 sm:pt-24 lg:px-8">
         <header className="space-y-3">
           <p className="text-xs font-semibold uppercase tracking-[0.22em] text-cyan-300/80">Para projetistas</p>

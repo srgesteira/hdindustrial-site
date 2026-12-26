@@ -24,7 +24,7 @@ const paginas = [
 
 export default function ManualPaineisDaikinPage() {
   return (
-    <div className="h-screen overflow-x-hidden overflow-y-auto bg-slate-950">
+    <div className="min-h-screen bg-slate-950">
       <div className="mx-auto flex w-full max-w-5xl flex-col gap-6 px-4 pb-24 pt-20 sm:px-6 sm:pt-24">
         <header className="space-y-2">
           <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-cyan-300/80">

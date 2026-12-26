@@ -45,7 +45,7 @@ export default async function EspecificacaoPage({ params }: Props) {
   };
 
   return (
-    <div className="print-page h-screen overflow-x-hidden overflow-y-auto bg-slate-950">
+    <div className="print-page min-h-screen bg-slate-950">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <div className="mx-auto flex w-full max-w-5xl flex-col gap-8 px-5 pb-20 pt-20 sm:px-6 sm:pt-24 lg:px-8">
         <header className="no-print space-y-3">

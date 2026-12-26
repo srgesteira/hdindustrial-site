@@ -394,7 +394,7 @@ const familiaImagens: Record<string, string> = {
 
 export function EquipamentosPageClient() {
   return (
-    <div className="h-screen overflow-x-hidden overflow-y-auto">
+    <div className="min-h-screen">
       <div className="mx-auto flex w-full max-w-6xl flex-col gap-6 py-6 pt-20 sm:gap-10 sm:py-10 sm:pt-24">
         <header className="space-y-2 sm:space-y-3">
           <p className="text-xs font-semibold uppercase tracking-[0.22em] text-cyan-300/80">

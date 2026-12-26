@@ -124,7 +124,7 @@ export default function CaixaGavetaPage() {
 
   return (
     <div
-      className="fixed inset-0 overflow-x-hidden overflow-y-auto overscroll-contain px-4 sm:px-8 lg:px-20 xl:px-32"
+      className="min-h-screen"
       style={{ WebkitOverflowScrolling: "touch", touchAction: "pan-y" }}
     >
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />

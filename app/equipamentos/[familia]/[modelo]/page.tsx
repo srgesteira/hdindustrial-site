@@ -1089,7 +1089,7 @@ export default function EquipamentoModeloPage() {
                     : undefined;
 
   return (
-    <div className="h-screen overflow-y-auto">
+    <div className="min-h-screen">
       <div className="mx-auto flex max-w-6xl flex-col gap-6 py-6 pt-20 sm:gap-8 sm:py-10 sm:pt-24">
         {/* Breadcrumb premium */}
         <header className="space-y-3 sm:space-y-4">
