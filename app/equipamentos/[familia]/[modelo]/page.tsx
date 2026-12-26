@@ -221,6 +221,7 @@ const familias: Familia[] = [
     modelos: [
       {
         codigo: "UVF",
+        imagem: "/equipamentos/fan-filter-unit/ffu-hd-montado.webp",
         nome: "Unidade de Ventilação Filtrante",
         descricao:
           "Fan Filter Unit compacta, para montagem em forros modulares ou estruturas metálicas.",
@@ -1021,6 +1022,9 @@ export default function EquipamentoModeloPage() {
       return `/equipamentos/${familia.slug}/${modelo.codigo.toLowerCase()}-${index}.webp`;
     });
   }
+  if (familia.slug === "fan-filter-unit") {
+    extraImages = ["/equipamentos/fan-filter-unit/ffu-hd-aberto.webp"];
+  }
   if (familia.slug === "bibo") {
     if (modelo.codigo === "BIBO-C") {
       extraImages = [
@@ -1037,6 +1041,8 @@ export default function EquipamentoModeloPage() {
   if (familia.slug === "cabine-pintura" && modelo.codigo === "PEM") {
     extraImages = ["/equipamentos/cabine-pintura/pem-2.webp"];
   }
+
+  const galeriaGrande = ["ventilacao-exaustao-compacta", "fan-filter-unit"].includes(familia.slug);
 
   const conteudoModelo =
     familia.slug === "caixas-terminais"
@@ -1125,8 +1131,7 @@ export default function EquipamentoModeloPage() {
                   className="object-contain"
                 />
               </div>
-              {familia.slug !== "fan-filter-unit" &&
-                familia.slug !== "caixas-filtragem" &&
+              {familia.slug !== "caixas-filtragem" &&
                 familia.slug !== "bibo" &&
                 extraImages.length > 0 && (
                 <div className="flex gap-2">
@@ -1134,16 +1139,16 @@ export default function EquipamentoModeloPage() {
                     <div
                       key={src}
                       className={`relative flex flex-1 items-center justify-center overflow-hidden rounded-xl bg-slate-900/80 ring-1 ring-slate-700/70 ${
-                        familia.slug === "ventilacao-exaustao-compacta" ? "h-44 sm:h-56" : "h-16"
+                        galeriaGrande ? "h-44 sm:h-56" : "h-16"
                       }`}
                     >
                       <Image
                         src={src}
                         alt={modelo.nome}
                         fill
-                        sizes={familia.slug === "ventilacao-exaustao-compacta" ? "(max-width: 768px) 100vw, 50vw" : "80px"}
+                        sizes={galeriaGrande ? "(max-width: 768px) 100vw, 50vw" : "80px"}
                         loading="lazy"
-                        className={familia.slug === "ventilacao-exaustao-compacta" ? "object-contain p-2" : "object-cover"}
+                        className={galeriaGrande ? "object-contain p-2" : "object-cover"}
                         onError={(e) => {
                           e.currentTarget.parentElement?.parentElement?.classList.add(
                             "hidden",

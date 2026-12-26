@@ -53,7 +53,7 @@ export const equipments: Equipment[] = [
     id: "ffu",
     name: "FFU",
     description: "Fan Filter Unit para salas limpas e áreas classificadas.",
-    image: "/hero/Fan%20filter%20.png",
+    image: "/equipamentos/fan-filter-unit/ffu-hd-montado.webp",
     href: "/equipamentos/fan-filter-unit",
   },
   {

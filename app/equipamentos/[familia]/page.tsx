@@ -250,6 +250,7 @@ const familias: Familia[] = [
     modelos: [
       {
         codigo: "UVF",
+        imagem: "/equipamentos/fan-filter-unit/ffu-hd-montado.webp",
         nome: "UVF · Fan Filter Unit",
         descricao:
           "Unidade ventiladora com filtragem HEPA integrada para insuflação em ambientes controlados, podendo atuar como caixa terminal e opcionalmente incorporar iluminação.",

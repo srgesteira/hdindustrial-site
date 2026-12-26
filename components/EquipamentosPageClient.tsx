@@ -382,7 +382,7 @@ const familiaImagens: Record<string, string> = {
   fxsq: "/equipamentos/fxsq/fxsq.jpeg",
   "fluxo-laminar": "/equipamentos/fluxo%20laminar/fluxo%20laminar.jpeg",
   "caixas-terminais": "/equipamentos/caixas-terminais/familia.webp",
-  "fan-filter-unit": "/equipamentos/fan-filter-unit/familia.webp",
+  "fan-filter-unit": "/equipamentos/fan-filter-unit/ffu-hd-montado.webp",
   "caixas-filtragem": "/equipamentos/caixas-filtragem/familia.webp",
   "ventilacao-exaustao": "/equipamentos/ventilacao-exaustao/familia.webp",
   bibo: "/equipamentos/bibo/familia.webp",
