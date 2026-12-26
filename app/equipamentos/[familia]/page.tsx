@@ -7,7 +7,6 @@ import Link from "next/link";
 import { AbrirEquipamento } from "@/components/AbrirEquipamento";
 import { LeadCapture } from "@/components/LeadCapture";
 import { useParams, useRouter } from "next/navigation";
-import { motion } from "framer-motion";
 import { CaixasTerminaisExtra } from "@/components/CaixasTerminaisExtra";
 import { UtaFiltrosExtra } from "@/components/UtaFiltrosExtra";
 import { BiboExtra } from "@/components/BiboExtra";
@@ -296,7 +295,7 @@ const familias: Familia[] = [
         codigo: "CFV",
         slug: "cfv",
         nome: "CFV · Caixa de Filtragem Vertical",
-        imagem: "/equipamentos/caixas-filtragem/cfv-hd-montada.webp",
+        imagem: "/equipamentos/caixas-filtragem/cfv-hd-montada-2.webp",
         descricao:
           "Unidade de filtragem com acesso vertical projetada para facilitar manutenção e substituição de filtros.",
         caracteristicas: [],
@@ -313,7 +312,7 @@ const familias: Familia[] = [
     modelos: [
       {
         codigo: "CFVE",
-        imagem: "/equipamentos/ventilacao-exaustao/cfve-hd-montada.webp",
+        imagem: "/equipamentos/ventilacao-exaustao/cfve-hd-montada-2.webp",
         nome: "Caixa de Filtragem com Ventilador (CFVE)",
         descricao:
           "Conjunto integrado de caixa de filtragem com ventilador para sistemas compactos.",
@@ -502,7 +501,7 @@ export default function EquipamentosFamiliaPage() {
                 key={d.titulo}
                 className="space-y-2 rounded-3xl border border-cyan-500/30 bg-slate-950/80 p-5 sm:p-6"
               >
-                <p className="text-xs font-semibold  text-cyan-300/80">
+                <p className="text-xs font-semibold  text-cyan-300">
                   Diferencial HD
                 </p>
                 <h2 className="text-sm font-semibold text-slate-50 sm:text-base">
@@ -543,7 +542,7 @@ export default function EquipamentosFamiliaPage() {
                       />
                     </div>
                     <div className="flex-1 space-y-1.5">
-                      <p className="text-xs font-semibold  text-cyan-300/80">
+                      <p className="text-xs font-semibold  text-cyan-300">
                         Modelo {modelo.codigo}
                       </p>
                       <h2 className="text-sm font-semibold text-slate-50 sm:text-base">

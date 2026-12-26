@@ -14,7 +14,7 @@ export default function EspecificacoesPage() {
     <div className="min-h-screen bg-slate-950">
       <div className="mx-auto flex w-full max-w-5xl flex-col gap-6 pb-20 pt-20 sm:gap-8 sm:pt-24">
         <header className="space-y-3">
-          <p className="text-xs font-semibold  text-cyan-300/80">Para projetistas</p>
+          <p className="text-xs font-semibold  text-cyan-300">Para projetistas</p>
           <h1 className="text-[2rem] font-semibold leading-tight tracking-tight text-slate-50 sm:text-3xl">
             Especificações técnicas prontas para o seu memorial descritivo
           </h1>

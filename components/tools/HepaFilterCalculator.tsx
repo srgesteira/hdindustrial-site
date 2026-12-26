@@ -125,7 +125,7 @@ export function HepaFilterCalculator() {
         </div>
 
         <div className="flex flex-col justify-center gap-3 rounded-xl border border-cyan-500/20 bg-slate-950/70 p-5">
-          <p className="text-xs font-semibold  text-cyan-300/80">Resultado</p>
+          <p className="text-xs font-semibold  text-cyan-300">Resultado</p>
           <p className="text-sm text-slate-400">
             Velocidade de face: <span className="text-xl font-semibold text-slate-50">{fmt(r.vFace, 2)} m/s</span>
           </p>

@@ -4,12 +4,12 @@
  */
 
 const medidas = [
-  { filtro: "305 x 305", espessura: "75 (80 gel)", vazao: "150", colarinho: "Ø150" },
-  { filtro: "457 x 457", espessura: "75 (80 gel)", vazao: "340", colarinho: "Ø200" },
-  { filtro: "535 x 535", espessura: "75 (80 gel)", vazao: "460", colarinho: "Ø250" },
-  { filtro: "575 x 575", espessura: "75 (80 gel)", vazao: "540", colarinho: "Ø250" },
-  { filtro: "610 x 610", espessura: "75 (80 gel)", vazao: "600", colarinho: "Ø250" },
-  { filtro: "610 x 1220", espessura: "75 (80 gel)", vazao: "1.200", colarinho: "Ø300 ou 2x Ø250" },
+  { filtro: "305 x 305", espessura: "75 (80 gel)", vazao: "270", colarinho: "Ø150" },
+  { filtro: "457 x 457", espessura: "75 (80 gel)", vazao: "600", colarinho: "Ø200" },
+  { filtro: "535 x 535", espessura: "75 (80 gel)", vazao: "820", colarinho: "Ø250" },
+  { filtro: "575 x 575", espessura: "75 (80 gel)", vazao: "950", colarinho: "Ø250" },
+  { filtro: "610 x 610", espessura: "75 (80 gel)", vazao: "1.070", colarinho: "Ø250" },
+  { filtro: "610 x 1220", espessura: "75 (80 gel)", vazao: "2.140", colarinho: "Ø300 ou 2x Ø250" },
   { filtro: "610 x 610 (cunha)", espessura: "292", vazao: "até 4.000", colarinho: "conforme projeto" },
 ];
 
@@ -58,7 +58,7 @@ export function CaixasTerminaisExtra() {
           Medidas padrão de caixa terminal HEPA
         </h2>
         <div className="overflow-x-auto">
-          <table className="w-full min-w-[520px] border-collapse text-left text-sm">
+          <table className="w-full border-collapse text-left text-[13px] leading-snug sm:text-sm">
             <thead>
               <tr className="border-b border-slate-700 text-xs  text-slate-400">
                 <th className="py-2 pr-3 font-semibold">Filtro H14 (mm)</th>
@@ -80,7 +80,7 @@ export function CaixasTerminaisExtra() {
           </table>
         </div>
         <p className="text-sm text-slate-400">
-          Vazão de referência para velocidade de face de 0,45 m/s nos filtros planos; filtro cunha
+          Vazão de referência para velocidade de face de 0,8 m/s nos filtros planos; filtro cunha
           (V-bank) de 292 mm para até 4.000 m³/h. Filtros de 75 mm com vedação em borracha ou 80 mm
           com vedação em gel. Outras medidas sob encomenda.
         </p>

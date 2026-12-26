@@ -15,7 +15,7 @@ export default function ConsultoriaPage() {
         {/* Hero */}
         <section className="grid grid-cols-1 gap-6 md:grid-cols-[1.2fr,0.9fr] md:items-center md:gap-10">
           <div className="space-y-5">
-            <p className="text-xs font-semibold  text-cyan-300/80">
+            <p className="text-xs font-semibold  text-cyan-300">
               Consultoria Industrial
             </p>
             <h1 className="text-[2rem] font-semibold leading-tight tracking-tight text-slate-50 sm:text-4xl lg:text-5xl">
@@ -90,7 +90,7 @@ export default function ConsultoriaPage() {
         {/* Quem somos */}
         <section className="space-y-6 rounded-2xl border border-slate-800/80 bg-slate-950/80 p-4 sm:space-y-8 sm:rounded-3xl sm:p-6 md:p-8">
           <div className="space-y-2">
-            <p className="text-xs font-semibold  text-cyan-300/80">
+            <p className="text-xs font-semibold  text-cyan-300">
               Quem somos
             </p>
             <h2 className="text-xl font-semibold tracking-tight text-slate-50 sm:text-[2rem] font-semibold">
@@ -180,7 +180,7 @@ export default function ConsultoriaPage() {
         {/* Serviços */}
         <section id="servicos" className="space-y-8">
           <div className="space-y-2 text-center">
-            <p className="text-xs font-semibold  text-cyan-300/80">
+            <p className="text-xs font-semibold  text-cyan-300">
               Serviços de consultoria
             </p>
             <h2 className="text-xl font-semibold tracking-tight text-slate-50 sm:text-[2rem] font-semibold">
@@ -259,7 +259,7 @@ export default function ConsultoriaPage() {
         {/* Engenharia HVAC */}
         <section className="space-y-4 rounded-2xl border border-slate-800/80 bg-gradient-to-br from-slate-950 via-slate-950 to-slate-900 p-4 sm:space-y-6 sm:rounded-3xl sm:p-6 md:p-8">
           <div className="space-y-2">
-            <p className="text-xs font-semibold  text-cyan-300/80">
+            <p className="text-xs font-semibold  text-cyan-300">
               Engenharia HVAC
             </p>
             <h2 className="text-xl font-semibold tracking-tight text-slate-50 sm:text-[2rem] font-semibold">
@@ -293,7 +293,7 @@ export default function ConsultoriaPage() {
         {/* Inovação digital */}
         <section className="space-y-6 rounded-2xl border border-slate-800/80 bg-slate-950/80 p-4 sm:space-y-8 sm:rounded-3xl sm:p-6 md:p-8">
           <div className="space-y-2">
-            <p className="text-xs font-semibold  text-cyan-300/80">
+            <p className="text-xs font-semibold  text-cyan-300">
               Inovação digital
             </p>
             <h2 className="text-xl font-semibold tracking-tight text-slate-50 sm:text-[2rem] font-semibold">
@@ -373,7 +373,7 @@ export default function ConsultoriaPage() {
         {/* Diferenciais e resultados */}
         <section className="grid grid-cols-1 gap-6 md:grid-cols-[1.1fr,1fr] md:gap-8">
             <div className="space-y-4 rounded-2xl border border-slate-800/80 bg-slate-950/80 p-4 sm:space-y-5 sm:rounded-3xl sm:p-6 md:p-8">
-            <p className="text-xs font-semibold  text-cyan-300/80">
+            <p className="text-xs font-semibold  text-cyan-300">
               Diferenciais
             </p>
             <h2 className="text-xl font-semibold tracking-tight text-slate-50 sm:text-[2rem] font-semibold">
@@ -396,7 +396,7 @@ export default function ConsultoriaPage() {
             </div>
           </div>
             <div className="space-y-3 rounded-2xl border border-slate-800/80 bg-slate-950/80 p-4 sm:space-y-4 sm:rounded-3xl sm:p-6 md:p-8">
-            <p className="text-xs font-semibold  text-cyan-300/80">
+            <p className="text-xs font-semibold  text-cyan-300">
               Resultados típicos (referência)
             </p>
             <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 sm:gap-3">

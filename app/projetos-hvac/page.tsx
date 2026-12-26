@@ -86,7 +86,7 @@ export default function ProjetosHvacPage() {
       <div className="mx-auto flex w-full max-w-6xl flex-col gap-8 pb-24 pt-20 sm:gap-12 sm:pt-24 md:gap-16">
         {/* Hero */}
         <section className="space-y-3 sm:space-y-5">
-          <p className="text-xs font-semibold  text-cyan-300/80">
+          <p className="text-xs font-semibold  text-cyan-300">
             Portfólio técnico
           </p>
           <h1 className="text-[2rem] font-semibold leading-tight tracking-tight text-slate-50 sm:text-4xl lg:text-5xl">

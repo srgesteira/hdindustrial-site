@@ -15,7 +15,7 @@ export default function BlogPage() {
     <div className="min-h-screen bg-slate-950">
       <div className="mx-auto flex w-full max-w-6xl flex-col gap-6 pb-20 pt-20 sm:gap-8 sm:pt-24 md:gap-10">
         <header className="space-y-3">
-          <p className="text-xs font-semibold  text-cyan-300/80">
+          <p className="text-xs font-semibold  text-cyan-300">
             Conteúdo técnico
           </p>
           <h1 className="text-[2rem] font-semibold leading-tight tracking-tight text-slate-50 sm:text-4xl lg:text-5xl">
@@ -34,7 +34,7 @@ export default function BlogPage() {
               className="card-static flex h-full flex-col rounded-2xl border border-slate-800/80 bg-slate-950/80 p-5 text-slate-200 sm:p-6"
             >
               <div className="space-y-2">
-                <p className="text-xs font-semibold  text-cyan-300/80">
+                <p className="text-xs font-semibold  text-cyan-300">
                   Artigo técnico
                 </p>
                 <h2 className="text-base font-semibold text-slate-50 sm:text-lg">

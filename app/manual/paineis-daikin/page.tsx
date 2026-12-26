@@ -27,7 +27,7 @@ export default function ManualPaineisDaikinPage() {
     <div className="min-h-screen bg-slate-950">
       <div className="mx-auto flex w-full max-w-5xl flex-col gap-6 pb-24 pt-20 sm:pt-24">
         <header className="space-y-2">
-          <p className="text-xs font-semibold  text-cyan-300/80">
+          <p className="text-xs font-semibold  text-cyan-300">
             Manual · Painel de filtragem
           </p>
           <h1 className="text-xl font-semibold leading-tight tracking-tight text-slate-50 sm:text-3xl">

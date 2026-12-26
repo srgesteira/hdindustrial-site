@@ -183,7 +183,7 @@ export default function FiltroG4Page() {
             </div>
 
             <div className="flex-1 space-y-4">
-              <p className="text-xs font-semibold  text-cyan-300/80">
+              <p className="text-xs font-semibold  text-cyan-300">
                 Filtro grosso · Classe G4
               </p>
               <div className="space-y-3 text-sm leading-relaxed text-slate-200 sm:text-sm">

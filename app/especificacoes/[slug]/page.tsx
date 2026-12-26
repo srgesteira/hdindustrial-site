@@ -54,7 +54,7 @@ export default async function EspecificacaoPage({ params }: Props) {
               Especificações técnicas
             </Link>
             <span>/</span>
-            <span className="text-cyan-300/80">{e.nome}</span>
+            <span className="text-cyan-300">{e.nome}</span>
           </nav>
           <h1 className="text-[2rem] font-semibold leading-tight tracking-tight text-slate-50 sm:text-3xl">
             Especificação técnica: {e.nome}
@@ -66,7 +66,7 @@ export default async function EspecificacaoPage({ params }: Props) {
         </header>
 
         <section className="no-print rounded-2xl border border-cyan-500/20 bg-slate-900/60 p-5 sm:p-6">
-          <h2 className="text-sm font-semibold  text-cyan-300/80">Defina no projeto antes de usar</h2>
+          <h2 className="text-sm font-semibold  text-cyan-300">Defina no projeto antes de usar</h2>
           <ul className="mt-3 grid list-disc gap-x-8 gap-y-1.5 pl-5 text-sm text-slate-300 sm:grid-cols-2">
             {e.dadosDoProjeto.map((d) => (
               <li key={d}>{d}</li>

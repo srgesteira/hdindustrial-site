@@ -61,7 +61,7 @@ export function AbrirEquipamento() {
         </label>
         <dl className="mt-6 border-t border-slate-700">
           {partes.map((p, i) => (
-            <div key={p.nome} className={`border-b border-slate-700 py-4 transition-opacity duration-300 ${i === 0 || aberto > 0.25 * i ? "opacity-100" : "opacity-60"}`}>
+            <div key={p.nome} className={`border-b border-slate-700 py-4 transition-opacity duration-300 ${i === 0 || aberto > 0.25 * i ? "opacity-100" : "opacity-75"}`}>
               <dt className="font-semibold text-slate-50">{p.nome}</dt>
               <dd className="mt-1 text-sm text-slate-300">{p.texto}</dd>
             </div>

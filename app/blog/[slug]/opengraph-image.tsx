@@ -40,9 +40,9 @@ export default async function OgImage({ params }: { params: Promise<{ slug: stri
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          background: "#000000",
+          background: "linear-gradient(115deg, #36434F 0%, #5B6976 70%, #7F8C99 100%)",
           padding: "64px 72px",
-          borderLeft: "16px solid #FF6600",
+          borderLeft: "16px solid #E4570C",
         }}
       >
         <div style={{ display: "flex", alignItems: "center", gap: 20 }}>
@@ -51,16 +51,16 @@ export default async function OgImage({ params }: { params: Promise<{ slug: stri
           ) : (
             <div style={{ fontSize: 40, fontWeight: 700, color: "#FFFFFF" }}>HD</div>
           )}
-          <div style={{ fontSize: 24, letterSpacing: 4, color: "#AAAAAA", textTransform: "uppercase" }}>
+          <div style={{ fontSize: 24, color: "#E3E8EC" }}>
             Artigo técnico
           </div>
         </div>
         <div style={{ display: "flex", fontSize, fontWeight: 700, lineHeight: 1.12, color: "#FFFFFF" }}>
           {title}
         </div>
-        <div style={{ display: "flex", justifyContent: "space-between", fontSize: 26, color: "#C8C8C8" }}>
+        <div style={{ display: "flex", justifyContent: "space-between", fontSize: 26, color: "#E3E8EC" }}>
           <span>hdindustrial.ind.br</span>
-          <span style={{ color: "#FF6600" }}>Projetamos. Fabricamos. Entregamos.</span>
+          <span>Projetamos. Fabricamos. Entregamos.</span>
         </div>
       </div>
     ),

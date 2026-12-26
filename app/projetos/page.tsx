@@ -15,7 +15,7 @@ export default function ProjetosPage() {
       <div className="mx-auto flex max-w-6xl flex-col gap-6 pb-20 pt-20 sm:gap-8 sm:pt-24 md:gap-10">
       {/* Hero interno */}
       <section className="space-y-3 rounded-2xl border border-slate-800/80 bg-slate-900 px-5 py-6 sm:space-y-4 sm:rounded-3xl sm:px-6 sm:py-8 md:px-8 lg:px-10">
-        <p className="text-xs font-semibold  text-cyan-300/80">
+        <p className="text-xs font-semibold  text-cyan-300">
           Engenharia aplicada
         </p>
         <h1 className="text-[2rem] font-semibold leading-tight tracking-tight text-slate-50 sm:text-4xl lg:text-5xl">

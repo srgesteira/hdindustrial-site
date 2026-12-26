@@ -61,7 +61,7 @@ export default async function AplicacaoPage({ params }: Props) {
               Aplicações
             </Link>
             <span>/</span>
-            <span className="text-cyan-300/80">{a.setor}</span>
+            <span className="text-cyan-300">{a.setor}</span>
           </nav>
           <h1 className="text-[2rem] font-semibold leading-tight tracking-tight text-slate-50 sm:text-3xl">{a.h1}</h1>
           <p className="max-w-3xl text-sm leading-relaxed text-slate-300">{a.intro}</p>

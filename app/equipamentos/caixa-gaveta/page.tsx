@@ -160,7 +160,7 @@ export default function CaixaGavetaPage() {
             </div>
 
             <div className="flex-1 space-y-4">
-              <p className="text-xs font-semibold  text-cyan-300/80">Modelo CFG</p>
+              <p className="text-xs font-semibold  text-cyan-300">Modelo CFG</p>
               <div className="space-y-3 text-sm leading-relaxed text-slate-200 sm:text-sm">
                 <p>
                   A Caixa Gaveta CFG instala um ou dois estágios de filtragem no meio da rede de dutos. O
@@ -227,7 +227,7 @@ export default function CaixaGavetaPage() {
         <section className="grid gap-4 md:grid-cols-2">
           {versoes.map((v) => (
             <div key={v.titulo} className="space-y-2 rounded-3xl border border-cyan-500/30 bg-slate-950/80 p-5 sm:p-6">
-              <p className="text-xs font-semibold  text-cyan-300/80">Versão</p>
+              <p className="text-xs font-semibold  text-cyan-300">Versão</p>
               <h2 className="text-sm font-semibold text-slate-50 sm:text-base">{v.titulo}</h2>
               <p className="text-sm leading-relaxed text-slate-300 sm:text-sm">{v.texto}</p>
             </div>

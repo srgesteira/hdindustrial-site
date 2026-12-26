@@ -37,7 +37,7 @@ export default function ChecklistPage() {
               Ferramentas
             </Link>
             <span>/</span>
-            <span className="text-cyan-300/80">Material gratuito</span>
+            <span className="text-cyan-300">Material gratuito</span>
           </nav>
           <h1 className="text-[2rem] font-semibold leading-tight tracking-tight text-slate-50 sm:text-3xl">
             Checklist de qualificação de sala limpa

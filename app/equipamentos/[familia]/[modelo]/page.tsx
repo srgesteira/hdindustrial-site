@@ -267,7 +267,7 @@ const familias: Familia[] = [
         codigo: "CFV",
         slug: "cfv",
         nome: "CFV · Caixa de Filtragem Vertical",
-        imagem: "/equipamentos/caixas-filtragem/cfv-hd-montada.webp",
+        imagem: "/equipamentos/caixas-filtragem/cfv-hd-montada-2.webp",
         descricao:
           "Unidade de filtragem com acesso vertical projetada para facilitar manutenção e substituição de filtros.",
         caracteristicas: [],
@@ -284,7 +284,7 @@ const familias: Familia[] = [
     modelos: [
       {
         codigo: "CFVE",
-        imagem: "/equipamentos/ventilacao-exaustao/cfve-hd-montada.webp",
+        imagem: "/equipamentos/ventilacao-exaustao/cfve-hd-montada-2.webp",
         nome: "Caixa de Filtragem com Ventilador (CFVE)",
         descricao:
           "Conjunto integrado de caixa de filtragem com ventilador para sistemas compactos.",
@@ -1049,13 +1049,13 @@ export default function EquipamentoModeloPage() {
     }
   }
   if (familia.slug === "ventilacao-exaustao-compacta" && modelo.codigo === "CVE1E") {
-    extraImages = ["/equipamentos/ventilacao-exaustao-compacta/cve1e-hd-aberta.webp"];
+    extraImages = ["/equipamentos/ventilacao-exaustao-compacta/cve1e-hd-aberta-2.webp"];
   }
   if (familia.slug === "ventilacao-exaustao") {
-    extraImages = ["/equipamentos/ventilacao-exaustao/cfve-hd-aberta.webp"];
+    extraImages = ["/equipamentos/ventilacao-exaustao/cfve-hd-aberta-2.webp"];
   }
   if (familia.slug === "caixas-filtragem" && modelo.codigo === "CFV") {
-    extraImages = ["/equipamentos/caixas-filtragem/cfv-hd-aberta.webp"];
+    extraImages = ["/equipamentos/caixas-filtragem/cfv-hd-aberta-2.webp"];
   }
 
   // Modelos com volta completa em 360°
@@ -1192,7 +1192,7 @@ export default function EquipamentoModeloPage() {
 
             {/* Coluna direita: texto resumido + highlights */}
             <div className="flex-1 space-y-4">
-              <p className="text-xs font-semibold  text-cyan-300/80">
+              <p className="text-xs font-semibold  text-cyan-300">
                 Modelo {modelo.codigo}
               </p>
 

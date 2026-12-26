@@ -81,7 +81,7 @@ export default function FiltrosPage() {
                   <Image src={f.imagem} alt={f.nome} fill sizes="(max-width: 768px) 100vw, 384px" loading="lazy" className={preencheMoldura(f.imagem) ? "object-cover" : "object-contain"} />
                 </div>
                 <div className="flex-1 space-y-1.5">
-                  <p className="text-xs font-semibold  text-cyan-300/80">{f.codigo === "CFG" ? "Caixa porta-filtro" : `Classe ${f.codigo}`}</p>
+                  <p className="text-xs font-semibold  text-cyan-300">{f.codigo === "CFG" ? "Caixa porta-filtro" : `Classe ${f.codigo}`}</p>
                   <h2 className="text-sm font-semibold text-slate-50 sm:text-base">{f.nome}</h2>
                   <p className="text-sm leading-relaxed text-slate-200 sm:text-sm">{f.descricao}</p>
                 </div>

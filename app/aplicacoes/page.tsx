@@ -14,7 +14,7 @@ export default function AplicacoesPage() {
     <div className="min-h-screen bg-slate-950">
       <div className="mx-auto flex w-full max-w-5xl flex-col gap-6 pb-20 pt-20 sm:gap-8 sm:pt-24">
         <header className="space-y-3">
-          <p className="text-xs font-semibold  text-cyan-300/80">Aplicações</p>
+          <p className="text-xs font-semibold  text-cyan-300">Aplicações</p>
           <h1 className="text-[2rem] font-semibold leading-tight tracking-tight text-slate-50 sm:text-3xl">
             Equipamentos de ar para cada setor
           </h1>

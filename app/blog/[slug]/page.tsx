@@ -126,7 +126,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
               Blog
             </Link>
             <span>/</span>
-            <span className="text-cyan-300/80">Artigo técnico</span>
+            <span className="text-cyan-300">Artigo técnico</span>
           </nav>
           <h1 className="text-[2rem] font-semibold leading-tight tracking-tight text-slate-50 sm:text-3xl">
             {title}
@@ -143,7 +143,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
 
         {equipment.length > 0 && (
           <section className="rounded-2xl border border-cyan-500/20 bg-slate-900/60 p-5 sm:p-6">
-            <p className="text-xs font-semibold  text-cyan-300/80">
+            <p className="text-xs font-semibold  text-cyan-300">
               Fabricação própria HD
             </p>
             <h2 className="mt-1 text-base font-semibold text-slate-50 sm:text-lg">

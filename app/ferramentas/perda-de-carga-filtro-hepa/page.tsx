@@ -25,7 +25,7 @@ const faq: Faq[] = [
   },
   {
     q: "Qual a velocidade de face recomendada para filtro HEPA terminal?",
-    a: "Em torno de 0,45 m/s é o valor usual para filtros terminais em salas limpas. Velocidades bem maiores aumentam a perda de carga, o ruído e reduzem a vida útil do filtro.",
+    a: "Em caixa terminal, em torno de 0,8 m/s. Em fluxo unidirecional (FFU e área grau A), 0,45 m/s. Velocidades bem maiores aumentam a perda de carga, o ruído e reduzem a vida útil do filtro.",
   },
 ];
 

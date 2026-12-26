@@ -154,7 +154,7 @@ export function AirChangesCalculator() {
         </div>
 
         <div className="flex flex-col justify-center gap-3 rounded-xl border border-cyan-500/20 bg-slate-950/70 p-5">
-          <p className="text-xs font-semibold  text-cyan-300/80">Resultado</p>
+          <p className="text-xs font-semibold  text-cyan-300">Resultado</p>
           <p className="text-sm text-slate-400">Volume da sala: <span className="text-slate-100">{fmt(r.V, 1)} m³</span></p>
           <p className="text-sm text-slate-400">
             Vazão de insuflamento: <span className="text-2xl font-semibold text-slate-50">{fmt(r.Q)} m³/h</span>

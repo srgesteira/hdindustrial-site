@@ -98,7 +98,11 @@ export function TerminalCountCalculator() {
           </div>
           <label className="block space-y-1">
             <span className={labelCls}>Tipo de unidade</span>
-            <select value={tipo} onChange={(e) => setTipo(e.target.value as Tipo)} className={inputCls}>
+            <select value={tipo} onChange={(e) => {
+                const novo = e.target.value as Tipo;
+                setTipo(novo);
+                setVel(novo === "ct610" ? "0,8" : "0,45");
+              }} className={inputCls}>
               {(Object.keys(TIPOS) as Tipo[]).map((k) => (
                 <option key={k} value={k}>
                   {TIPOS[k].nome}
@@ -134,7 +138,7 @@ export function TerminalCountCalculator() {
         </div>
 
         <div className="flex flex-col justify-center gap-3 rounded-xl border border-cyan-500/20 bg-slate-950/70 p-5">
-          <p className="text-xs font-semibold  text-cyan-300/80">Resultado</p>
+          <p className="text-xs font-semibold  text-cyan-300">Resultado</p>
           <p className="text-sm text-slate-400">
             Quantidade: <span className="text-2xl font-semibold text-slate-50">{Number.isFinite(r.n) ? r.n : "—"} unidades</span>
           </p>
@@ -151,8 +155,8 @@ export function TerminalCountCalculator() {
           </p>
           <p className="text-xs leading-relaxed text-slate-500">
             Estimativa orientativa. Distribua as unidades de forma uniforme, priorizando a área de processo, e confirme
-            com carga térmica, cascata de pressão e qualificação. Velocidade de face usual em terminais HEPA: em torno de
-            0,45 m/s.
+            com carga térmica, cascata de pressão e qualificação. Velocidade de face usual: 0,8 m/s em caixa
+            terminal e 0,45 m/s em FFU.
           </p>
         </div>
       </div>

@@ -133,7 +133,7 @@ export default function Flv4pPage() {
             </div>
 
             <div className="flex-1 space-y-4">
-              <p className="text-xs font-semibold  text-cyan-300/80">Lançamento HD Industrial</p>
+              <p className="text-xs font-semibold  text-cyan-300">Lançamento HD Industrial</p>
               <h1 className="text-[2rem] font-semibold leading-tight tracking-tight text-slate-50 sm:text-4xl">
                 Bancada de Fluxo Laminar Vertical HD — FLV 4P
               </h1>

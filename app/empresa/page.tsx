@@ -30,7 +30,7 @@ export default function EmpresaPage() {
       <div className="mx-auto flex w-full max-w-6xl flex-col gap-12 pb-24 pt-20 sm:gap-16 sm:pb-16 sm:pt-24">
         {/* Hero */}
         <section className="space-y-5">
-          <p className="text-xs font-semibold  text-cyan-300/80">
+          <p className="text-xs font-semibold  text-cyan-300">
             Quem Somos · Nossa História
           </p>
           <h1 className="text-[2rem] font-semibold leading-tight tracking-tight text-slate-50 sm:text-4xl lg:text-5xl">

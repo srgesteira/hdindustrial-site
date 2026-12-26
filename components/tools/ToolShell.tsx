@@ -51,7 +51,7 @@ export function ToolShell({
               Ferramentas
             </Link>
             <span>/</span>
-            <span className="text-cyan-300/80">Calculadora gratuita</span>
+            <span className="text-cyan-300">Calculadora gratuita</span>
           </nav>
           <h1 className="text-[2rem] font-semibold leading-tight tracking-tight text-slate-50 sm:text-3xl">{title}</h1>
           <div className="max-w-3xl space-y-2 text-sm leading-relaxed text-slate-300">{intro}</div>

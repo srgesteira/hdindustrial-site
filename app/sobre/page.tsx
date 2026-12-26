@@ -5,7 +5,7 @@ export default function SobrePage() {
     <div className="mx-auto flex max-w-6xl flex-col gap-10">
       {/* Hero interno */}
       <section className="space-y-4 rounded-3xl border border-slate-800/80 bg-slate-900 px-6 py-8 sm:px-8 lg:px-10">
-        <p className="text-xs font-semibold  text-cyan-300/80">
+        <p className="text-xs font-semibold  text-cyan-300">
           Sobre a HD
         </p>
         <h1 className="text-2xl font-semibold tracking-tight text-slate-50 sm:text-3xl">
