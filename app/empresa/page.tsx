@@ -16,44 +16,23 @@ const valores = [
   "Responsabilidade ambiental",
 ];
 
-const areasAtuacao = [
-  "projetos HVAC industriais",
-  "ventilação industrial",
-  "sistemas de exaustão",
-  "filtragem de ar",
-  "consultoria técnica",
-];
-
 export default function EmpresaPage() {
   return (
     <div className="min-h-screen bg-slate-950">
       <div className="mx-auto flex w-full max-w-6xl flex-col gap-12 pb-24 pt-20 sm:gap-16 sm:pb-16 sm:pt-24">
         {/* Hero */}
         <section className="space-y-5">
-          <p className="text-xs font-semibold  text-cyan-300">
-            Quem Somos · Nossa História
-          </p>
           <h1 className="text-[2rem] font-semibold leading-tight tracking-tight text-slate-50 sm:text-4xl lg:text-5xl">
-            Quem Somos
+            Quem somos
           </h1>
-          <p className="max-w-2xl text-sm leading-relaxed text-slate-300">
-            Mais de duas décadas dedicadas à engenharia HVAC e soluções
-            industriais.
-          </p>
-          <div className="space-y-3 text-sm leading-relaxed text-slate-400">
+          <div className="max-w-2xl space-y-3 leading-relaxed text-slate-300">
             <p>
-              A trajetória da HD Industrial começa em 2003, quando
-              Helder Gesteira iniciou sua atuação no setor de ventilação,
-              filtragem e tratamento de ar para aplicações industriais.
+              A HD Industrial projeta e fabrica equipamentos de ar limpo em São Paulo: fan filter, caixa terminal HEPA, BIBO,
+              fluxo laminar, UTA e caixas de filtragem.
             </p>
             <p>
-              Ao longo dos anos, a experiência adquirida em campo permitiu
-              desenvolver uma visão aprofundada sobre os desafios enfrentados
-              pelas indústrias na gestão do ar e do ambiente produtivo.
-            </p>
-            <p>
-              Hoje a empresa atua desenvolvendo soluções de ventilação,
-              exaustão, filtragem e projetos HVAC para aplicações industriais.
+              A história começa em 2003, quando Helder Gesteira entrou no setor de ventilação e filtragem. São mais de duas
+              décadas resolvendo problema de ar dentro de fábricas, hospitais e laboratórios.
             </p>
           </div>
         </section>
@@ -164,37 +143,13 @@ export default function EmpresaPage() {
           </div>
         </section>
 
-        {/* Atuação */}
-        <section className="space-y-6 rounded-2xl border border-slate-800/80 bg-slate-950/80 p-4 sm:rounded-3xl sm:p-6 md:p-8">
-          <h2 className="text-2xl font-semibold text-slate-50 sm:text-3xl">
-            Atuação
-          </h2>
-          <p className="text-sm leading-relaxed text-slate-300 sm:text-sm">
-            A HD Industrial atua no desenvolvimento de:
-          </p>
-          <ul className="grid gap-2 sm:grid-cols-2">
-            {areasAtuacao.map((area) => (
-              <li
-                key={area}
-                className="flex items-center gap-2 text-sm text-slate-300"
-              >
-                <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-cyan-300" />
-                {area}
-              </li>
-            ))}
-          </ul>
-        </section>
-
         {/* CTA */}
         <section>
           <div className="rounded-2xl border border-cyan-500/40 bg-gradient-to-r from-slate-900 to-slate-900 px-4 py-5 text-sm text-slate-200 sm:rounded-3xl sm:px-6 sm:py-7 md:px-8 lg:px-10">
             <div className="flex flex-col flex-wrap items-stretch justify-between gap-4 sm:flex-row sm:items-center sm:gap-6">
               <div className="max-w-xl space-y-2">
-                <p className="text-xs font-semibold  text-cyan-300">
-                  Projeto HVAC
-                </p>
                 <h2 className="text-2xl font-semibold text-slate-50 sm:text-3xl">
-                  Precisa de um projeto HVAC para sua indústria?
+                  Precisa de um equipamento ou de um projeto?
                 </h2>
               </div>
               <Link href="/contato" className="btn-primary">
