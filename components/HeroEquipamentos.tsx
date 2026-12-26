@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { Giro360 } from "@/components/Giro360";
+import { GIROS_PRONTOS } from "@/lib/giros";
 
 const itens = [
   { pasta: "bibo", nome: "BIBO", alt: "BIBO convencional da HD", href: "/equipamentos/bibo/bibo-c" },
@@ -10,7 +11,7 @@ const itens = [
   { pasta: "ctsc", nome: "Caixa terminal", alt: "Caixa terminal HEPA CTSC", href: "/equipamentos/caixas-terminais/ctsc" },
   { pasta: "ffu", nome: "Fan filter", alt: "Fan filter UVF", href: "/equipamentos/fan-filter-unit/uvf" },
   { pasta: "cve1e", nome: "CVE1E", alt: "Caixa de ventilação CVE1E", href: "/equipamentos/ventilacao-exaustao-compacta/cve1e" },
-];
+].filter((x) => GIROS_PRONTOS.includes(x.pasta));
 
 export function HeroEquipamentos() {
   const [i, setI] = useState(0);

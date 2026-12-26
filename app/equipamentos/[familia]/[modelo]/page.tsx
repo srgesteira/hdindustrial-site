@@ -4,6 +4,7 @@ import { preencheMoldura } from "@/lib/imagem-real";
 import { useMemo } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { GIROS_PRONTOS } from "@/lib/giros";
 import { Giro360 } from "@/components/Giro360";
 import { whatsappLink } from "@/lib/site";
 import { LeadCapture } from "@/components/LeadCapture";
@@ -1058,7 +1059,8 @@ export default function EquipamentoModeloPage() {
   }
 
   // Modelos com volta completa em 360°
-  const giro = ({ "BIBO-C": "bibo", CTSC: "ctsc", UVF: "ffu", CVE1E: "cve1e" } as Record<string, string>)[modelo.codigo];
+  const pastaGiro = ({ "BIBO-C": "bibo", CTSC: "ctsc", UVF: "ffu", CVE1E: "cve1e" } as Record<string, string>)[modelo.codigo];
+  const giro = GIROS_PRONTOS.includes(pastaGiro) ? pastaGiro : undefined;
 
   const galeriaGrande = ["ventilacao-exaustao-compacta", "fan-filter-unit", "caixas-terminais", "caixas-filtragem"].includes(familia.slug);
 
