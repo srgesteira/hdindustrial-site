@@ -9,7 +9,7 @@ const medidas = [
   { filtro: "535 x 535", espessura: "75 (80 gel)", vazao: "820", colarinho: "Ø250" },
   { filtro: "575 x 575", espessura: "75 (80 gel)", vazao: "950", colarinho: "Ø250" },
   { filtro: "610 x 610", espessura: "75 (80 gel)", vazao: "1.070", colarinho: "Ø250" },
-  { filtro: "610 x 1220", espessura: "75 (80 gel)", vazao: "2.140", colarinho: "Ø300 ou 2x Ø250" },
+  { filtro: "610 x 1220", espessura: "75 (80 gel)", vazao: "2.140", colarinho: "Ø350" },
   { filtro: "610 x 610 (cunha)", espessura: "292", vazao: "até 4.000", colarinho: "conforme projeto" },
 ];
 
@@ -36,7 +36,7 @@ const faq = [
   },
   {
     q: "E para vazões maiores?",
-    a: "Para até 4.000 m³/h por caixa usamos o filtro cunha (V-bank) 610 x 610 x 292 mm. Acima disso, ou para tetos inteiros, a solução é combinar caixas ou usar FFU.",
+    a: "Fabricamos a caixa para filtro cunha (V-bank) 610 x 610 x 292 mm, que chega a 4.000 m³/h. Ela é mais alta que a caixa padrão de 300 mm, então confira o espaço no entreforro. Acima disso, ou para tetos inteiros, a solução é combinar caixas ou usar FFU.",
   },
 ];
 
@@ -80,9 +80,9 @@ export function CaixasTerminaisExtra() {
           </table>
         </div>
         <p className="text-sm text-slate-400">
-          Vazão de referência para velocidade de face de 0,8 m/s nos filtros planos; filtro cunha
-          (V-bank) de 292 mm para até 4.000 m³/h. Filtros de 75 mm com vedação em borracha ou 80 mm
-          com vedação em gel. Outras medidas sob encomenda.
+          Vazão de referência a 0,8 m/s de velocidade de face nos filtros planos. A caixa para filtro plano de
+          75 mm tem 300 mm de altura. A caixa para filtro cunha (V-bank) de 292 mm é mais alta, na proporção do filtro, e
+          chega a 4.000 m³/h. Vedação em borracha (75 mm) ou em gel (80 mm). Outras medidas sob encomenda.
         </p>
       </section>
 
