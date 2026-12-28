@@ -63,9 +63,9 @@ export const FAMILIAS_SEO: FamiliaSeo[] = [
   {
     slug: "fan-filter-unit",
     nome: "Fan Filter Unit (FFU)",
-    title: "Fan Filter Unit (FFU) HEPA sob medida — fabricante em SP | HD Industrial",
+    title: "Fan Filter Unit (FFU): ventilador com filtro HEPA | Fabricante HD",
     description:
-      "Fan Filter Unit (FFU) HD: ventilador e filtro HEPA em um só módulo para forro de sala limpa. Vedação em gel ou borracha, pressão diferencial e teste de integridade. Fabricação sob medida em SP.",
+      "Fan Filter Unit (FFU) HD: ventilador com filtro HEPA em um só módulo para o forro da sala limpa. Vedação em gel ou borracha, tomada de pressão e teste de integridade. Sob medida em SP.",
     modelos: [{ slug: "uvf", codigo: "UVF", nome: "UVF — Fan Filter Unit" }],
   },
   {
@@ -119,7 +119,7 @@ export const FAMILIAS_SEO: FamiliaSeo[] = [
     nome: "Cabine de Pintura",
     title: "Cabine de Pintura Industrial com Filtragem | Fabricante HD",
     description:
-      "Cabines de pintura com exaustão e filtragem em múltiplos estágios (overspray e carvão ativado) para indústria metalúrgica e automotiva. Projeto sob medida.",
+      "Cabine de pintura industrial HD: exaustão e filtragem em múltiplos estágios — separação inercial, mantas de retenção de overspray e carvão ativado para VOC. Sob medida, fabricada em SP.",
     modelos: [{ slug: "pem", codigo: "PEM", nome: "Cabine de Pintura PEM" }],
   },
 ];

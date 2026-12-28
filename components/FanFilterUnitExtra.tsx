@@ -21,6 +21,14 @@ const faq = [
     a: "É uma unidade modular que junta ventilador e filtro HEPA em um só equipamento. Instalada no forro da sala limpa, ela insufla ar filtrado direto no ambiente, sem precisar de caixa terminal separada no ponto atendido.",
   },
   {
+    q: "FFU é o mesmo que ventilador com filtro HEPA?",
+    a: "Sim. Fan Filter Unit (FFU) é o nome técnico do ventilador com filtro HEPA montado em um só módulo: o ventilador força o ar pelo filtro e a descarga sai direto no ambiente. Na HD, a FFU é o modelo UVF.",
+  },
+  {
+    q: "Qual a diferença entre FFU e caixa terminal HEPA?",
+    a: "A caixa terminal HEPA recebe o ar já movimentado pela UTA através do duto e só faz a filtragem final. A FFU tem ventilador próprio e insufla o ar pelo filtro HEPA direto no ambiente, com controle da vazão em cada unidade. Ela também pode atuar como caixa terminal de insuflação.",
+  },
+  {
     q: "Onde a FFU é usada?",
     a: "Em salas limpas e áreas classificadas que precisam de insuflação de ar filtrado, tanto em regime de fluxo unidirecional quanto não unidirecional.",
   },
