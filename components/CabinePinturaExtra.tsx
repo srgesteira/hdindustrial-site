@@ -43,7 +43,7 @@ export function CabinePinturaExtra() {
   return (
     <div className="space-y-6">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <section className="space-y-3 rounded-3xl border border-slate-800/80 bg-slate-950/80 p-5 text-[13px] text-slate-200 sm:p-6">
+      <section className="space-y-3 rounded-3xl border border-slate-800/80 bg-slate-950/80 p-5 text-sm text-slate-200 sm:p-6">
         <h2 className="text-sm font-semibold text-slate-50 sm:text-base">Como funciona a filtragem da cabine de pintura industrial</h2>
         <p className="leading-relaxed">
           O ar é dirigido sobre a área de pintura e exaurido através de estágios de filtragem em sequência,
@@ -67,12 +67,12 @@ export function CabinePinturaExtra() {
           .
         </p>
       </section>
-      <section className="space-y-3 rounded-3xl border border-slate-800/80 bg-slate-950/80 p-5 text-[13px] text-slate-200 sm:p-6">
+      <section className="space-y-3 rounded-3xl border border-slate-800/80 bg-slate-950/80 p-5 text-sm text-slate-200 sm:p-6">
         <h2 className="text-sm font-semibold text-slate-50 sm:text-base">Perguntas frequentes sobre cabine de pintura</h2>
         <div className="space-y-3">
           {faq.map((f) => (
             <div key={f.q}>
-              <h3 className="text-[13px] font-semibold text-slate-50 sm:text-sm">{f.q}</h3>
+              <h3 className="text-sm font-semibold text-slate-50 sm:text-sm">{f.q}</h3>
               <p className="leading-relaxed">{f.a}</p>
             </div>
           ))}
