@@ -22,7 +22,7 @@ const fmt = (n: number, d = 0) =>
 
 const inputCls =
   "w-full rounded-lg border border-slate-700/80 bg-slate-950/60 px-3 py-2 text-sm text-slate-100 focus:border-cyan-400 focus:outline-none";
-const labelCls = "text-[12px] font-medium text-slate-300";
+const labelCls = "text-sm font-medium text-slate-300";
 
 export function HepaFilterCalculator() {
   const [largura, setLargura] = useState("610");
@@ -76,7 +76,7 @@ export function HepaFilterCalculator() {
     <div className="space-y-6">
       <div className="grid gap-6 rounded-2xl border border-slate-800/80 bg-slate-900/60 p-5 sm:p-6 lg:grid-cols-2">
         <div className="space-y-4">
-          <p className="text-[12px] text-slate-400">Dados do catálogo do fabricante do filtro:</p>
+          <p className="text-sm text-slate-400">Dados do catálogo do fabricante do filtro:</p>
           <div className="grid grid-cols-2 gap-3">
             <label className="space-y-1">
               <span className={labelCls}>Largura do filtro (mm)</span>
@@ -95,7 +95,7 @@ export function HepaFilterCalculator() {
               <input inputMode="decimal" value={dpNom} onChange={(e) => setDpNom(e.target.value)} className={inputCls} />
             </label>
           </div>
-          <p className="text-[12px] text-slate-400">Dados da sua instalação:</p>
+          <p className="text-sm text-slate-400">Dados da sua instalação:</p>
           <div className="grid grid-cols-2 gap-3">
             <label className="space-y-1">
               <span className={labelCls}>Vazão de operação (m³/h)</span>
@@ -125,7 +125,7 @@ export function HepaFilterCalculator() {
         </div>
 
         <div className="flex flex-col justify-center gap-3 rounded-xl border border-cyan-500/20 bg-slate-950/70 p-5">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-cyan-300/80">Resultado</p>
+          <p className="text-xs font-semibold  text-cyan-300">Resultado</p>
           <p className="text-sm text-slate-400">
             Velocidade de face: <span className="text-xl font-semibold text-slate-50">{fmt(r.vFace, 2)} m/s</span>
           </p>
@@ -148,7 +148,7 @@ export function HepaFilterCalculator() {
           )}
           {diag && <p className={`text-sm ${diag.cls}`}>{diag.txt}</p>}
           {avisoVel && <p className="text-sm text-amber-300">{avisoVel}</p>}
-          <p className="text-[11px] leading-relaxed text-slate-500">
+          <p className="text-xs leading-relaxed text-slate-500">
             Estimativa orientativa: considera perda de carga proporcional à vazão no meio filtrante. Use sempre o valor
             final indicado pelo fabricante do filtro quando houver.
           </p>

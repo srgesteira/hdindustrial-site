@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { LEAD_EMAIL, whatsappLink } from "@/lib/site";
+import { LEAD_EMAIL, LEAD_EMAIL_COPIA, whatsappLink } from "@/lib/site";
 import { trackWhatsappClick } from "@/lib/track";
 
 type LeadFormState = {
@@ -87,6 +87,7 @@ export function LeadCapture({
 
     const payload = {
       _subject: `Novo pedido pelo site${origem ? ` — ${origem}` : ""}`,
+      _cc: LEAD_EMAIL_COPIA,
       _template: "table",
       _captcha: "false",
       Nome: form.nome,
@@ -137,10 +138,10 @@ export function LeadCapture({
   return (
     <section
       id="orcamento"
-      className="mt-10 rounded-2xl border border-slate-800/80 bg-gradient-to-r from-slate-950 via-slate-900 to-slate-950 px-5 py-6 text-slate-100 sm:px-6 sm:py-7 lg:px-8"
+      className="mt-10 rounded-2xl border border-slate-800/80 bg-slate-900 px-5 py-6 text-slate-100 sm:px-6 sm:py-7 lg:px-8"
     >
       <div className="space-y-3 sm:space-y-4">
-        <h2 className="text-lg font-semibold text-slate-50 sm:text-xl">{titulo}</h2>
+        <h2 className="text-2xl font-semibold text-slate-50 sm:text-3xl">{titulo}</h2>
         <p className="text-sm text-slate-300">{subtitulo}</p>
 
         {sent ? (
@@ -156,7 +157,7 @@ export function LeadCapture({
               target="_blank"
               rel="noreferrer"
               onClick={() => trackWhatsappClick(`${origem ?? "Formulário"} (após enviar formulário)`)}
-              className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[#25D366] px-5 py-2.5 text-sm font-semibold text-white hover:brightness-110"
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-[#25D366] px-5 py-2.5 text-sm font-semibold text-white hover:brightness-110"
             >
               {error ? "Enviar pelo WhatsApp" : "Quer resposta mais rápida? Fale no WhatsApp"}
             </a>
@@ -193,13 +194,16 @@ export function LeadCapture({
               >
                 {submitting ? "Enviando..." : botao}
               </button>
-              {error && <p className="text-[12px] text-rose-300">{error}</p>}
+              {error && <p className="text-sm text-rose-300">{error}</p>}
             </div>
           </form>
         )}
 
-        <p className="text-[11px] text-slate-500">
-          Seus dados são usados apenas para contato técnico-comercial da HD Industrial.
+        <p className="text-xs text-slate-500">
+          Seus dados são usados apenas para contato técnico-comercial da HD Industrial.{" "}
+          <a href="/privacidade" className="underline">
+            Privacidade
+          </a>
         </p>
       </div>
     </section>

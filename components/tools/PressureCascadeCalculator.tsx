@@ -80,15 +80,15 @@ export function PressureCascadeCalculator() {
             return (
               <div key={i} className="grid grid-cols-2 gap-2 rounded-xl border border-slate-800 bg-slate-950/50 p-3 sm:grid-cols-[1.6fr_0.7fr_0.8fr_1fr_auto] sm:items-end">
                 <label className="col-span-2 space-y-1 sm:col-span-1">
-                  <span className="text-[11px] text-slate-500">Sala {i + 1}</span>
+                  <span className="text-xs text-slate-500">Sala {i + 1}</span>
                   <input value={r.nome} onChange={(e) => upd(i, { nome: e.target.value })} className={inputCls} />
                 </label>
                 <label className="space-y-1">
-                  <span className="text-[11px] text-slate-500">Degrau (Pa)</span>
+                  <span className="text-xs text-slate-500">Degrau (Pa)</span>
                   <input inputMode="decimal" value={r.dp} onChange={(e) => upd(i, { dp: e.target.value })} className={inputCls} />
                 </label>
                 <label className="space-y-1">
-                  <span className="text-[11px] text-slate-500">Fresta da porta (m²)</span>
+                  <span className="text-xs text-slate-500">Fresta da porta (m²)</span>
                   <input inputMode="decimal" value={r.fresta} onChange={(e) => upd(i, { fresta: e.target.value })} className={inputCls} />
                 </label>
                 <div className="col-span-2 text-sm sm:col-span-1">
@@ -102,12 +102,12 @@ export function PressureCascadeCalculator() {
                 <button
                   type="button"
                   onClick={() => setSalas((prev) => prev.filter((_, j) => j !== i))}
-                  className="col-span-2 rounded-lg px-2 py-1 text-[12px] text-slate-500 hover:bg-slate-800 sm:col-span-1"
+                  className="col-span-2 rounded-lg px-2 py-1 text-sm text-slate-500 hover:bg-slate-800 sm:col-span-1"
                   aria-label={`Remover ${r.nome}`}
                 >
                   Remover
                 </button>
-                {aviso && <p className="col-span-2 text-[12px] text-amber-300 sm:col-span-5">{aviso}</p>}
+                {aviso && <p className="col-span-2 text-sm text-amber-300 sm:col-span-5">{aviso}</p>}
               </div>
             );
           })}
@@ -116,16 +116,16 @@ export function PressureCascadeCalculator() {
           <button
             type="button"
             onClick={() => setSalas((prev) => [...prev, { nome: `Sala ${prev.length + 1}`, dp: "10", fresta: "0,02" }])}
-            className="rounded-full border border-slate-700 px-4 py-2 text-sm text-slate-200 hover:border-cyan-400"
+            className="rounded-xl border border-slate-700 px-4 py-2 text-sm text-slate-200 hover:border-cyan-400"
           >
             + Adicionar sala
           </button>
           <label className="min-w-[220px] flex-1 space-y-1">
-            <span className="text-[11px] text-slate-500">Área de referência (0 Pa)</span>
+            <span className="text-xs text-slate-500">Área de referência (0 Pa)</span>
             <input value={referencia} onChange={(e) => setReferencia(e.target.value)} className={inputCls} />
           </label>
         </div>
-        <div className="space-y-1 text-[11px] leading-relaxed text-slate-500">
+        <div className="space-y-1 text-xs leading-relaxed text-slate-500">
           <p>
             <strong className="text-slate-400">Escape</strong> = ar que sai pelas frestas da porta fechada com aquele
             degrau. É o excedente mínimo de insuflamento sobre o retorno/exaustão que a sala precisa para manter a pressão.

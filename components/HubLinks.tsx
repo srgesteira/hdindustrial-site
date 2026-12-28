@@ -8,10 +8,10 @@ import { FAMILIAS_SEO } from "@/data/equipment-seo";
  * visitante para as páginas que geram pedido.
  */
 export function HubLinks({ titulo = "O que a HD fabrica e para quem" }: { titulo?: string }) {
-  const link = "text-[13px] text-cyan-300 hover:text-cyan-200";
+  const link = "text-sm text-cyan-300 hover:text-cyan-200";
   return (
     <section className="space-y-6 rounded-2xl border border-slate-800/80 bg-slate-950/80 p-4 sm:rounded-3xl sm:p-6 md:p-8">
-      <h2 className="text-lg font-semibold text-slate-50 sm:text-xl">{titulo}</h2>
+      <h2 className="text-2xl font-semibold text-slate-50 sm:text-3xl">{titulo}</h2>
       <div className="grid gap-8 md:grid-cols-3">
         <div className="space-y-2">
           <h3 className="text-sm font-semibold text-slate-100">Equipamentos sob medida</h3>

@@ -54,7 +54,7 @@ export function BiboExtra() {
   return (
     <div className="space-y-6">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <section className="space-y-3 rounded-3xl border border-slate-800/80 bg-slate-950/80 p-5 text-[13px] text-slate-200 sm:p-6">
+      <section className="space-y-3 rounded-3xl border border-slate-800/80 bg-slate-950/80 p-5 text-sm text-slate-200 sm:p-6">
         <h2 className="text-sm font-semibold text-slate-50 sm:text-base">Como funciona a caixa Bag In Bag Out</h2>
         <p className="leading-relaxed">
           Na troca, a bolsa de contenção fica presa ao colar da porta da caixa. O filtro saturado é
@@ -62,7 +62,7 @@ export function BiboExtra() {
           entra pela mesma porta, também protegido por bolsa. Em nenhum momento o operador encosta no
           filtro contaminado ou abre a caixa para o ambiente.
         </p>
-        <h3 className="pt-2 text-[13px] font-semibold text-slate-50 sm:text-sm">O que a caixa BIBO HD tem</h3>
+        <h3 className="pt-2 text-sm font-semibold text-slate-50 sm:text-sm">O que a caixa BIBO HD tem</h3>
         <ul className="list-disc space-y-1 pl-5 leading-relaxed">
           {itens.map((i) => (
             <li key={i}>{i}</li>
@@ -88,12 +88,12 @@ export function BiboExtra() {
           .
         </p>
       </section>
-      <section className="space-y-3 rounded-3xl border border-slate-800/80 bg-slate-950/80 p-5 text-[13px] text-slate-200 sm:p-6">
+      <section className="space-y-3 rounded-3xl border border-slate-800/80 bg-slate-950/80 p-5 text-sm text-slate-200 sm:p-6">
         <h2 className="text-sm font-semibold text-slate-50 sm:text-base">Perguntas frequentes sobre BIBO</h2>
         <div className="space-y-3">
           {faq.map((f) => (
             <div key={f.q}>
-              <h3 className="text-[13px] font-semibold text-slate-50 sm:text-sm">{f.q}</h3>
+              <h3 className="text-sm font-semibold text-slate-50 sm:text-sm">{f.q}</h3>
               <p className="leading-relaxed">{f.a}</p>
             </div>
           ))}

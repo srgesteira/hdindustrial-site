@@ -4,12 +4,12 @@
  */
 
 const medidas = [
-  { filtro: "305 x 305", espessura: "75 (80 gel)", vazao: "150", colarinho: "Ø150" },
-  { filtro: "457 x 457", espessura: "75 (80 gel)", vazao: "340", colarinho: "Ø200" },
-  { filtro: "535 x 535", espessura: "75 (80 gel)", vazao: "460", colarinho: "Ø250" },
-  { filtro: "575 x 575", espessura: "75 (80 gel)", vazao: "540", colarinho: "Ø250" },
-  { filtro: "610 x 610", espessura: "75 (80 gel)", vazao: "600", colarinho: "Ø250" },
-  { filtro: "610 x 1220", espessura: "75 (80 gel)", vazao: "1.200", colarinho: "Ø300 ou 2x Ø250" },
+  { filtro: "305 x 305", espessura: "75 (80 gel)", vazao: "270", colarinho: "Ø150" },
+  { filtro: "457 x 457", espessura: "75 (80 gel)", vazao: "600", colarinho: "Ø200" },
+  { filtro: "535 x 535", espessura: "75 (80 gel)", vazao: "820", colarinho: "Ø250" },
+  { filtro: "575 x 575", espessura: "75 (80 gel)", vazao: "950", colarinho: "Ø250" },
+  { filtro: "610 x 610", espessura: "75 (80 gel)", vazao: "1.070", colarinho: "Ø250" },
+  { filtro: "610 x 1220", espessura: "75 (80 gel)", vazao: "2.140", colarinho: "Ø350" },
   { filtro: "610 x 610 (cunha)", espessura: "292", vazao: "até 4.000", colarinho: "conforme projeto" },
 ];
 
@@ -36,7 +36,7 @@ const faq = [
   },
   {
     q: "E para vazões maiores?",
-    a: "Para até 4.000 m³/h por caixa usamos o filtro cunha (V-bank) 610 x 610 x 292 mm. Acima disso, ou para tetos inteiros, a solução é combinar caixas ou usar FFU.",
+    a: "Fabricamos a caixa para filtro cunha (V-bank) 610 x 610 x 292 mm, que chega a 4.000 m³/h. Ela tem cerca de 520 mm de altura, contra 300 mm da caixa padrão, então confira o espaço no entreforro. Acima disso, ou para tetos inteiros, a solução é combinar caixas ou usar FFU.",
   },
 ];
 
@@ -53,14 +53,14 @@ export function CaixasTerminaisExtra() {
   return (
     <div className="space-y-6">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <section className="space-y-3 rounded-3xl border border-slate-800/80 bg-slate-950/80 p-5 text-[13px] text-slate-200 sm:p-6">
+      <section className="space-y-3 rounded-3xl border border-slate-800/80 bg-slate-950/80 p-5 text-sm text-slate-200 sm:p-6">
         <h2 className="text-sm font-semibold text-slate-50 sm:text-base">
           Medidas padrão de caixa terminal HEPA
         </h2>
         <div className="overflow-x-auto">
-          <table className="w-full min-w-[520px] border-collapse text-left text-[13px]">
+          <table className="w-full border-collapse text-left text-[13px] leading-snug sm:text-sm">
             <thead>
-              <tr className="border-b border-slate-700 text-[11px] uppercase tracking-[0.12em] text-slate-400">
+              <tr className="border-b border-slate-700 text-xs  text-slate-400">
                 <th className="py-2 pr-3 font-semibold">Filtro H14 (mm)</th>
                 <th className="py-2 pr-3 font-semibold">Espessura (mm)</th>
                 <th className="py-2 pr-3 font-semibold">Vazão (m³/h)</th>
@@ -79,14 +79,14 @@ export function CaixasTerminaisExtra() {
             </tbody>
           </table>
         </div>
-        <p className="text-[12px] text-slate-400">
-          Vazão de referência para velocidade de face de 0,45 m/s nos filtros planos; filtro cunha
-          (V-bank) de 292 mm para até 4.000 m³/h. Filtros de 75 mm com vedação em borracha ou 80 mm
-          com vedação em gel. Outras medidas sob encomenda.
+        <p className="text-sm text-slate-400">
+          Vazão de referência a 0,8 m/s de velocidade de face nos filtros planos. A caixa para filtro plano de
+          75 mm tem 300 mm de altura. A caixa para filtro cunha (V-bank) de 292 mm tem cerca de 520 mm de altura e
+          chega a 4.000 m³/h. Vedação em borracha (75 mm) ou em gel (80 mm). Outras medidas sob encomenda.
         </p>
       </section>
 
-      <section className="space-y-4 rounded-3xl border border-slate-800/80 bg-slate-950/80 p-5 text-[13px] text-slate-200 sm:p-6">
+      <section className="space-y-4 rounded-3xl border border-slate-800/80 bg-slate-950/80 p-5 text-sm text-slate-200 sm:p-6">
         <h2 className="text-sm font-semibold text-slate-50 sm:text-base">Perguntas frequentes sobre caixa terminal</h2>
         {faq.map((f) => (
           <div key={f.q} className="space-y-1">

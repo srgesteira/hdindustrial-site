@@ -1,3 +1,4 @@
+import { AmpliarImagem } from "@/components/AmpliarImagem";
 /**
  * Família "Caixa Gaveta porta-filtro — CFG" (página fixa, server component).
  * Fica em /equipamentos/caixa-gaveta (a pasta fixa tem prioridade sobre [familia]).
@@ -5,11 +6,12 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { LeadCapture } from "@/components/LeadCapture";
 import { SITE_URL, absoluteUrl, whatsappLink } from "@/lib/site";
 
 const URL_PATH = "/equipamentos/caixa-gaveta";
-const IMG = "/equipamentos/caixa-gaveta/cfg-circular.webp";
-const IMG2 = "/equipamentos/caixa-gaveta/cfg-retangular.webp";
+const IMG = "/equipamentos/caixa-gaveta/cfg-hd-aberta.webp";
+const IMG2 = "/equipamentos/caixa-gaveta/cfg-hd-montada.webp";
 
 const TITLE = "Caixa Gaveta porta-filtro CFG para duto | Fabricante HD";
 const DESCRIPTION =
@@ -114,7 +116,7 @@ export default function CaixaGavetaPage() {
     },
   ];
 
-  const card = "space-y-3 rounded-3xl border border-slate-800/80 bg-slate-950/80 p-5 text-[13px] text-slate-200 sm:p-6";
+  const card = "space-y-3 rounded-3xl border border-slate-800/80 bg-slate-950/80 p-5 text-sm text-slate-200 sm:p-6";
   const bullet = (i: string) => (
     <li key={i} className="flex gap-2">
       <span className="mt-[6px] h-1.5 w-1.5 shrink-0 rounded-full bg-cyan-300" />
@@ -124,13 +126,12 @@ export default function CaixaGavetaPage() {
 
   return (
     <div
-      className="fixed inset-0 overflow-x-hidden overflow-y-auto overscroll-contain px-4 sm:px-8 lg:px-20 xl:px-32"
-      style={{ WebkitOverflowScrolling: "touch", touchAction: "pan-y" }}
+      className="min-h-screen"
     >
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <div className="mx-auto flex max-w-6xl flex-col gap-6 py-6 pt-20 sm:gap-8 sm:py-10 sm:pt-24">
+      <div className="mx-auto flex max-w-6xl flex-col gap-6 py-6 pt-24 sm:gap-8 sm:py-10 sm:pt-28">
         <header className="space-y-3 sm:space-y-4">
-          <nav className="inline-flex flex-wrap items-center gap-1 rounded-full border border-slate-700/70 bg-slate-900/80 px-3 py-1.5 text-[11px] font-medium uppercase tracking-[0.16em] text-slate-300 sm:px-4 sm:tracking-[0.22em]">
+          <nav className="inline-flex flex-wrap items-center gap-1 rounded-xl border border-slate-700/70 bg-slate-900/80 px-3 py-1.5 text-xs font-medium  text-slate-300 sm:px-4">
             <Link href="/" className="hover:text-cyan-200">Home</Link>
             <span>/</span>
             <Link href="/equipamentos" className="hover:text-cyan-200">Equipamentos</Link>
@@ -138,10 +139,10 @@ export default function CaixaGavetaPage() {
             <span className="text-cyan-300">Caixa Gaveta CFG</span>
           </nav>
           <div className="space-y-2">
-            <h1 className="text-[1.15rem] font-semibold leading-tight tracking-tight text-slate-50 sm:text-xl md:text-2xl lg:text-[1.9rem]">
+            <h1 className="text-[2rem] font-semibold leading-tight tracking-tight text-slate-50 sm:text-4xl">
               Caixa Gaveta porta-filtro CFG — filtragem no duto com troca pela lateral
             </h1>
-            <p className="max-w-3xl text-xs leading-relaxed text-slate-300 sm:text-[13px] md:text-sm">
+            <p className="max-w-3xl text-xs leading-relaxed text-slate-300 sm:text-sm md:text-sm">
               Para filtros G4, M5 ou HEPA H14, em dutos circulares ou retangulares. Fabricada sob medida
               em aço galvanizado, galvanizado pintado ou inox.
             </p>
@@ -151,17 +152,19 @@ export default function CaixaGavetaPage() {
         <section className="overflow-hidden rounded-2xl border border-slate-800/80 bg-slate-950/80 sm:rounded-3xl">
           <div className="flex flex-col gap-4 p-3 sm:flex-row sm:items-start sm:gap-6 sm:p-6">
             <div className="flex w-full flex-col gap-3 sm:w-1/2">
-              <div className="relative aspect-square w-full overflow-hidden rounded-xl bg-slate-100 sm:rounded-2xl">
+              <div className="relative aspect-[5/4] w-full overflow-hidden rounded-xl bg-slate-100 sm:rounded-2xl">
                 <Image src={IMG} alt="Caixa gaveta CFG com colarinho circular e dois filtros" fill priority sizes="(max-width: 768px) 100vw, 50vw" className="object-contain" />
+                <AmpliarImagem src={IMG} alt="Caixa gaveta CFG aberta, com os dois filtros" />
               </div>
-              <div className="relative aspect-square w-1/3 overflow-hidden rounded-xl bg-slate-100 ring-1 ring-slate-700/70">
-                <Image src={IMG2} alt="Caixa gaveta CFG com colarinho retangular" fill sizes="200px" className="object-contain" />
+              <div className="relative aspect-[5/4] w-full overflow-hidden rounded-xl bg-slate-100 ring-1 ring-slate-700/70">
+                <Image src={IMG2} alt="Caixa gaveta CFG fechada" fill sizes="(max-width: 768px) 100vw, 50vw" className="object-cover" />
+                <AmpliarImagem src={IMG2} alt="Caixa gaveta CFG fechada" />
               </div>
             </div>
 
             <div className="flex-1 space-y-4">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-cyan-300/80">Modelo CFG</p>
-              <div className="space-y-3 text-[13px] leading-relaxed text-slate-200 sm:text-sm">
+              <p className="text-xs font-semibold  text-cyan-300">Modelo CFG</p>
+              <div className="space-y-3 text-sm leading-relaxed text-slate-200 sm:text-sm">
                 <p>
                   A Caixa Gaveta CFG instala um ou dois estágios de filtragem no meio da rede de dutos. O
                   filtro corre em guias e sai pela lateral, como uma gaveta: para trocar, basta abrir a
@@ -175,11 +178,11 @@ export default function CaixaGavetaPage() {
                 </p>
               </div>
 
-              <div className="grid grid-cols-2 gap-2 text-[11px] text-slate-200 sm:grid-cols-3">
+              <div className="grid grid-cols-2 gap-2 text-xs text-slate-200 sm:grid-cols-3">
                 {destaques.map((d) => (
                   <div key={d.label} className="rounded-xl border border-slate-700/80 bg-slate-900/80 px-2.5 py-1.5 sm:rounded-2xl sm:px-3 sm:py-2">
-                    <p className="text-[9px] font-semibold uppercase tracking-[0.15em] text-slate-400 sm:text-[10px]">{d.label}</p>
-                    <p className="mt-0.5 text-[11px] font-medium text-slate-50 sm:mt-1 sm:text-[12px]">{d.value}</p>
+                    <p className="text-xs font-semibold  text-slate-400 sm:text-xs">{d.label}</p>
+                    <p className="mt-0.5 text-xs font-medium text-slate-50 sm:mt-1 sm:text-sm">{d.value}</p>
                   </div>
                 ))}
               </div>
@@ -188,11 +191,11 @@ export default function CaixaGavetaPage() {
                 <a href={wa} target="_blank" rel="noopener noreferrer" className="btn-primary inline-flex min-h-[44px] items-center px-6 py-2.5 text-sm">
                   Pedir orçamento no WhatsApp
                 </a>
-                <Link href="/contato" className="inline-flex min-h-[44px] items-center rounded-full border border-slate-700/80 bg-slate-900/70 px-5 py-2 text-[13px] font-semibold text-slate-100 transition hover:border-cyan-400/70 hover:text-cyan-200">
+                <Link href="#orcamento" className="inline-flex min-h-[44px] items-center rounded-xl border border-slate-700/80 bg-slate-900/70 px-5 py-2 text-sm font-semibold text-slate-100 transition hover:border-cyan-400/70 hover:text-cyan-200">
                   Formulário de contato
                 </Link>
               </div>
-              <p className="text-[12px] text-slate-400">Preço sob consulta — depende da medida, do filtro e da quantidade.</p>
+              <p className="text-sm text-slate-400">Preço sob consulta — depende da medida, do filtro e da quantidade.</p>
             </div>
           </div>
         </section>
@@ -201,12 +204,12 @@ export default function CaixaGavetaPage() {
           <h2 className="text-sm font-semibold text-slate-50 sm:text-base">Linha padrão de colarinhos</h2>
           <div className="flex flex-wrap gap-2">
             {["Ø100", "Ø125", "Ø150", "Ø200", "Ø250", "Ø315", "Ø355", "Ø400"].map((d) => (
-              <span key={d} className="rounded-full border border-slate-700/80 bg-slate-900/80 px-3 py-1 text-[12px] font-semibold text-slate-100">
+              <span key={d} className="rounded-xl border border-slate-700/80 bg-slate-900/80 px-3 py-1 text-sm font-semibold text-slate-100">
                 {d} mm
               </span>
             ))}
           </div>
-          <p className="text-[12px] text-slate-400">
+          <p className="text-sm text-slate-400">
             Diâmetros padrão do mercado de dutos circulares. Colarinho retangular e qualquer outra medida sob encomenda.
           </p>
         </section>
@@ -227,9 +230,9 @@ export default function CaixaGavetaPage() {
         <section className="grid gap-4 md:grid-cols-2">
           {versoes.map((v) => (
             <div key={v.titulo} className="space-y-2 rounded-3xl border border-cyan-500/30 bg-slate-950/80 p-5 sm:p-6">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-cyan-300/80">Versão</p>
+              <p className="text-xs font-semibold  text-cyan-300">Versão</p>
               <h2 className="text-sm font-semibold text-slate-50 sm:text-base">{v.titulo}</h2>
-              <p className="text-[13px] leading-relaxed text-slate-300 sm:text-sm">{v.texto}</p>
+              <p className="text-sm leading-relaxed text-slate-300 sm:text-sm">{v.texto}</p>
             </div>
           ))}
         </section>
@@ -262,7 +265,7 @@ export default function CaixaGavetaPage() {
           </p>
         </section>
 
-        <section className="space-y-4 rounded-3xl border border-slate-800/80 bg-slate-950/80 p-5 text-[13px] text-slate-200 sm:p-6">
+        <section className="space-y-4 rounded-3xl border border-slate-800/80 bg-slate-950/80 p-5 text-sm text-slate-200 sm:p-6">
           <h2 className="text-sm font-semibold text-slate-50 sm:text-base">Perguntas frequentes</h2>
           {faq.map((f) => (
             <div key={f.q} className="space-y-1">
@@ -276,10 +279,11 @@ export default function CaixaGavetaPage() {
           <p className="max-w-xl text-sm font-medium text-slate-100">
             Mande o diâmetro ou a medida do duto, o filtro e a quantidade — respondemos com preço e prazo.
           </p>
-          <a href={wa} target="_blank" rel="noopener noreferrer" className="btn-primary px-6 py-2.5 text-[12px]">
+          <a href={wa} target="_blank" rel="noopener noreferrer" className="btn-primary px-6 py-2.5 text-sm">
             Orçamento da CFG
           </a>
         </section>
+        <LeadCapture origem="Equipamento: Caixa gaveta CFG" titulo="Peça seu orçamento" subtitulo="Informe a medida e a quantidade. A engenharia responde em até 1 dia útil." botao="Enviar pedido" />
       </div>
     </div>
   );

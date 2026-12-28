@@ -48,8 +48,8 @@ export function GatedChecklist() {
         <h2 className="text-lg font-semibold text-slate-50">{CHECKLIST_TITULO}</h2>
         {CHECKLIST.map((s) => (
           <section key={s.titulo} className="space-y-2">
-            <h3 className="text-sm font-semibold uppercase tracking-wide text-slate-100">{s.titulo}</h3>
-            {s.nota && <p className="text-[13px] italic text-slate-400">{s.nota}</p>}
+            <h3 className="text-sm font-semibold tracking-wide text-slate-100">{s.titulo}</h3>
+            {s.nota && <p className="text-sm italic text-slate-400">{s.nota}</p>}
             <ul className="space-y-1.5 text-sm leading-relaxed text-slate-300">
               {s.itens.map((i) => (
                 <li key={i} className="flex gap-2.5">
@@ -60,7 +60,7 @@ export function GatedChecklist() {
             </ul>
           </section>
         ))}
-        <p className="print-only hidden text-[11px]">HD Industrial — www.hdindustrial.ind.br — (11) 98879-5861</p>
+        <p className="print-only hidden text-xs">HD Industrial — www.hdindustrial.ind.br — (11) 98879-5861</p>
       </article>
     </div>
   );

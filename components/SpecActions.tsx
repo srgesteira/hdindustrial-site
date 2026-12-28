@@ -43,7 +43,7 @@ export function SpecActions({ texto, arquivo, rotuloCopiar = "Copiar texto da es
   }
 
   const btn =
-    "inline-flex min-h-[44px] items-center rounded-full border border-slate-700 px-5 py-2 text-sm font-semibold text-slate-100 transition hover:border-cyan-400";
+    "inline-flex min-h-[44px] items-center rounded-xl border border-slate-700 px-5 py-2 text-sm font-semibold text-slate-100 transition hover:border-cyan-400";
 
   return (
     <div className="no-print flex flex-wrap gap-3">

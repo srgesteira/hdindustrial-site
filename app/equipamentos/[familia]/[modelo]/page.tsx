@@ -1,8 +1,14 @@
 "use client";
 
+import { preencheMoldura } from "@/lib/imagem-real";
 import { useMemo } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { GIROS_PRONTOS } from "@/lib/giros";
+import { AmpliarImagem } from "@/components/AmpliarImagem";
+import { Giro360 } from "@/components/Giro360";
+import { whatsappLink } from "@/lib/site";
+import { LeadCapture } from "@/components/LeadCapture";
 import { useParams, useRouter } from "next/navigation";
 import { CaixasTerminaisExtra } from "@/components/CaixasTerminaisExtra";
 
@@ -34,7 +40,7 @@ const familias: Familia[] = [
         codigo: "UTA-AG",
         slug: "agua-gelada",
         nome: "UTA Água Gelada",
-        imagem: "/equipamentos/uta/uta-ag-1.webp",
+        imagem: "/equipamentos/uta/uta-hd-real.webp",
         descricao:
           "Condicionamento por serpentina de água gelada, integrada à central de água gelada do sistema, com ventilação eletrônica e configuração sob medida.",
         caracteristicas: [
@@ -49,7 +55,7 @@ const familias: Familia[] = [
         codigo: "UTA-DX",
         slug: "expansao-direta",
         nome: "UTA Expansão Direta",
-        imagem: "/equipamentos/uta/uta-dx-1.webp",
+        imagem: "/equipamentos/uta/uta-hd-real.webp",
         descricao:
           "Condicionamento por expansão direta de fluido refrigerante, compatível com o sistema de climatização previsto, com ventilação eletrônica e configuração sob medida.",
         caracteristicas: [
@@ -128,7 +134,7 @@ const familias: Familia[] = [
         codigo: "UFL",
         slug: "ufl",
         nome: "UFL · Fluxo Laminar Unidirecional",
-        imagem: "/equipamentos/fluxo%20laminar/fluxo%20laminar.jpeg",
+        imagem: "/equipamentos/fluxo-laminar/ufl-hd-montado.webp",
         descricao:
           "Fluxo laminar vertical contínuo com insuflação de ar filtrado (HEPA/ULPA) para proteção do processo, do operador e do produto.",
         caracteristicas: [
@@ -162,6 +168,7 @@ const familias: Familia[] = [
     modelos: [
       {
         codigo: "CTSC",
+        imagem: "/equipamentos/caixas-terminais/ctsc-hd-montada.webp",
         nome: "Caixa Terminal Entrada Superior Circular",
         descricao: "Entrada superior para conexão com dutos circulares.",
         caracteristicas: [
@@ -180,6 +187,7 @@ const familias: Familia[] = [
       },
       {
         codigo: "CTLR",
+        imagem: "/equipamentos/caixas-terminais/ctlr-hd-montada.webp",
         nome: "Caixa Terminal Entrada Lateral Retangular",
         descricao: "Entrada lateral com conexão para dutos retangulares.",
         caracteristicas: [
@@ -195,6 +203,7 @@ const familias: Familia[] = [
       },
       {
         codigo: "CTLC",
+        imagem: "/equipamentos/caixas-terminais/ctlc-hd-montada.webp",
         nome: "Caixa Terminal Entrada Lateral Circular",
         descricao: "Entrada lateral para conexão com dutos circulares.",
         caracteristicas: [
@@ -221,6 +230,7 @@ const familias: Familia[] = [
     modelos: [
       {
         codigo: "UVF",
+        imagem: "/equipamentos/fan-filter-unit/ffu-hd-montado.webp",
         nome: "Unidade de Ventilação Filtrante",
         descricao:
           "Fan Filter Unit compacta, para montagem em forros modulares ou estruturas metálicas.",
@@ -247,7 +257,7 @@ const familias: Familia[] = [
         codigo: "CFD",
         slug: "cfd",
         nome: "CFD · Caixa de Filtragem para Duto",
-        imagem: "/equipamentos/caixas-filtragem/cf1-2e-1.webp",
+        imagem: "/equipamentos/caixas-filtragem/entre-dutos-hd-montada.webp",
         descricao:
           "Unidade de filtragem instalada em linhas de dutos para aplicação de estágios intermediários de filtragem em sistemas HVAC.",
         caracteristicas: [],
@@ -258,7 +268,7 @@ const familias: Familia[] = [
         codigo: "CFV",
         slug: "cfv",
         nome: "CFV · Caixa de Filtragem Vertical",
-        imagem: "/equipamentos/caixas-filtragem/cf2-2e-1.webp",
+        imagem: "/equipamentos/caixas-filtragem/cfv-hd-montada-2.webp",
         descricao:
           "Unidade de filtragem com acesso vertical projetada para facilitar manutenção e substituição de filtros.",
         caracteristicas: [],
@@ -275,6 +285,7 @@ const familias: Familia[] = [
     modelos: [
       {
         codigo: "CFVE",
+        imagem: "/equipamentos/ventilacao-exaustao/cfve-hd-montada-2.webp",
         nome: "Caixa de Filtragem com Ventilador (CFVE)",
         descricao:
           "Conjunto integrado de caixa de filtragem com ventilador para sistemas compactos.",
@@ -302,7 +313,7 @@ const familias: Familia[] = [
       {
         codigo: "CVE1E",
         slug: "cve1e",
-        imagem: "/equipamentos/ventilacao-exaustao-compacta/cve1e-1.webp",
+        imagem: "/equipamentos/ventilacao-exaustao-compacta/cve1e-hd-montada.webp",
         nome: "CVE1E · Caixa de Ventilação e Filtragem",
         descricao:
           "Caixa de ventilação e filtragem compacta para renovação de ar, disponível em diferentes vazões e customizável conforme o projeto.",
@@ -326,7 +337,7 @@ const familias: Familia[] = [
         codigo: "BIBO-C",
         slug: "bibo-c",
         nome: "BIBO-C · Bag In Bag Out – Caixa de Filtragem",
-        imagem: "/equipamentos/bibo/bibo-c-1.webp",
+        imagem: "/equipamentos/bibo/bibo-c-hd-montado.webp",
         descricao:
           "Sistema de filtragem com troca segura de filtros contaminados através de bolsas seladas.",
         caracteristicas: [],
@@ -337,7 +348,7 @@ const familias: Familia[] = [
         codigo: "BIBO-V",
         slug: "bibo-v",
         nome: "BIBO-V · Bag In Bag Out – Caixa de Ventilação e Filtragem",
-        imagem: "/equipamentos/bibo/bibo-v-1.webp",
+        imagem: "/equipamentos/bibo/bibo-v-hd-montado.webp",
         descricao:
           "Equipamento integrado com ventilação, filtragem e troca segura de filtros contaminados para ambientes críticos.",
         caracteristicas: [],
@@ -354,6 +365,7 @@ const familias: Familia[] = [
     modelos: [
       {
         codigo: "PEM",
+        imagem: "/equipamentos/cabine-pintura/pem-hd-montada.webp",
         nome: "Cabine de Pintura PEM",
         descricao:
           "Estrutura modular para pintura com controle de fluxo, exaustão e filtragem.",
@@ -1013,30 +1025,45 @@ export default function EquipamentoModeloPage() {
     modelo.imagem ??
     `/equipamentos/${familia.slug}/${modelo.codigo.toLowerCase()}-1.webp`;
 
-  // Imagens adicionais (somente para caixas terminais, onde já existem múltiplas fotos)
+  // Imagens adicionais por modelo (equipamento aberto)
   let extraImages: string[] = [];
   if (familia.slug === "caixas-terminais") {
-    extraImages = Array.from({ length: 5 }, (_, i) => {
-      const index = i + 2;
-      return `/equipamentos/${familia.slug}/${modelo.codigo.toLowerCase()}-${index}.webp`;
-    });
+    if (modelo.codigo === "CTSC") {
+      extraImages = ["/equipamentos/caixas-terminais/ctsc-hd-aberta.webp"];
+    } else if (modelo.codigo === "CTLR") {
+      extraImages = ["/equipamentos/caixas-terminais/ctlr-hd-aberta.webp"];
+    } else {
+      extraImages = ["/equipamentos/caixas-terminais/ctlc-hd-aberta.webp"];
+    }
+  }
+  if (familia.slug === "caixas-filtragem" && modelo.codigo === "CFD") {
+    extraImages = ["/equipamentos/caixas-filtragem/entre-dutos-hd-aberta.webp"];
+  }
+  if (familia.slug === "fan-filter-unit") {
+    extraImages = ["/equipamentos/fan-filter-unit/ffu-hd-aberto.webp"];
   }
   if (familia.slug === "bibo") {
     if (modelo.codigo === "BIBO-C") {
-      extraImages = [
-        "/equipamentos/bibo/bibo-c-2.webp",
-        "/equipamentos/bibo/bibo-c-3.webp",
-      ];
+      extraImages = ["/equipamentos/bibo/bibo-c-hd-aberto.webp"];
     } else if (modelo.codigo === "BIBO-V") {
-      extraImages = ["/equipamentos/bibo/bibo-v-2.webp"];
+      extraImages = ["/equipamentos/bibo/bibo-v-hd-aberto.webp"];
     }
   }
   if (familia.slug === "ventilacao-exaustao-compacta" && modelo.codigo === "CVE1E") {
-    extraImages = ["/equipamentos/ventilacao-exaustao-compacta/cve1e-2.webp"];
+    extraImages = ["/equipamentos/ventilacao-exaustao-compacta/cve1e-hd-aberta-2.webp"];
   }
-  if (familia.slug === "cabine-pintura" && modelo.codigo === "PEM") {
-    extraImages = ["/equipamentos/cabine-pintura/pem-2.webp"];
+  if (familia.slug === "ventilacao-exaustao") {
+    extraImages = ["/equipamentos/ventilacao-exaustao/cfve-hd-aberta-2.webp"];
   }
+  if (familia.slug === "caixas-filtragem" && modelo.codigo === "CFV") {
+    extraImages = ["/equipamentos/caixas-filtragem/cfv-hd-aberta-2.webp"];
+  }
+
+  // Modelos com volta completa em 360°
+  const pastaGiro = ({ "BIBO-C": "bibo", CTSC: "ctsc", UVF: "ffu", CVE1E: "cve1e" } as Record<string, string>)[modelo.codigo];
+  const giro = GIROS_PRONTOS.includes(pastaGiro) ? pastaGiro : undefined;
+
+  const galeriaGrande = ["ventilacao-exaustao-compacta", "fan-filter-unit", "caixas-terminais", "caixas-filtragem"].includes(familia.slug);
 
   const conteudoModelo =
     familia.slug === "caixas-terminais"
@@ -1074,11 +1101,11 @@ export default function EquipamentoModeloPage() {
                     : undefined;
 
   return (
-    <div className="h-screen overflow-y-auto">
-      <div className="mx-auto flex max-w-6xl flex-col gap-6 py-6 pt-20 sm:gap-8 sm:py-10 sm:pt-24">
+    <div className="min-h-screen">
+      <div className="mx-auto flex max-w-6xl flex-col gap-6 py-6 pt-24 sm:gap-8 sm:py-10 sm:pt-28">
         {/* Breadcrumb premium */}
         <header className="space-y-3 sm:space-y-4">
-          <nav className="inline-flex flex-wrap items-center gap-1 rounded-full border border-slate-700/70 bg-slate-900/80 px-3 py-1.5 text-[11px] font-medium uppercase tracking-[0.16em] text-slate-300 shadow-[0_10px_35px_rgba(15,23,42,0.9)] sm:px-4 sm:py-1.5 sm:text-[11px] sm:tracking-[0.22em]">
+          <nav className="inline-flex flex-wrap items-center gap-1 rounded-xl border border-slate-700/70 bg-slate-900/80 px-3 py-1.5 text-xs font-medium  text-slate-300 sm:px-4 sm:py-1.5 sm:text-xs">
             <Link href="/" className="hover:text-cyan-200">
               Home
             </Link>
@@ -1099,12 +1126,12 @@ export default function EquipamentoModeloPage() {
 
           {/* Cabeçalho técnico do produto */}
           <div className="space-y-2">
-            <h1 className="text-[1.15rem] font-semibold leading-tight tracking-tight text-slate-50 sm:text-xl md:text-2xl lg:text-[1.9rem]">
+            <h1 className="text-[2rem] font-semibold leading-tight tracking-tight text-slate-50 sm:text-4xl">
               {conteudoModelo
                 ? conteudoModelo.titulo
                 : `${modelo.codigo} · ${modelo.nome}`}
             </h1>
-            <p className="max-w-3xl text-xs leading-relaxed text-slate-300 sm:text-[13px] md:text-sm">
+            <p className="max-w-3xl text-xs leading-relaxed text-slate-300 sm:text-sm md:text-sm">
               {conteudoModelo ? conteudoModelo.subtitulo : familia.descricao}
             </p>
           </div>
@@ -1115,41 +1142,51 @@ export default function EquipamentoModeloPage() {
           <div className="flex flex-col gap-3 p-3 sm:flex-row sm:items-start sm:gap-6 sm:p-6">
             {/* Coluna esquerda: imagem + mini-galeria */}
             <div className="flex flex-1 flex-col gap-3">
-              <div className="relative flex min-h-[160px] max-h-[240px] items-center justify-center overflow-hidden rounded-xl bg-slate-900 sm:max-h-[300px] sm:rounded-2xl md:max-h-[340px]">
+              {!giro && (
+              <div
+                className={`relative flex items-center justify-center overflow-hidden rounded-xl bg-slate-900 sm:rounded-2xl ${
+                  preencheMoldura(mainImg)
+                    ? "aspect-[5/4] w-full"
+                    : "min-h-[160px] max-h-[240px] sm:max-h-[300px] md:max-h-[340px]"
+                }`}
+              >
                 <Image
                   src={mainImg}
                   alt={modelo.nome}
                   fill
                   sizes="(max-width: 768px) 100vw, 50vw"
                   loading="lazy"
-                  className="object-contain"
+                  className={preencheMoldura(mainImg) ? "object-cover" : "object-contain"}
                 />
+                <AmpliarImagem src={mainImg} alt={modelo.nome} />
               </div>
-              {familia.slug !== "fan-filter-unit" &&
-                familia.slug !== "caixas-filtragem" &&
-                familia.slug !== "bibo" &&
-                extraImages.length > 0 && (
+              )}
+              {giro && (
+                <Giro360 pasta={giro} alt={modelo.nome} className="aspect-square w-full overflow-hidden rounded-xl bg-estudio" />
+              )}
+              {extraImages.length > 0 && (
                 <div className="flex gap-2">
                   {extraImages.map((src) => (
                     <div
                       key={src}
                       className={`relative flex flex-1 items-center justify-center overflow-hidden rounded-xl bg-slate-900/80 ring-1 ring-slate-700/70 ${
-                        familia.slug === "ventilacao-exaustao-compacta" ? "h-44 sm:h-56" : "h-16"
+                        preencheMoldura(src) ? "aspect-[5/4]" : galeriaGrande ? "h-44 sm:h-56" : "h-16"
                       }`}
                     >
                       <Image
                         src={src}
                         alt={modelo.nome}
                         fill
-                        sizes={familia.slug === "ventilacao-exaustao-compacta" ? "(max-width: 768px) 100vw, 50vw" : "80px"}
+                        sizes="(max-width: 768px) 100vw, 50vw"
                         loading="lazy"
-                        className={familia.slug === "ventilacao-exaustao-compacta" ? "object-contain p-2" : "object-cover"}
+                        className={galeriaGrande && !preencheMoldura(src) ? "object-contain p-2" : "object-cover"}
                         onError={(e) => {
                           e.currentTarget.parentElement?.parentElement?.classList.add(
                             "hidden",
                           );
                         }}
                       />
+                      <AmpliarImagem src={src} alt={modelo.nome} />
                     </div>
                   ))}
                 </div>
@@ -1158,40 +1195,48 @@ export default function EquipamentoModeloPage() {
 
             {/* Coluna direita: texto resumido + highlights */}
             <div className="flex-1 space-y-4">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-cyan-300/80">
+              <p className="text-xs font-semibold  text-cyan-300">
                 Modelo {modelo.codigo}
               </p>
 
               {conteudoModelo ? (
-                <div className="space-y-3 text-[13px] leading-relaxed text-slate-200 sm:text-sm">
+                <div className="space-y-3 text-sm leading-relaxed text-slate-200 sm:text-sm">
                   {conteudoModelo.resumo.map((paragrafo) => (
                     <p key={paragrafo}>{paragrafo}</p>
                   ))}
                 </div>
               ) : (
-                <div className="space-y-3 text-[13px] leading-relaxed text-slate-200 sm:text-sm">
+                <div className="space-y-3 text-sm leading-relaxed text-slate-200 sm:text-sm">
                   <p>{modelo.descricao}</p>
                   <p className="text-slate-300">{familia.descricao}</p>
                 </div>
               )}
 
               {conteudoModelo && (
-                <div className="mt-2 grid grid-cols-2 gap-2 text-[11px] text-slate-200 sm:grid-cols-3">
+                <div className="mt-2 grid grid-cols-2 gap-2 text-xs text-slate-200 sm:grid-cols-3">
                   {conteudoModelo.highlights.map((item) => (
                     <div
                       key={item.label}
                       className="rounded-xl border border-slate-700/80 bg-slate-900/80 px-2.5 py-1.5 sm:rounded-2xl sm:px-3 sm:py-2"
                     >
-                      <p className="text-[9px] font-semibold uppercase tracking-[0.15em] text-slate-400 sm:text-[10px] sm:tracking-[0.2em]">
+                      <p className="text-xs font-semibold  text-slate-400 sm:text-xs">
                         {item.label}
                       </p>
-                      <p className="mt-0.5 text-[11px] font-medium text-slate-50 sm:mt-1 sm:text-[12px]">
+                      <p className="mt-0.5 text-xs font-medium text-slate-50 sm:mt-1 sm:text-sm">
                         {item.value}
                       </p>
                     </div>
                   ))}
                 </div>
               )}
+              <div className="flex flex-wrap gap-3 pt-2">
+                <a href="#orcamento" className="btn-primary">
+                  Pedir orçamento
+                </a>
+                <a href={whatsappLink(`Olá! Quero um orçamento do ${modelo.codigo} (${modelo.nome}).`)} target="_blank" rel="noreferrer" className="btn-secundario">
+                  Falar no WhatsApp
+                </a>
+              </div>
             </div>
           </div>
         </section>
@@ -1214,7 +1259,7 @@ export default function EquipamentoModeloPage() {
                 };
                 return (
                   <div className="space-y-6">
-                    <section className="space-y-3 rounded-3xl border border-slate-800/80 bg-slate-950/80 p-5 text-[13px] text-slate-200 sm:p-6">
+                    <section className="space-y-3 rounded-3xl border border-slate-800/80 bg-slate-950/80 p-5 text-sm text-slate-200 sm:p-6">
                       <h2 className="text-sm font-semibold text-slate-50 sm:text-base">
                         Construção
                       </h2>
@@ -1222,7 +1267,7 @@ export default function EquipamentoModeloPage() {
                         <p key={p}>{p}</p>
                       ))}
                     </section>
-                    <section className="space-y-3 rounded-3xl border border-slate-800/80 bg-slate-950/80 p-5 text-[13px] text-slate-200 sm:p-6">
+                    <section className="space-y-3 rounded-3xl border border-slate-800/80 bg-slate-950/80 p-5 text-sm text-slate-200 sm:p-6">
                       <h2 className="text-sm font-semibold text-slate-50 sm:text-base">
                         Sistema de Filtragem
                       </h2>
@@ -1230,7 +1275,7 @@ export default function EquipamentoModeloPage() {
                         <p key={p}>{p}</p>
                       ))}
                     </section>
-                    <section className="space-y-3 rounded-3xl border border-slate-800/80 bg-slate-950/80 p-5 text-[13px] text-slate-200 sm:p-6">
+                    <section className="space-y-3 rounded-3xl border border-slate-800/80 bg-slate-950/80 p-5 text-sm text-slate-200 sm:p-6">
                       <h2 className="text-sm font-semibold text-slate-50 sm:text-base">
                         {"titulosSecoes" in conteudoModelo &&
                         conteudoModelo.titulosSecoes
@@ -1241,7 +1286,7 @@ export default function EquipamentoModeloPage() {
                         <p key={p}>{p}</p>
                       ))}
                     </section>
-                    <section className="space-y-3 rounded-3xl border border-slate-800/80 bg-slate-950/80 p-5 text-[13px] text-slate-200 sm:p-6">
+                    <section className="space-y-3 rounded-3xl border border-slate-800/80 bg-slate-950/80 p-5 text-sm text-slate-200 sm:p-6">
                       <h2 className="text-sm font-semibold text-slate-50 sm:text-base">
                         {"titulosSecoes" in conteudoModelo &&
                         conteudoModelo.titulosSecoes
@@ -1252,11 +1297,11 @@ export default function EquipamentoModeloPage() {
                         <p key={p}>{p}</p>
                       ))}
                     </section>
-                    <section className="space-y-3 rounded-3xl border border-slate-800/80 bg-slate-950/80 p-5 text-[13px] text-slate-200 sm:p-6">
+                    <section className="space-y-3 rounded-3xl border border-slate-800/80 bg-slate-950/80 p-5 text-sm text-slate-200 sm:p-6">
                       <h2 className="text-sm font-semibold text-slate-50 sm:text-base">
                         Principais Características
                       </h2>
-                      <div className="grid gap-2 text-[13px] text-slate-300 sm:grid-cols-2">
+                      <div className="grid gap-2 text-sm text-slate-300 sm:grid-cols-2">
                         {s.principaisCaracteristicas.map((item) => (
                           <div key={item} className="flex gap-2">
                             <span className="mt-[6px] h-1.5 w-1.5 shrink-0 rounded-full bg-cyan-300" />
@@ -1283,7 +1328,7 @@ export default function EquipamentoModeloPage() {
                 };
                 return (
                   <div className="space-y-6">
-                    <section className="space-y-3 rounded-3xl border border-slate-800/80 bg-slate-950/80 p-5 text-[13px] text-slate-200 sm:p-6">
+                    <section className="space-y-3 rounded-3xl border border-slate-800/80 bg-slate-950/80 p-5 text-sm text-slate-200 sm:p-6">
                       <h2 className="text-sm font-semibold text-slate-50 sm:text-base">
                         Construção
                       </h2>
@@ -1291,7 +1336,7 @@ export default function EquipamentoModeloPage() {
                         <p key={p}>{p}</p>
                       ))}
                     </section>
-                    <section className="space-y-3 rounded-3xl border border-slate-800/80 bg-slate-950/80 p-5 text-[13px] text-slate-200 sm:p-6">
+                    <section className="space-y-3 rounded-3xl border border-slate-800/80 bg-slate-950/80 p-5 text-sm text-slate-200 sm:p-6">
                       <h2 className="text-sm font-semibold text-slate-50 sm:text-base">
                         Sistema de Contenção
                       </h2>
@@ -1299,7 +1344,7 @@ export default function EquipamentoModeloPage() {
                         <p key={p}>{p}</p>
                       ))}
                     </section>
-                    <section className="space-y-3 rounded-3xl border border-slate-800/80 bg-slate-950/80 p-5 text-[13px] text-slate-200 sm:p-6">
+                    <section className="space-y-3 rounded-3xl border border-slate-800/80 bg-slate-950/80 p-5 text-sm text-slate-200 sm:p-6">
                       <h2 className="text-sm font-semibold text-slate-50 sm:text-base">
                         Sistema de Filtragem
                       </h2>
@@ -1307,7 +1352,7 @@ export default function EquipamentoModeloPage() {
                         <p key={p}>{p}</p>
                       ))}
                     </section>
-                    <section className="space-y-3 rounded-3xl border border-slate-800/80 bg-slate-950/80 p-5 text-[13px] text-slate-200 sm:p-6">
+                    <section className="space-y-3 rounded-3xl border border-slate-800/80 bg-slate-950/80 p-5 text-sm text-slate-200 sm:p-6">
                       <h2 className="text-sm font-semibold text-slate-50 sm:text-base">
                         Operação e Manutenção
                       </h2>
@@ -1315,7 +1360,7 @@ export default function EquipamentoModeloPage() {
                         <p key={p}>{p}</p>
                       ))}
                     </section>
-                    <section className="space-y-3 rounded-3xl border border-slate-800/80 bg-slate-950/80 p-5 text-[13px] text-slate-200 sm:p-6">
+                    <section className="space-y-3 rounded-3xl border border-slate-800/80 bg-slate-950/80 p-5 text-sm text-slate-200 sm:p-6">
                       <h2 className="text-sm font-semibold text-slate-50 sm:text-base">
                         Aplicações
                       </h2>
@@ -1325,11 +1370,11 @@ export default function EquipamentoModeloPage() {
                         ))}
                       </ul>
                     </section>
-                    <section className="space-y-3 rounded-3xl border border-slate-800/80 bg-slate-950/80 p-5 text-[13px] text-slate-200 sm:p-6">
+                    <section className="space-y-3 rounded-3xl border border-slate-800/80 bg-slate-950/80 p-5 text-sm text-slate-200 sm:p-6">
                       <h2 className="text-sm font-semibold text-slate-50 sm:text-base">
                         Principais Características
                       </h2>
-                      <div className="grid gap-2 text-[13px] text-slate-300 sm:grid-cols-2">
+                      <div className="grid gap-2 text-sm text-slate-300 sm:grid-cols-2">
                         {s.principaisCaracteristicas.map((item) => (
                           <div key={item} className="flex gap-2">
                             <span className="mt-[6px] h-1.5 w-1.5 shrink-0 rounded-full bg-cyan-300" />
@@ -1355,7 +1400,7 @@ export default function EquipamentoModeloPage() {
                 };
                 return (
                   <div className="space-y-6">
-                    <section className="space-y-3 rounded-3xl border border-slate-800/80 bg-slate-950/80 p-5 text-[13px] text-slate-200 sm:p-6">
+                    <section className="space-y-3 rounded-3xl border border-slate-800/80 bg-slate-950/80 p-5 text-sm text-slate-200 sm:p-6">
                       <h2 className="text-sm font-semibold text-slate-50 sm:text-base">
                         Construção
                       </h2>
@@ -1363,7 +1408,7 @@ export default function EquipamentoModeloPage() {
                         <p key={p}>{p}</p>
                       ))}
                     </section>
-                    <section className="space-y-3 rounded-3xl border border-slate-800/80 bg-slate-950/80 p-5 text-[13px] text-slate-200 sm:p-6">
+                    <section className="space-y-3 rounded-3xl border border-slate-800/80 bg-slate-950/80 p-5 text-sm text-slate-200 sm:p-6">
                       <h2 className="text-sm font-semibold text-slate-50 sm:text-base">
                         Sistema de Ventilação
                       </h2>
@@ -1371,7 +1416,7 @@ export default function EquipamentoModeloPage() {
                         <p key={p}>{p}</p>
                       ))}
                     </section>
-                    <section className="space-y-3 rounded-3xl border border-slate-800/80 bg-slate-950/80 p-5 text-[13px] text-slate-200 sm:p-6">
+                    <section className="space-y-3 rounded-3xl border border-slate-800/80 bg-slate-950/80 p-5 text-sm text-slate-200 sm:p-6">
                       <h2 className="text-sm font-semibold text-slate-50 sm:text-base">
                         Sistema de Filtragem
                       </h2>
@@ -1379,7 +1424,7 @@ export default function EquipamentoModeloPage() {
                         <p key={p}>{p}</p>
                       ))}
                     </section>
-                    <section className="space-y-3 rounded-3xl border border-slate-800/80 bg-slate-950/80 p-5 text-[13px] text-slate-200 sm:p-6">
+                    <section className="space-y-3 rounded-3xl border border-slate-800/80 bg-slate-950/80 p-5 text-sm text-slate-200 sm:p-6">
                       <h2 className="text-sm font-semibold text-slate-50 sm:text-base">
                         Manutenção
                       </h2>
@@ -1387,7 +1432,7 @@ export default function EquipamentoModeloPage() {
                         <p key={p}>{p}</p>
                       ))}
                     </section>
-                    <section className="space-y-3 rounded-3xl border border-slate-800/80 bg-slate-950/80 p-5 text-[13px] text-slate-200 sm:p-6">
+                    <section className="space-y-3 rounded-3xl border border-slate-800/80 bg-slate-950/80 p-5 text-sm text-slate-200 sm:p-6">
                       <h2 className="text-sm font-semibold text-slate-50 sm:text-base">
                         Aplicações
                       </h2>
@@ -1414,7 +1459,7 @@ export default function EquipamentoModeloPage() {
                 };
                 return (
                   <div className="space-y-6">
-                    <section className="space-y-3 rounded-3xl border border-slate-800/80 bg-slate-950/80 p-5 text-[13px] text-slate-200 sm:p-6">
+                    <section className="space-y-3 rounded-3xl border border-slate-800/80 bg-slate-950/80 p-5 text-sm text-slate-200 sm:p-6">
                       <h2 className="text-sm font-semibold text-slate-50 sm:text-base">
                         Construção
                       </h2>
@@ -1422,7 +1467,7 @@ export default function EquipamentoModeloPage() {
                         <p key={p}>{p}</p>
                       ))}
                     </section>
-                    <section className="space-y-3 rounded-3xl border border-slate-800/80 bg-slate-950/80 p-5 text-[13px] text-slate-200 sm:p-6">
+                    <section className="space-y-3 rounded-3xl border border-slate-800/80 bg-slate-950/80 p-5 text-sm text-slate-200 sm:p-6">
                       <h2 className="text-sm font-semibold text-slate-50 sm:text-base">
                         Sistema de Captação
                       </h2>
@@ -1430,7 +1475,7 @@ export default function EquipamentoModeloPage() {
                         <p key={p}>{p}</p>
                       ))}
                     </section>
-                    <section className="space-y-3 rounded-3xl border border-slate-800/80 bg-slate-950/80 p-5 text-[13px] text-slate-200 sm:p-6">
+                    <section className="space-y-3 rounded-3xl border border-slate-800/80 bg-slate-950/80 p-5 text-sm text-slate-200 sm:p-6">
                       <h2 className="text-sm font-semibold text-slate-50 sm:text-base">
                         Sistema de Filtragem
                       </h2>
@@ -1438,7 +1483,7 @@ export default function EquipamentoModeloPage() {
                         <p key={p}>{p}</p>
                       ))}
                     </section>
-                    <section className="space-y-3 rounded-3xl border border-slate-800/80 bg-slate-950/80 p-5 text-[13px] text-slate-200 sm:p-6">
+                    <section className="space-y-3 rounded-3xl border border-slate-800/80 bg-slate-950/80 p-5 text-sm text-slate-200 sm:p-6">
                       <h2 className="text-sm font-semibold text-slate-50 sm:text-base">
                         Manutenção
                       </h2>
@@ -1446,7 +1491,7 @@ export default function EquipamentoModeloPage() {
                         <p key={p}>{p}</p>
                       ))}
                     </section>
-                    <section className="space-y-3 rounded-3xl border border-slate-800/80 bg-slate-950/80 p-5 text-[13px] text-slate-200 sm:p-6">
+                    <section className="space-y-3 rounded-3xl border border-slate-800/80 bg-slate-950/80 p-5 text-sm text-slate-200 sm:p-6">
                       <h2 className="text-sm font-semibold text-slate-50 sm:text-base">
                         Aplicações
                       </h2>
@@ -1464,7 +1509,7 @@ export default function EquipamentoModeloPage() {
                 {conteudoModelo.secoesLivres.map((secao) => (
                   <section
                     key={secao.titulo}
-                    className="space-y-3 rounded-3xl border border-slate-800/80 bg-slate-950/80 p-5 text-[13px] text-slate-200 sm:p-6"
+                    className="space-y-3 rounded-3xl border border-slate-800/80 bg-slate-950/80 p-5 text-sm text-slate-200 sm:p-6"
                   >
                     <h2 className="text-sm font-semibold text-slate-50 sm:text-base">
                       {secao.titulo}
@@ -1484,11 +1529,11 @@ export default function EquipamentoModeloPage() {
                     )}
                   </section>
                 ))}
-                <section className="space-y-3 rounded-3xl border border-slate-800/80 bg-slate-950/80 p-5 text-[13px] text-slate-200 sm:p-6">
+                <section className="space-y-3 rounded-3xl border border-slate-800/80 bg-slate-950/80 p-5 text-sm text-slate-200 sm:p-6">
                   <h2 className="text-sm font-semibold text-slate-50 sm:text-base">
                     Principais Características
                   </h2>
-                  <div className="grid gap-2 text-[13px] text-slate-300 sm:grid-cols-2">
+                  <div className="grid gap-2 text-sm text-slate-300 sm:grid-cols-2">
                     {conteudoModelo.caracteristicas.map((item) => (
                       <div key={item} className="flex gap-2">
                         <span className="mt-[6px] h-1.5 w-1.5 rounded-full bg-cyan-300" />
@@ -1499,30 +1544,30 @@ export default function EquipamentoModeloPage() {
                 </section>
                 {"destaqueCustomizacao" in conteudoModelo && (
                   <section className="space-y-4 rounded-3xl border border-orange-500/50 bg-gradient-to-br from-slate-950 via-slate-950 to-orange-950/40 p-6 text-slate-200 sm:p-8">
-                    <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-orange-400">
+                    <p className="text-xs font-semibold  text-orange-400">
                       {conteudoModelo.destaqueCustomizacao.kicker}
                     </p>
-                    <h2 className="text-lg font-semibold text-slate-50 sm:text-xl">
+                    <h2 className="text-2xl font-semibold text-slate-50 sm:text-3xl">
                       {conteudoModelo.destaqueCustomizacao.titulo}
                     </h2>
                     {conteudoModelo.destaqueCustomizacao.paragrafos.map((p) => (
-                      <p key={p} className="max-w-2xl text-[13px] text-slate-300 sm:text-sm">
+                      <p key={p} className="max-w-2xl text-sm text-slate-300 sm:text-sm">
                         {p}
                       </p>
                     ))}
                     <div className="flex flex-col gap-4 pt-2 sm:flex-row sm:items-center sm:justify-between">
                       <div className="space-y-1">
-                        <p className="inline-flex items-center gap-2 text-base font-bold uppercase tracking-wide text-orange-400 sm:text-lg">
+                        <p className="inline-flex items-center gap-2 text-base font-bold tracking-wide text-orange-400 sm:text-lg">
                           <span className="h-2.5 w-2.5 rounded-full bg-orange-500" />
                           {conteudoModelo.destaqueCustomizacao.selo}
                         </p>
-                        <p className="max-w-xl text-[13px] text-slate-300">
+                        <p className="max-w-xl text-sm text-slate-300">
                           {conteudoModelo.destaqueCustomizacao.fecho}
                         </p>
                       </div>
                       <Link
-                        href="/contato"
-                        className="btn-primary whitespace-nowrap px-6 py-2.5 text-[12px]"
+                        href="#orcamento"
+                        className="btn-primary whitespace-nowrap px-6 py-2.5 text-sm"
                       >
                         Enviar especificação
                       </Link>
@@ -1533,7 +1578,7 @@ export default function EquipamentoModeloPage() {
             ) : (
               <>
                 {/* Construção */}
-            <section className="space-y-3 rounded-3xl border border-slate-800/80 bg-slate-950/80 p-5 text-[13px] text-slate-200 sm:p-6">
+            <section className="space-y-3 rounded-3xl border border-slate-800/80 bg-slate-950/80 p-5 text-sm text-slate-200 sm:p-6">
               <h2 className="text-sm font-semibold text-slate-50 sm:text-base">
                 Construção
               </h2>
@@ -1574,7 +1619,7 @@ export default function EquipamentoModeloPage() {
             </section>
 
             {/* Sistema de Filtragem */}
-            <section className="space-y-3 rounded-3xl border border-slate-800/80 bg-slate-950/80 p-5 text-[13px] text-slate-200 sm:p-6">
+            <section className="space-y-3 rounded-3xl border border-slate-800/80 bg-slate-950/80 p-5 text-sm text-slate-200 sm:p-6">
               <h2 className="text-sm font-semibold text-slate-50 sm:text-base">
                 Sistema de Filtragem
               </h2>
@@ -1598,7 +1643,7 @@ export default function EquipamentoModeloPage() {
             </section>
 
             {/* Monitoramento e Validação */}
-            <section className="space-y-3 rounded-3xl border border-slate-800/80 bg-slate-950/80 p-5 text-[13px] text-slate-200 sm:p-6">
+            <section className="space-y-3 rounded-3xl border border-slate-800/80 bg-slate-950/80 p-5 text-sm text-slate-200 sm:p-6">
               <h2 className="text-sm font-semibold text-slate-50 sm:text-base">
                 Monitoramento e Validação
               </h2>
@@ -1610,7 +1655,7 @@ export default function EquipamentoModeloPage() {
             </section>
 
             {/* Difusão de Ar */}
-            <section className="space-y-3 rounded-3xl border border-slate-800/80 bg-slate-950/80 p-5 text-[13px] text-slate-200 sm:p-6">
+            <section className="space-y-3 rounded-3xl border border-slate-800/80 bg-slate-950/80 p-5 text-sm text-slate-200 sm:p-6">
               <h2 className="text-sm font-semibold text-slate-50 sm:text-base">
                 Difusão de Ar
               </h2>
@@ -1629,11 +1674,11 @@ export default function EquipamentoModeloPage() {
             </section>
 
             {/* Principais Características */}
-            <section className="space-y-3 rounded-3xl border border-slate-800/80 bg-slate-950/80 p-5 text-[13px] text-slate-200 sm:p-6">
+            <section className="space-y-3 rounded-3xl border border-slate-800/80 bg-slate-950/80 p-5 text-sm text-slate-200 sm:p-6">
               <h2 className="text-sm font-semibold text-slate-50 sm:text-base">
                 Principais Características
               </h2>
-              <div className="grid gap-2 text-[13px] text-slate-300 sm:grid-cols-2">
+              <div className="grid gap-2 text-sm text-slate-300 sm:grid-cols-2">
                 {(familia.slug === "fan-filter-unit"
                   ? [
                       "Ventilador eletrônico de alta eficiência",
@@ -1671,19 +1716,19 @@ export default function EquipamentoModeloPage() {
             )}
 
             {/* CTA final */}
-            <section className="mt-2 flex flex-col items-start justify-between gap-4 rounded-3xl border border-slate-800/80 bg-slate-950/90 p-5 text-[13px] text-slate-200 sm:flex-row sm:items-center sm:p-6">
+            <section className="mt-2 flex flex-col items-start justify-between gap-4 rounded-3xl border border-slate-800/80 bg-slate-950/90 p-5 text-sm text-slate-200 sm:flex-row sm:items-center sm:p-6">
               <div className="space-y-1.5">
                 <h2 className="text-sm font-semibold text-slate-50 sm:text-base">
                   Solicite informações técnicas deste modelo
                 </h2>
-                <p className="max-w-xl text-[13px] text-slate-300">
+                <p className="max-w-xl text-sm text-slate-300">
                   Nossa equipe pode orientar a especificação da melhor
                   configuração para o seu projeto.
                 </p>
               </div>
               <Link
-                href="/contato"
-                className="btn-primary px-6 py-2.5 text-[12px]"
+                href="#orcamento"
+                className="btn-primary px-6 py-2.5 text-sm"
               >
                 Falar com engenharia
               </Link>
@@ -1692,7 +1737,7 @@ export default function EquipamentoModeloPage() {
         ) : (
           <>
             {/* Seções técnicas genéricas para os demais modelos, com mesma hierarquia visual */}
-            <section className="grid gap-4 rounded-3xl border border-slate-800/80 bg-slate-950/80 p-5 text-[13px] text-slate-200 sm:grid-cols-3 sm:p-6">
+            <section className="grid gap-4 rounded-3xl border border-slate-800/80 bg-slate-950/80 p-5 text-sm text-slate-200 sm:grid-cols-3 sm:p-6">
               <div className="space-y-2">
                 <h2 className="text-sm font-semibold text-slate-50">
                   Características construtivas
@@ -1735,25 +1780,31 @@ export default function EquipamentoModeloPage() {
             </section>
 
             {/* CTA final genérico para demais modelos */}
-            <section className="mt-2 flex flex-col items-start justify-between gap-4 rounded-3xl border border-slate-800/80 bg-slate-950/90 p-5 text-[13px] text-slate-200 sm:flex-row sm:items-center sm:p-6">
+            <section className="mt-2 flex flex-col items-start justify-between gap-4 rounded-3xl border border-slate-800/80 bg-slate-950/90 p-5 text-sm text-slate-200 sm:flex-row sm:items-center sm:p-6">
               <div className="space-y-1.5">
                 <h2 className="text-sm font-semibold text-slate-50 sm:text-base">
                   Solicite informações técnicas deste modelo
                 </h2>
-                <p className="max-w-xl text-[13px] text-slate-300">
+                <p className="max-w-xl text-sm text-slate-300">
                   Nossa equipe pode apoiar na seleção e configuração técnica do
                   equipamento de acordo com o seu projeto.
                 </p>
               </div>
               <Link
-                href="/contato"
-                className="btn-primary px-6 py-2.5 text-[12px]"
+                href="#orcamento"
+                className="btn-primary px-6 py-2.5 text-sm"
               >
                 Falar com engenharia
               </Link>
             </section>
           </>
         )}
+        <LeadCapture
+          origem={`Equipamento: ${modelo.codigo} — ${modelo.nome}`}
+          titulo={`Peça o orçamento do ${modelo.codigo}`}
+          subtitulo="Informe medida, vazão ou o problema que precisa resolver. A engenharia responde em até 1 dia útil."
+          botao="Enviar pedido"
+        />
       </div>
     </div>
   );

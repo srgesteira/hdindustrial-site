@@ -16,54 +16,33 @@ const valores = [
   "Responsabilidade ambiental",
 ];
 
-const areasAtuacao = [
-  "projetos HVAC industriais",
-  "ventilação industrial",
-  "sistemas de exaustão",
-  "filtragem de ar",
-  "consultoria técnica",
-];
-
 export default function EmpresaPage() {
   return (
-    <div className="h-screen min-h-0 overflow-x-hidden overflow-y-auto bg-slate-950">
-      <div className="mx-auto flex w-full max-w-6xl flex-col gap-12 px-5 pb-24 pt-20 sm:gap-16 sm:px-6 sm:pb-16 sm:pt-24 lg:px-8">
+    <div className="min-h-screen bg-slate-950">
+      <div className="mx-auto flex w-full max-w-6xl flex-col gap-12 pb-24 pt-20 sm:gap-16 sm:pb-16 sm:pt-24">
         {/* Hero */}
         <section className="space-y-5">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-cyan-300/80">
-            Quem Somos · Nossa História
-          </p>
-          <h1 className="text-[1.2rem] font-semibold leading-tight tracking-tight text-slate-50 sm:text-2xl md:text-[2rem]">
-            Quem Somos
+          <h1 className="text-[2rem] font-semibold leading-tight tracking-tight text-slate-50 sm:text-4xl lg:text-5xl">
+            Quem somos
           </h1>
-          <p className="max-w-2xl text-sm leading-relaxed text-slate-300">
-            Mais de duas décadas dedicadas à engenharia HVAC e soluções
-            industriais.
-          </p>
-          <div className="space-y-3 text-[13px] leading-relaxed text-slate-400">
+          <div className="max-w-2xl space-y-3 leading-relaxed text-slate-300">
             <p>
-              A trajetória da HD Industrial começa em 2003, quando
-              Helder Gesteira iniciou sua atuação no setor de ventilação,
-              filtragem e tratamento de ar para aplicações industriais.
+              A HD Industrial projeta e fabrica equipamentos de ar limpo em São Paulo: fan filter, caixa terminal HEPA, BIBO,
+              fluxo laminar, UTA e caixas de filtragem.
             </p>
             <p>
-              Ao longo dos anos, a experiência adquirida em campo permitiu
-              desenvolver uma visão aprofundada sobre os desafios enfrentados
-              pelas indústrias na gestão do ar e do ambiente produtivo.
-            </p>
-            <p>
-              Hoje a empresa atua desenvolvendo soluções de ventilação,
-              exaustão, filtragem e projetos HVAC para aplicações industriais.
+              A história começa em 2003, quando Helder Gesteira entrou no setor de ventilação e filtragem. São mais de duas
+              décadas resolvendo problema de ar dentro de fábricas, hospitais e laboratórios.
             </p>
           </div>
         </section>
 
         {/* Como trabalhamos */}
         <section className="space-y-4 rounded-2xl border border-slate-800/80 bg-slate-950/80 p-4 sm:rounded-3xl sm:p-6 md:p-8">
-          <h2 className="text-lg font-semibold text-slate-50 sm:text-xl">
+          <h2 className="text-2xl font-semibold text-slate-50 sm:text-3xl">
             Engenharia que vem do campo
           </h2>
-          <div className="max-w-3xl space-y-3 text-[13px] leading-relaxed text-slate-300 sm:text-sm">
+          <div className="max-w-3xl space-y-3 text-sm leading-relaxed text-slate-300 sm:text-sm">
             <p>
               Antes de fabricar equipamentos, a HD diagnosticou problemas de ar
               em instalações em operação: salas que reprovavam no teste de
@@ -93,10 +72,10 @@ export default function EmpresaPage() {
 
         {/* Como atendemos */}
         <section className="space-y-4 rounded-2xl border border-slate-800/80 bg-slate-950/80 p-4 sm:rounded-3xl sm:p-6 md:p-8">
-          <h2 className="text-lg font-semibold text-slate-50 sm:text-xl">
+          <h2 className="text-2xl font-semibold text-slate-50 sm:text-3xl">
             Como atendemos
           </h2>
-          <ul className="grid gap-3 text-[13px] leading-relaxed text-slate-300 sm:grid-cols-2 sm:text-sm">
+          <ul className="grid gap-3 text-sm leading-relaxed text-slate-300 sm:grid-cols-2 sm:text-sm">
             <li className="rounded-xl border border-slate-800 bg-slate-900/50 p-4">
               <strong className="text-slate-100">Para quem compra:</strong> envie a
               especificação, o desenho ou um orçamento concorrente. A engenharia
@@ -124,10 +103,10 @@ export default function EmpresaPage() {
 
         {/* Missão */}
         <section className="space-y-4 rounded-2xl border border-slate-800/80 bg-slate-950/80 p-4 sm:rounded-3xl sm:p-6 md:p-8">
-          <h2 className="text-lg font-semibold text-slate-50 sm:text-xl">
+          <h2 className="text-2xl font-semibold text-slate-50 sm:text-3xl">
             Missão
           </h2>
-          <p className="max-w-3xl text-[13px] leading-relaxed text-slate-300 sm:text-sm">
+          <p className="max-w-3xl text-sm leading-relaxed text-slate-300 sm:text-sm">
             Desenvolver soluções de engenharia HVAC que aumentem a eficiência
             operacional e segurança ambiental dos processos industriais.
           </p>
@@ -135,10 +114,10 @@ export default function EmpresaPage() {
 
         {/* Visão */}
         <section className="space-y-4 rounded-2xl border border-slate-800/80 bg-slate-950/80 p-4 sm:rounded-3xl sm:p-6 md:p-8">
-          <h2 className="text-lg font-semibold text-slate-50 sm:text-xl">
+          <h2 className="text-2xl font-semibold text-slate-50 sm:text-3xl">
             Visão
           </h2>
-          <p className="max-w-3xl text-[13px] leading-relaxed text-slate-300 sm:text-sm">
+          <p className="max-w-3xl text-sm leading-relaxed text-slate-300 sm:text-sm">
             Ser referência em soluções de ventilação, exaustão e tratamento de
             ar para aplicações industriais.
           </p>
@@ -146,7 +125,7 @@ export default function EmpresaPage() {
 
         {/* Valores */}
         <section className="space-y-6 rounded-2xl border border-slate-800/80 bg-slate-950/80 p-4 sm:rounded-3xl sm:p-6 md:p-8">
-          <h2 className="text-lg font-semibold text-slate-50 sm:text-xl">
+          <h2 className="text-2xl font-semibold text-slate-50 sm:text-3xl">
             Valores
           </h2>
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
@@ -156,7 +135,7 @@ export default function EmpresaPage() {
                 className="flex items-center gap-2 rounded-2xl border border-slate-700/80 bg-slate-900/60 px-4 py-3"
               >
                 <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-cyan-300" />
-                <span className="text-[13px] font-medium text-slate-200">
+                <span className="text-sm font-medium text-slate-200">
                   {valor}
                 </span>
               </div>
@@ -164,37 +143,13 @@ export default function EmpresaPage() {
           </div>
         </section>
 
-        {/* Atuação */}
-        <section className="space-y-6 rounded-2xl border border-slate-800/80 bg-slate-950/80 p-4 sm:rounded-3xl sm:p-6 md:p-8">
-          <h2 className="text-lg font-semibold text-slate-50 sm:text-xl">
-            Atuação
-          </h2>
-          <p className="text-[13px] leading-relaxed text-slate-300 sm:text-sm">
-            A HD Industrial atua no desenvolvimento de:
-          </p>
-          <ul className="grid gap-2 sm:grid-cols-2">
-            {areasAtuacao.map((area) => (
-              <li
-                key={area}
-                className="flex items-center gap-2 text-[13px] text-slate-300"
-              >
-                <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-cyan-300" />
-                {area}
-              </li>
-            ))}
-          </ul>
-        </section>
-
         {/* CTA */}
         <section>
-          <div className="rounded-2xl border border-cyan-500/40 bg-gradient-to-r from-cyan-500/15 via-slate-900 to-slate-950 px-4 py-5 text-sm text-slate-200 shadow-[0_20px_70px_rgba(8,47,73,0.9)] sm:rounded-3xl sm:px-6 sm:py-7 md:px-8 lg:px-10">
+          <div className="rounded-2xl border border-cyan-500/40 bg-gradient-to-r from-slate-900 to-slate-900 px-4 py-5 text-sm text-slate-200 sm:rounded-3xl sm:px-6 sm:py-7 md:px-8 lg:px-10">
             <div className="flex flex-col flex-wrap items-stretch justify-between gap-4 sm:flex-row sm:items-center sm:gap-6">
               <div className="max-w-xl space-y-2">
-                <p className="text-xs font-semibold uppercase tracking-[0.22em] text-cyan-300">
-                  Projeto HVAC
-                </p>
-                <h2 className="text-lg font-semibold text-slate-50 sm:text-xl">
-                  Precisa de um projeto HVAC para sua indústria?
+                <h2 className="text-2xl font-semibold text-slate-50 sm:text-3xl">
+                  Precisa de um equipamento ou de um projeto?
                 </h2>
               </div>
               <Link href="/contato" className="btn-primary">

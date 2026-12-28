@@ -13,6 +13,9 @@ export const WHATSAPP_NUMBER = "5511988795861";
 /** E-mail que recebe os pedidos do formulário do site. */
 export const LEAD_EMAIL = "contato@hdindustrial.ind.br";
 
+/** Cópia dos pedidos: é a caixa que o ERP e os robôs leem (a contato@ eles não leem). */
+export const LEAD_EMAIL_COPIA = "helder@hdindustrial.ind.br";
+
 /** Perfis oficiais. */
 export const SOCIAL_LINKS: { name: string; url: string }[] = [
   { name: "Instagram", url: "https://www.instagram.com/hdindustrialbr/" },

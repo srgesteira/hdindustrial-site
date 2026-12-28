@@ -42,18 +42,18 @@ export function ToolShell({
   ];
 
   return (
-    <div className="h-screen overflow-x-hidden overflow-y-auto bg-slate-950">
+    <div className="min-h-screen bg-slate-950">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <div className="mx-auto flex w-full max-w-5xl flex-col gap-6 px-5 pb-20 pt-20 sm:gap-8 sm:px-6 sm:pt-24 lg:px-8">
+      <div className="mx-auto flex w-full max-w-5xl flex-col gap-6 pb-20 pt-20 sm:gap-8 sm:pt-24">
         <header className="space-y-3">
-          <nav className="flex flex-wrap items-center gap-1 text-[11px] font-medium uppercase tracking-[0.22em] text-slate-400">
+          <nav className="flex flex-wrap items-center gap-1 text-xs font-medium  text-slate-400">
             <Link href="/ferramentas" className="hover:text-cyan-200">
               Ferramentas
             </Link>
             <span>/</span>
-            <span className="text-cyan-300/80">Calculadora gratuita</span>
+            <span className="text-cyan-300">Calculadora gratuita</span>
           </nav>
-          <h1 className="text-[1.4rem] font-semibold leading-tight tracking-tight text-slate-50 sm:text-3xl">{title}</h1>
+          <h1 className="text-[2rem] font-semibold leading-tight tracking-tight text-slate-50 sm:text-3xl">{title}</h1>
           <div className="max-w-3xl space-y-2 text-sm leading-relaxed text-slate-300">{intro}</div>
         </header>
 

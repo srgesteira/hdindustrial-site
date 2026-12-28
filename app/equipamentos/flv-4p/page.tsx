@@ -7,11 +7,13 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { Giro360 } from "@/components/Giro360";
+import { LeadCapture } from "@/components/LeadCapture";
 import { SITE_URL, absoluteUrl, whatsappLink } from "@/lib/site";
 
 const URL_PATH = "/equipamentos/flv-4p";
 const DIR = "/equipamentos/flv-4p";
-const IMG = `${DIR}/flv-4p-bancada-fluxo-laminar.webp`;
+const IMG = `${DIR}/flv-4p-hd-real.webp`;
 
 const TITLE = "Capela de Fluxo Laminar Vertical ISO 5 — Bancada FLV 4P | HD Industrial";
 /** Frase aprovada (texto visível da página — não alterar sem OK). */
@@ -65,10 +67,10 @@ const dados = [
 ];
 
 const galeria = [
-  { src: `${DIR}/flv-4p-uv-c.webp`, w: 1280, h: 1600, alt: "FLV 4P de frente, com o vidro fechado e a lâmpada UV-C acesa na área de trabalho" },
-  { src: `${DIR}/flv-4p-ihm.webp`, w: 1600, h: 1280, alt: "Testeira da FLV 4P com o logo HD Industrial e a IHM de controle de vazão" },
-  { src: `${DIR}/flv-4p-troca-hepa.webp`, w: 1600, h: 1280, alt: "Troca do filtro HEPA H14 por baixo, pela área de trabalho: filtro meio abaixado" },
-  { src: `${DIR}/flv-4p-troca-g4.webp`, w: 1600, h: 1280, alt: "Pré-filtro G4 lateral saindo pela lateral da FLV 4P, sem ferramenta" },
+  { src: `${DIR}/flv-4p-hd-real-uv-c.webp`, w: 1280, h: 1600, alt: "FLV 4P de frente, com o vidro fechado e a lâmpada UV-C acesa na área de trabalho" },
+  { src: `${DIR}/flv-4p-hd-real-ihm.webp`, w: 1600, h: 1280, alt: "Testeira da FLV 4P com o logo HD Industrial e a IHM de controle de vazão" },
+  { src: `${DIR}/flv-4p-hd-real-troca-hepa.webp`, w: 1600, h: 1280, alt: "Troca do filtro HEPA H14 por baixo, pela área de trabalho: filtro meio abaixado" },
+  { src: `${DIR}/flv-4p-hd-real-troca-g4.webp`, w: 1600, h: 1280, alt: "Pré-filtro G4 lateral saindo pela lateral da FLV 4P, sem ferramenta" },
   { src: `${DIR}/flv-4p-caminho-do-ar.webp`, w: 1600, h: 1200, alt: "Corte da FLV 4P com o caminho do ar: entrada lateral pelos G4, descida pelo HEPA e retorno pelo fundo" },
   { src: `${DIR}/flv-4p-cfd.webp`, w: 1600, h: 1280, alt: "Simulação CFD: mapa da velocidade do ar 150 mm abaixo do HEPA, em m/s" },
 ];
@@ -100,7 +102,7 @@ export default function Flv4pPage() {
     },
   ];
 
-  const card = "space-y-3 rounded-3xl border border-slate-800/80 bg-slate-950/80 p-5 text-[13px] text-slate-200 sm:p-6";
+  const card = "space-y-3 rounded-3xl border border-slate-800/80 bg-slate-950/80 p-5 text-sm text-slate-200 sm:p-6";
   const bullet = (i: string) => (
     <li key={i} className="flex gap-2">
       <span className="mt-[6px] h-1.5 w-1.5 shrink-0 rounded-full bg-cyan-300" />
@@ -110,13 +112,12 @@ export default function Flv4pPage() {
 
   return (
     <div
-      className="fixed inset-0 overflow-x-hidden overflow-y-auto overscroll-contain px-4 sm:px-8 lg:px-20 xl:px-32"
-      style={{ WebkitOverflowScrolling: "touch", touchAction: "pan-y" }}
+      className="min-h-screen"
     >
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <div className="mx-auto flex max-w-6xl flex-col gap-6 py-6 pt-20 sm:gap-8 sm:py-10 sm:pt-24">
+      <div className="mx-auto flex max-w-6xl flex-col gap-6 py-6 pt-24 sm:gap-8 sm:py-10 sm:pt-28">
         <header className="space-y-3 sm:space-y-4">
-          <nav className="inline-flex flex-wrap items-center gap-1 rounded-full border border-slate-700/70 bg-slate-900/80 px-3 py-1.5 text-[11px] font-medium uppercase tracking-[0.16em] text-slate-300 sm:px-4 sm:tracking-[0.22em]">
+          <nav className="inline-flex flex-wrap items-center gap-1 rounded-xl border border-slate-700/70 bg-slate-900/80 px-3 py-1.5 text-xs font-medium  text-slate-300 sm:px-4">
             <Link href="/" className="hover:text-cyan-200">Home</Link>
             <span>/</span>
             <Link href="/equipamentos" className="hover:text-cyan-200">Equipamentos</Link>
@@ -128,24 +129,15 @@ export default function Flv4pPage() {
         <section className="overflow-hidden rounded-2xl border border-slate-800/80 bg-slate-950/80 sm:rounded-3xl">
           <div className="flex flex-col gap-4 p-3 sm:flex-row sm:items-start sm:gap-6 sm:p-6">
             <div className="w-full sm:w-1/2">
-              <div className="relative aspect-[4/5] w-full overflow-hidden rounded-xl bg-white sm:rounded-2xl">
-                <Image
-                  src={IMG}
-                  alt="Bancada de fluxo laminar vertical HD FLV 4P em vista 3/4, com o vidro meio aberto e a mesa em inox"
-                  fill
-                  priority
-                  sizes="(max-width: 768px) 100vw, 50vw"
-                  className="object-contain"
-                />
-              </div>
+              <Giro360 pasta="flv" alt="Bancada de fluxo laminar vertical HD FLV 4P" className="aspect-square w-full overflow-hidden rounded-xl bg-estudio" />
             </div>
 
             <div className="flex-1 space-y-4">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-cyan-300/80">Lançamento HD Industrial</p>
-              <h1 className="text-[1.15rem] font-semibold leading-tight tracking-tight text-slate-50 sm:text-xl md:text-2xl lg:text-[1.9rem]">
-                BANCADA DE FLUXO LAMINAR VERTICAL HD — FLV 4P
+              <p className="text-xs font-semibold  text-cyan-300">Lançamento HD Industrial</p>
+              <h1 className="text-[2rem] font-semibold leading-tight tracking-tight text-slate-50 sm:text-4xl">
+                Bancada de Fluxo Laminar Vertical HD — FLV 4P
               </h1>
-              <p className="text-[13px] leading-relaxed text-slate-200 sm:text-sm">{DESCRIPTION}</p>
+              <p className="text-sm leading-relaxed text-slate-200 sm:text-sm">{DESCRIPTION}</p>
               <div className="flex flex-wrap gap-3 pt-1">
                 <a href={wa} target="_blank" rel="noopener noreferrer" className="btn-primary inline-flex min-h-[44px] items-center px-6 py-2.5 text-sm">
                   Solicite orçamento
@@ -163,7 +155,7 @@ export default function Flv4pPage() {
         <section className={card}>
           <h2 className="text-sm font-semibold text-slate-50 sm:text-base">Dados técnicos</h2>
           <ul className="space-y-2 text-slate-300">{dados.map(bullet)}</ul>
-          <p className="pt-1 text-[13px] text-slate-200">Também disponível nas larguras de 3, 5 e 6 pés e em versão inox total.</p>
+          <p className="pt-1 text-sm text-slate-200">Também disponível nas larguras de 3, 5 e 6 pés e em versão inox total.</p>
         </section>
 
         <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -181,11 +173,12 @@ export default function Flv4pPage() {
         </section>
 
         <section className="flex flex-col items-start justify-between gap-4 rounded-3xl border border-cyan-500/30 bg-slate-950/90 p-5 sm:flex-row sm:items-center sm:p-6">
-          <p className="max-w-xl text-sm font-medium text-slate-100">BANCADA DE FLUXO LAMINAR VERTICAL HD — FLV 4P</p>
-          <a href={wa} target="_blank" rel="noopener noreferrer" className="btn-primary px-6 py-2.5 text-[12px]">
+          <p className="max-w-xl text-sm font-medium text-slate-100">Bancada de Fluxo Laminar Vertical HD — FLV 4P</p>
+          <a href={wa} target="_blank" rel="noopener noreferrer" className="btn-primary px-6 py-2.5 text-sm">
             Solicite orçamento
           </a>
         </section>
+        <LeadCapture origem="Equipamento: FLV 4P" titulo="Peça o orçamento da FLV 4P" subtitulo="A engenharia responde em até 1 dia útil." botao="Enviar pedido" />
       </div>
     </div>
   );
