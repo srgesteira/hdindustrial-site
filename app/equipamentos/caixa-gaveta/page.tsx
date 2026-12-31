@@ -263,6 +263,13 @@ export default function CaixaGavetaPage() {
             <Link href="/filtros/filtro-g4-plano" className="font-semibold">Filtro G4 Plano HD</Link> —
             100% sem metal, feito na medida exata da gaveta.
           </p>
+          <p>
+            Comparando tipos de caixa (gaveta, acesso lateral ou vertical)? Veja o guia{" "}
+            <Link href="/blog/caixa-de-filtragem-para-duto-tipos-como-escolher" className="font-semibold">
+              caixa de filtragem para duto: tipos e como escolher
+            </Link>
+            .
+          </p>
         </section>
 
         <section className="space-y-4 rounded-3xl border border-slate-800/80 bg-slate-950/80 p-5 text-sm text-slate-200 sm:p-6">
