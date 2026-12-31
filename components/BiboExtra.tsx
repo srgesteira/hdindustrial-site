@@ -51,9 +51,40 @@ export function BiboExtra() {
       acceptedAnswer: { "@type": "Answer", text: f.a },
     })),
   };
+  const videoLd = {
+    "@context": "https://schema.org",
+    "@type": "VideoObject",
+    name: "BIBO HD: troca do filtro HEPA sem contato",
+    description:
+      "Animação da troca do filtro na caixa Bag In Bag Out da HD Industrial: retirada dentro do saco, lacre e corte, saco novo, trava de segurança da porta e válvulas de teste.",
+    thumbnailUrl: "https://www.hdindustrial.ind.br/videos/bibo-troca-do-filtro.webp",
+    contentUrl: "https://www.hdindustrial.ind.br/videos/bibo-troca-do-filtro.mp4",
+    uploadDate: "2026-12-31T15:00:00-03:00",
+    duration: "PT40S",
+  };
   return (
     <div className="space-y-6">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(videoLd) }} />
+      <section className="space-y-4 rounded-3xl border border-slate-800/80 bg-slate-950/80 p-5 text-sm text-slate-200 sm:p-6">
+        <h2 className="text-sm font-semibold text-slate-50 sm:text-base">Veja a troca do filtro no BIBO</h2>
+        <p className="leading-relaxed">
+          Em 40 segundos: o filtro sai dentro do saco, lacrado, e o saco novo entra por cima do velho. A
+          porta só fecha com as duas alavancas em pé, travando o filtro.
+        </p>
+        <video
+          className="mx-auto block w-full max-w-[360px] rounded-2xl"
+          controls
+          playsInline
+          preload="none"
+          width={1080}
+          height={1920}
+          poster="/videos/bibo-troca-do-filtro.webp"
+          aria-label="Animação da troca do filtro HEPA na caixa Bag In Bag Out da HD Industrial"
+        >
+          <source src="/videos/bibo-troca-do-filtro.mp4" type="video/mp4" />
+        </video>
+      </section>
       <section className="space-y-3 rounded-3xl border border-slate-800/80 bg-slate-950/80 p-5 text-sm text-slate-200 sm:p-6">
         <h2 className="text-sm font-semibold text-slate-50 sm:text-base">Como funciona a caixa Bag In Bag Out</h2>
         <p className="leading-relaxed">
